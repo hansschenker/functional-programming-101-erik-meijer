@@ -2,13 +2,13 @@
 
 [Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
 
-**84 Haskell files in 11 homework sets.** 0 checked · 0 in progress · 84 open.
+**84 Haskell files in 11 homework sets.** 3 checked · 0 in progress · 81 open.
 
 Each filename opens the original code. The topics and chapter links are our reading guide. Some files contain possible answers or partial definitions. [TU Delft’s guidance](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/README.md) warns of typos and recommends checking the MOOC question.
 
 | Set | Files | Related chapter | Checked |
 | --- | --- | --- | --- |
-| [HW01](#hw01) | 4 | [1 · First Steps](README.md#chapter-1) | 0 |
+| [HW01](#hw01) | 4 | [1 · First Steps](README.md#chapter-1) | 3 |
 | [HW03](#hw03) | 6 | [3 · Defining Functions](README.md#chapter-3) | 0 |
 | [HW04](#hw04) | 10 | [4 · List Comprehensions](README.md#chapter-4) | 0 |
 | [HW05](#hw05) | 8 | [5 · Recursive Functions](README.md#chapter-5) | 0 |
@@ -26,9 +26,9 @@ There is no HW00 or HW02 directory in this snapshot. HW01 also revisits [quickso
 
 | Source file | Topic | Progress |
 | --- | --- | --- |
-| [HW1_Ex1.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW01/HW1_Ex1.hs) | Names, div syntax and where clause layout | To do |
-| [HW1_Ex2.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW01/HW1_Ex2.hs) | Alternative definitions of last | To do |
-| [HW1_Ex3.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW01/HW1_Ex3.hs) | Alternative definitions of init | To do |
+| [HW1_Ex1.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW01/HW1_Ex1.hs) | Names, div syntax and where clause layout | [✓](../lessons/004/exercises.md#repair-the-script) |
+| [HW1_Ex2.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW01/HW1_Ex2.hs) | Alternative definitions of last | [✓](../lessons/004/exercises.md#select-the-last-value) |
+| [HW1_Ex3.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW01/HW1_Ex3.hs) | Alternative definitions of init | [✓](../lessons/004/exercises.md#remove-the-last-value) |
 | [HW1_Ex7.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW01/HW1_Ex7.hs) | Quicksort variants and descending order | To do |
 
 ## HW03

@@ -16,6 +16,7 @@ const published = { source, layers, exercises, book, items: items.map(x=>({
   ...x, concepts: journal.get(x.id)?.concepts ?? [],
   practice: journal.get(x.id)?.practice,
   worksheet: journal.get(x.id)?.practice ? journal.get(x.id).exerciseCode : undefined,
+  workedExercises: journal.get(x.id)?.checksCode ? journal.get(x.id).exercise : undefined,
   guide: journal.get(x.id)?.transcript
 })) };
 const homework = [...new Set(exercises.map(x => x.group))];
@@ -59,7 +60,7 @@ unique(notes.map(x => x.lesson));
 for (const note of notes) {
   const item = items.find(x=>x.id === note.lesson);
   assert(item && item.chapter === note.chapter && item.part === note.part, note.lesson);
-  for (const field of ['notes','transcript','questions','exercise','exerciseCode','independentExperiment']) {
+  for (const field of ['notes','transcript','questions','exercise','exerciseCode','checksCode','independentExperiment']) {
     if (note[field]) local(note[field]);
   }
   if (!note.practice) continue;
@@ -67,6 +68,15 @@ for (const note of notes) {
   assert(note.exerciseCode.endsWith('.hs') && setup.length && checks.length && verifiedWith, note.lesson);
   unique(checks.map(x=>x.expression));
   for (const x of checks) assert(x.expression.trim() && x.answer.trim() && x.reason.trim(),note.lesson);
+  if (note.practice.reload) {
+    const {firstCount,initial,added} = note.practice.reload;
+    const code = read('../'+note.exerciseCode).split(/\r?\n/).filter(line=>line.trim() && !line.startsWith('--'));
+    assert.deepEqual(setup,code,'Keep the browser replay in sync with '+note.exerciseCode);
+    assert(Number.isInteger(firstCount) && firstCount > 0 && firstCount < setup.length);
+    for (const expression of [initial,added]) assert(checks.some(c=>c.expression===expression), expression);
+    assert(setup.slice(0,firstCount).some(line=>line.startsWith(initial.split(' ')[0]+' ')));
+    assert(setup.slice(firstCount).some(line=>line.startsWith(added.split(' ')[0]+' ')));
+  }
   assert.equal(note.sources.subtitles,item.transcript);
   assert.equal(note.sources.slides,item.slides.pdf);
 }

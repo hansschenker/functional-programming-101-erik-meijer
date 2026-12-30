@@ -39,7 +39,7 @@ Pages count from the cover of the 361-page PDF in `book/programming-in-haskell-2
 | Lesson | Main sections | Related reading | Study question |
 | --- | --- | --- | --- |
 | [003](https://netxpert.ch/functional-programming-101-erik-meijer/#book/003) · Part 1 | **§2.1** Glasgow Haskell Compiler · p. 33<br>**§2.2** Installing and starting · p. 33<br>**§2.3** Standard prelude · p. 34<br>**§2.4** Function application · p. 36 | — | Try head (tail [1,2,3]) in GHCi. Which function runs on the original list? |
-| [004](https://netxpert.ch/functional-programming-101-erik-meijer/#book/004) · Part 2 | **§2.5** Haskell scripts · p. 36 | **§2.7** Exercises · p. 40 · Exercise 3 on p. 41 | Put two definitions in a script. Change the indentation of one, reload in GHCi and check which definitions belong together. |
+| [004](https://netxpert.ch/functional-programming-101-erik-meijer/#book/004) · Part 2 | **§2.5** Haskell scripts · p. 36 | **§2.7** Exercises · p. 40 · Exercises 1 and 3–5, pp. 40–41 | Put two definitions in a script. Change the indentation of one, reload in GHCi and check which definitions belong together. |
 
 ## Chapter 2
 

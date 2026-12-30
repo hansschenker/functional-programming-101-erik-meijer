@@ -235,5 +235,181 @@
         }
       ]
     }
+  },
+  {
+    "lesson": "004",
+    "chapter": 1,
+    "part": 2,
+    "title": "FP101x - Programming in Haskell Chapter 1 - First Steps Part 2",
+    "instructor": "Erik Meijer",
+    "url": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week0/FP101x-chapter1-part2-video.720.mp4",
+    "credit": "Erik Meijer, TU Delft · FP101x",
+    "concepts": [
+      "Haskell scripts",
+      "test.hs",
+      "GHCi",
+      ":load",
+      ":reload",
+      ":edit",
+      ":type",
+      ":?",
+      ":quit",
+      "double",
+      "quadruple",
+      "factorial",
+      "product",
+      "integer average",
+      "div",
+      "infix notation",
+      "backticks",
+      "identifiers",
+      "primes",
+      "xs",
+      "xss",
+      "layout rule",
+      "whitespace",
+      "indentation",
+      "scope",
+      "where",
+      "type inference",
+      "last",
+      "init",
+      "HW01"
+    ],
+    "sections": [
+      {
+        "startSeconds": 0,
+        "title": "Haskell scripts"
+      },
+      {
+        "startSeconds": 104,
+        "title": "Two windows"
+      },
+      {
+        "startSeconds": 153,
+        "title": "Writing test.hs"
+      },
+      {
+        "startSeconds": 169,
+        "title": "The first load"
+      },
+      {
+        "startSeconds": 219,
+        "title": "Factorial and average"
+      },
+      {
+        "startSeconds": 291,
+        "title": "Backticks and infix notation"
+      },
+      {
+        "startSeconds": 331,
+        "title": "Reloading the file"
+      },
+      {
+        "startSeconds": 363,
+        "title": "Naming requirements"
+      },
+      {
+        "startSeconds": 430,
+        "title": "List names"
+      },
+      {
+        "startSeconds": 497,
+        "title": "Layout"
+      },
+      {
+        "startSeconds": 566,
+        "title": "Local definitions with where"
+      },
+      {
+        "startSeconds": 614,
+        "title": "GHCi commands"
+      },
+      {
+        "startSeconds": 699,
+        "title": "Exercises"
+      }
+    ],
+    "notes": "lessons/004/README.md",
+    "transcript": "lessons/004/transcript.md",
+    "questions": "lessons/004/questions.md",
+    "exercise": "lessons/004/exercises.md",
+    "exerciseCode": "lessons/004/test.hs",
+    "checksCode": "lessons/004/Exercises.hs",
+    "independentExperiment": "lessons/004/experiment.md",
+    "transcriptKind": "timestamped paraphrase of TU Delft subtitles with slide notation",
+    "questionsKind": "original questions and verified answers based on the supplied YouTube Ask conversation",
+    "sources": {
+      "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%201%20-%20First%20Steps%20Part%202.srt",
+      "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter1.pdf",
+      "slidePages": [
+        13,
+        23
+      ],
+      "book": "inventory/book.json",
+      "bookLesson": "004",
+      "ask": "YouTube Ask (Gemini) follow-ups supplied by the learner"
+    },
+    "practice": {
+      "verifiedWith": "GHCi 9.6.6",
+      "setup": [
+        "double x = x + x",
+        "quadruple x = double (double x)",
+        "factorial n = product [1..n]",
+        "average ns = sum ns `div` length ns"
+      ],
+      "reload": {
+        "firstCount": 2,
+        "initial": "quadruple 10",
+        "added": "factorial 10"
+      },
+      "checks": [
+        {
+          "expression": "quadruple 10",
+          "answer": "40",
+          "reason": "The inner double gives 20. The outer double gives 40."
+        },
+        {
+          "expression": "take (double 2) [1,2,3,4,5,6]",
+          "answer": "[1,2,3,4]",
+          "reason": "The count is 4. The Prelude supplies take."
+        },
+        {
+          "expression": ":type take (double 2)",
+          "answer": "take (double 2) :: [a] -> [a]",
+          "reason": "After supplying the count, the function still needs a list."
+        },
+        {
+          "expression": "factorial 10",
+          "answer": "3628800",
+          "reason": "Multiply the numbers from 1 through 10."
+        },
+        {
+          "expression": "factorial 0",
+          "answer": "1",
+          "reason": "The range is empty. The empty product is 1."
+        },
+        {
+          "expression": "average [1,2,3,4,5]",
+          "answer": "3",
+          "reason": "The sum is 15 and the length is 5."
+        },
+        {
+          "expression": "average [-1,0]",
+          "answer": "-1",
+          "reason": "Integer division with div rounds down."
+        },
+        {
+          "expression": ":type average []",
+          "answer": "average [] :: Int",
+          "reason": "GHCi infers a type without evaluating the division."
+        },
+        {
+          "expression": "average []",
+          "answer": "*** Exception: divide by zero",
+          "reason": "The empty list has length zero. This definition needs a nonempty list."
+        }
+      ]
+    }
   }
 ]

@@ -382,7 +382,7 @@
         "2.7"
       ],
       "detail": {
-        "2.7": "Exercise 3 on p. 41"
+        "2.7": "Exercises 1 and 3–5, pp. 40–41"
       },
       "note": "Put two definitions in a script. Change the indentation of one, reload in GHCi and check which definitions belong together."
     },

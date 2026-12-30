@@ -4,7 +4,7 @@
 
 The **29 Haskell lessons** follow [TU Delft’s course repository](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/README.md) at [2636517d](https://github.com/fptudelft/FP101x-Content-2015/commit/2636517d418abe57cf13a7cdcadcf698d2d27a7c). The original chapter and part numbers are preserved. The separate source archive retains the book presentation and jam sessions for reference. They do not enter the study plan or progress totals.
 
-**Next chapter video** · [004 · First Steps, Part 2](README.md#chapter-1) · Load definitions and use Haskell’s naming and layout rules.
+**Next chapter video** · [005 · Types and Classes, Part 1](README.md#chapter-2) · Distinguish expression types, lists and tuples.
 
 **Chapters** · [0](#chapter-0) · [1](#chapter-1) · [2](#chapter-2) · [3](#chapter-3) · [4](#chapter-4) · [5](#chapter-5) · [6](#chapter-6) · [7](#chapter-7) · [8](#chapter-8) · [9](#chapter-9) · [10](#chapter-10) · [11](#chapter-11)
 
@@ -28,7 +28,7 @@ The 87 media links reproduce the original chapter listings. Playback on these ol
 | ID | TU Delft title | Study focus | Hutton · 2nd ed. | Video | SRT end |
 | --- | --- | --- | --- | --- | --- |
 | [003](../lessons/003/README.md) | 1. First Steps Part 1 | Try list operations and function application in GHCi. | [§2.1, §2.2, §2.3, §2.4](BOOK.md#chapter-1) | [360p](http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week0/FP101x-chapter1-part1-video.360.mp4) · [720p](http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week0/FP101x-chapter1-part1-video.720.mp4) · [1080p](http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week0/FP101x-chapter1-part1-video.mp4) | [14:47](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%201%20-%20First%20Steps%20Part%201.srt) |
-| 004 | 1. First Steps Part 2 | Load definitions and use Haskell’s naming and layout rules. | [§2.5](BOOK.md#chapter-1) | [360p](http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week0/FP101x-chapter1-part2-video.360.mp4) · [720p](http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week0/FP101x-chapter1-part2-video.720.mp4) · [1080p](http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week0/FP101x-chapter1-part2-video.mp4) | [12:29](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%201%20-%20First%20Steps%20Part%202.srt) |
+| [004](../lessons/004/README.md) | 1. First Steps Part 2 | Load definitions and use Haskell’s naming and layout rules. | [§2.5](BOOK.md#chapter-1) | [360p](http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week0/FP101x-chapter1-part2-video.360.mp4) · [720p](http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week0/FP101x-chapter1-part2-video.720.mp4) · [1080p](http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week0/FP101x-chapter1-part2-video.mp4) | [12:29](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%201%20-%20First%20Steps%20Part%202.srt) |
 
 ## Chapter 2
 

@@ -185,8 +185,17 @@
         "pdf": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter1.pdf",
         "pptx": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter1.pptx"
       },
-      "progress": {"L1": "linked", "L2": "todo", "L3": "todo", "L4": "todo", "L5": "todo", "L6": "todo", "L7": "todo", "L8": "todo"},
-      "evidence": {}
+      "progress": {"L1": "linked", "L2": "done", "L3": "done", "L4": "done", "L5": "done", "L6": "done", "L7": "done", "L8": "done"},
+      "evidence": {
+        "L2": "lessons/004/README.md",
+        "L3": "lessons/004/questions.md",
+        "L4": "lessons/004/README.md#which-definitions-belong-together",
+        "L5": "lessons/004/average.mts",
+        "L6": "lessons/004/experiment.md#two-ways-to-report-an-average",
+        "L7": "lessons/004/exercises.md#repeat-the-checks",
+        "L8": "lessons/004/README.md#essential-statement"
+      },
+      "note": "Verified the edit and reload sequence, inferred types and layout with GHCi 9.6.6. Checked 19 alternatives in HW01 exercises 1–3 and five definitions of last and init on 3,279 nonempty lists. The optional average experiment passed 3,280 list checks and five timing scenarios."
     },
     {
       "id": "005",
@@ -908,21 +917,24 @@
       "group": "HW01",
       "topic": "Names, div syntax and where clause layout",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW01/HW1_Ex1.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/004/exercises.md#repair-the-script"
     },
     {
       "file": "exercises/HW01/HW1_Ex2.hs",
       "group": "HW01",
       "topic": "Alternative definitions of last",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW01/HW1_Ex2.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/004/exercises.md#select-the-last-value"
     },
     {
       "file": "exercises/HW01/HW1_Ex3.hs",
       "group": "HW01",
       "topic": "Alternative definitions of init",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW01/HW1_Ex3.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/004/exercises.md#remove-the-last-value"
     },
     {
       "file": "exercises/HW01/HW1_Ex7.hs",
