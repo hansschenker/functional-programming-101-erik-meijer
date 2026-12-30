@@ -10,9 +10,9 @@ A study journal for Erik Meijer’s **Functional Programming 101** at TU Delft. 
 
 **12 chapters** · 29 Haskell lessons · 29 transcripts · 12 slide decks · 84 exercise files
 
-**Chapter progress** · 1 complete · 1 in progress · 27 awaiting study notes
+**Chapter progress** · 2 complete · 1 in progress · 26 awaiting study notes
 
-**Next chapter video** · [003 · First Steps, Part 1](inventory/README.md#chapter-1) · Try list operations and function application in GHCi.
+**Next chapter video** · [004 · First Steps, Part 2](inventory/README.md#chapter-1) · Load definitions and use Haskell’s naming and layout rules.
 
 <!-- /course-summary -->
 
@@ -24,11 +24,12 @@ A study journal for Erik Meijer’s **Functional Programming 101** at TU Delft. 
 | --- | --- | --- | --- |
 | [001 · Introduction, Part 1](lessons/001/README.md) | 0 | Use the value of one expression as the input to another. | [Video](https://www.youtube.com/watch?v=LWUpTXqXJ_8&list=PLV2NoRZ9uxVg&index=1) · [Transcript](lessons/001/transcript.md) · [15 questions](lessons/001/questions.md) · [RxJS exercise](lessons/001/README.md#try-it-in-rxjs) |
 | [002 · Introduction, Part 2](lessons/002/README.md) | 0 | Trace the history of functional programming and test quicksort with a duplicate pivot. | [Video](https://www.youtube.com/watch?v=4KUx8Yqh0Ss&list=PLV2NoRZ9uxVg&index=3) · [Transcript](lessons/002/transcript.md) · [12 questions](lessons/002/questions.md) · [RxJS exercise](lessons/002/README.md#try-it-in-rxjs) |
+| [003 · First Steps, Part 1](lessons/003/README.md) | 1 | Predict what a Haskell function receives. Try ten list operations in GHCi. | [Video](https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week0/FP101x-chapter1-part1-video.720.mp4) · [Transcript guide](lessons/003/transcript.md) · [18 questions](lessons/003/questions.md) · [GHCi practice](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/003) · [Haskell file](lessons/003/FirstSteps.hs) |
 
 ## How to use the journal
 
 The [reading guide](inventory/BOOK.md) matches each lesson to sections in Graham Hutton’s *Programming in Haskell*, second edition. Try `chapter 7` for TU Delft’s parsing lessons, `book 13` for Hutton’s parsing chapter or `§13.8` for arithmetic expressions. The [mapping data](inventory/book.json) keeps reading references separate from study progress.
 
-Start with the question at the top of a lesson. Its timestamps open the corresponding moments in the video. Use the transcript to revisit the explanation and open each answer to check your understanding. Independent exercises explore how the same idea works in another language.
+Start with the question at the top of a lesson. The replay links point to the corresponding moments in the video. For Lesson 003, use the TU Delft recording and [Hutton §§2.1–2.4](https://netxpert.ch/functional-programming-101-erik-meijer/#book/003). Use the transcript to revisit the explanation and open each answer to check your understanding. Independent exercises explore how the same idea works in another language.
 
 The [lesson journal](lessons.json) holds our written notes, concepts, and timestamps. The [complete inventory](inventory/course.json) holds TU Delft’s resources and the shared progress records. Use the [update guide](inventory/PROGRESS.md#update-the-tracker) when recording new work.

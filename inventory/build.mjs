@@ -10,9 +10,13 @@ const { source, layers, exercises } = data;
 // Keep the complete TU Delft catalog as provenance. Only the Haskell chapters enter the journal and site.
 const items = data.items.filter(x => x.kind === 'chapter');
 const chapters = items.filter(x => x.part === 1);
-const concepts = new Map(JSON.parse(read('../lessons.json')).map(x=>[x.lesson, x.concepts]));
+const notes = JSON.parse(read('../lessons.json'));
+const journal = new Map(notes.map(x=>[x.lesson,x]));
 const published = { source, layers, exercises, book, items: items.map(x=>({
-  ...x, concepts: concepts.get(x.id) ?? []
+  ...x, concepts: journal.get(x.id)?.concepts ?? [],
+  practice: journal.get(x.id)?.practice,
+  worksheet: journal.get(x.id)?.practice ? journal.get(x.id).exerciseCode : undefined,
+  guide: journal.get(x.id)?.transcript
 })) };
 const homework = [...new Set(exercises.map(x => x.group))];
 const subtitles = items.filter(x => x.transcript);
@@ -51,6 +55,21 @@ assert.deepEqual([data.items.length, data.items.filter(x=>x.transcript).length,
 assert.deepEqual([items.length, chapters.length, subtitles.length, variants.length,
   exercises.length, homework.length], [29,12,29,87,84,11]);
 unique(items.map(x => x.id));
+unique(notes.map(x => x.lesson));
+for (const note of notes) {
+  const item = items.find(x=>x.id === note.lesson);
+  assert(item && item.chapter === note.chapter && item.part === note.part, note.lesson);
+  for (const field of ['notes','transcript','questions','exercise','exerciseCode','independentExperiment']) {
+    if (note[field]) local(note[field]);
+  }
+  if (!note.practice) continue;
+  const {setup,checks,verifiedWith} = note.practice;
+  assert(note.exerciseCode.endsWith('.hs') && setup.length && checks.length && verifiedWith, note.lesson);
+  unique(checks.map(x=>x.expression));
+  for (const x of checks) assert(x.expression.trim() && x.answer.trim() && x.reason.trim(),note.lesson);
+  assert.equal(note.sources.subtitles,item.transcript);
+  assert.equal(note.sources.slides,item.slides.pdf);
+}
 unique(subtitles.map(x => x.transcript));
 unique(variants);
 unique(exercises.map(x => x.file));

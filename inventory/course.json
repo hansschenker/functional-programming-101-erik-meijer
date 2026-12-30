@@ -153,8 +153,17 @@
         "pdf": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter1.pdf",
         "pptx": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter1.pptx"
       },
-      "progress": {"L1": "linked", "L2": "todo", "L3": "todo", "L4": "todo", "L5": "todo", "L6": "todo", "L7": "todo", "L8": "todo"},
-      "evidence": {}
+      "progress": {"L1": "linked", "L2": "done", "L3": "done", "L4": "done", "L5": "done", "L6": "done", "L7": "done", "L8": "done"},
+      "evidence": {
+        "L2": "lessons/003/README.md",
+        "L3": "lessons/003/questions.md",
+        "L4": "lessons/003/README.md#the-cost-of-reaching-a-position",
+        "L5": "lessons/003/split.mts",
+        "L6": "lessons/003/experiment.md#two-subscriptions",
+        "L7": "lessons/003/FirstSteps.hs",
+        "L8": "lessons/003/README.md#essential-statement"
+      },
+      "note": "Checked the Ask discussion against TU Delft slides 1–12 and Hutton §§2.1–2.4. GHCi 9.6.6 passed 23 examples and 32,800 split checks. The independent experiment passed 2,369 list checks and three virtual-time scenarios."
     },
     {
       "id": "004",

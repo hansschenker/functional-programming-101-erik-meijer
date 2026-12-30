@@ -85,5 +85,155 @@
       "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%200%20-%20Introduction%20Part%202.srt",
       "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter0.pdf"
     }
+  },
+  {
+    "lesson": "003",
+    "chapter": 1,
+    "part": 1,
+    "title": "FP101x - Programming in Haskell Chapter 1 - First Steps Part 1",
+    "instructor": "Erik Meijer",
+    "url": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week0/FP101x-chapter1-part1-video.720.mp4",
+    "credit": "Erik Meijer, TU Delft · FP101x",
+    "concepts": [
+      "GHC",
+      "Glasgow Haskell Compiler",
+      "GHCi",
+      "muscle memory",
+      "Karate Kid",
+      "standard Prelude",
+      "Haskell lists",
+      "head",
+      "tail",
+      "indexing",
+      "!!",
+      "take",
+      "drop",
+      "length",
+      "sum",
+      "product",
+      "append",
+      "++",
+      "reverse",
+      "linked list traversal",
+      "function application",
+      "juxtaposition",
+      "operator precedence",
+      "left associativity",
+      "currying",
+      "function composition",
+      "multiplication"
+    ],
+    "sections": [
+      {
+        "startSeconds": 1,
+        "title": "First steps"
+      },
+      {
+        "startSeconds": 18,
+        "title": "Practice and muscle memory"
+      },
+      {
+        "startSeconds": 121,
+        "title": "GHC and GHCi"
+      },
+      {
+        "startSeconds": 209,
+        "title": "Starting GHCi"
+      },
+      {
+        "startSeconds": 229,
+        "title": "Arithmetic and grouping"
+      },
+      {
+        "startSeconds": 293,
+        "title": "The standard Prelude"
+      },
+      {
+        "startSeconds": 338,
+        "title": "Head and tail"
+      },
+      {
+        "startSeconds": 367,
+        "title": "Zero-based indexing"
+      },
+      {
+        "startSeconds": 473,
+        "title": "Take and drop"
+      },
+      {
+        "startSeconds": 513,
+        "title": "Length, sum, product, append and reverse"
+      },
+      {
+        "startSeconds": 612,
+        "title": "Function application"
+      },
+      {
+        "startSeconds": 759,
+        "title": "Precedence"
+      },
+      {
+        "startSeconds": 792,
+        "title": "Mathematics and Haskell"
+      }
+    ],
+    "notes": "lessons/003/README.md",
+    "transcript": "lessons/003/transcript.md",
+    "questions": "lessons/003/questions.md",
+    "exercise": "lessons/003/README.md#verify-the-split",
+    "exerciseCode": "lessons/003/FirstSteps.hs",
+    "independentExperiment": "lessons/003/experiment.md",
+    "transcriptKind": "timestamped paraphrase of TU Delft subtitles with slide notation",
+    "questionsKind": "original questions and checked answers based on the supplied YouTube Ask conversation",
+    "sources": {
+      "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%201%20-%20First%20Steps%20Part%201.srt",
+      "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter1.pdf",
+      "slidePages": [
+        1,
+        12
+      ],
+      "book": "inventory/book.json",
+      "bookLesson": "003",
+      "ask": "YouTube Ask (Gemini) follow-ups supplied by the learner"
+    },
+    "practice": {
+      "verifiedWith": "GHCi 9.6.6",
+      "setup": [
+        "let xs = [1,2,3,4,5] :: [Int]",
+        "let double x = 2 * x"
+      ],
+      "checks": [
+        {
+          "expression": "double 3 + 4",
+          "answer": "10",
+          "reason": "Only 3 is doubled. Add 4 to the resulting 6."
+        },
+        {
+          "expression": "double (3 + 4)",
+          "answer": "14",
+          "reason": "The parentheses make the sum the argument of double."
+        },
+        {
+          "expression": "xs !! 2",
+          "answer": "3",
+          "reason": "Index 0 selects 1, so index 2 selects the third value."
+        },
+        {
+          "expression": "take 1 (tail xs)",
+          "answer": "[2]",
+          "reason": "The tail starts at 2. Taking a prefix returns a list."
+        },
+        {
+          "expression": "take 3 xs ++ drop 3 xs",
+          "answer": "[1,2,3,4,5]",
+          "reason": "Join the prefix and the remainder in their original order."
+        },
+        {
+          "expression": "double 3 * succ 4",
+          "answer": "30",
+          "reason": "Multiply the two results, 6 and 5. Compare the last row of slide 12."
+        }
+      ]
+    }
   }
 ]
