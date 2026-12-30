@@ -1,0 +1,679 @@
+{
+  "author": "Graham Hutton",
+  "title": "Programming in Haskell",
+  "edition": 2,
+  "year": 2016,
+  "doi": "10.1017/9781316784099",
+  "pdfFile": "book/programming-in-haskell-2nd.pdf",
+  "pdfBlob": "796399e2f12fbb39de824b767103ef5caadcfc07",
+  "pdfPages": 361,
+  "chapters": {
+    "1": "Introduction",
+    "2": "First steps",
+    "3": "Types and classes",
+    "4": "Defining functions",
+    "5": "List comprehensions",
+    "6": "Recursive functions",
+    "7": "Higher-order functions",
+    "8": "Declaring types and classes",
+    "9": "The countdown problem",
+    "10": "Interactive programming",
+    "12": "Monads and more",
+    "13": "Monadic parsing",
+    "15": "Lazy evaluation"
+  },
+  "sections": {
+    "1.1": {
+      "title": "Functions",
+      "pdfPage": 21
+    },
+    "1.2": {
+      "title": "Functional programming",
+      "pdfPage": 22
+    },
+    "1.3": {
+      "title": "Features of Haskell",
+      "pdfPage": 24
+    },
+    "1.4": {
+      "title": "Historical background",
+      "pdfPage": 26
+    },
+    "1.5": {
+      "title": "A taste of Haskell",
+      "pdfPage": 28
+    },
+    "1.7": {
+      "title": "Exercises",
+      "pdfPage": 32
+    },
+    "2.1": {
+      "title": "Glasgow Haskell Compiler",
+      "pdfPage": 33
+    },
+    "2.2": {
+      "title": "Installing and starting",
+      "pdfPage": 33
+    },
+    "2.3": {
+      "title": "Standard prelude",
+      "pdfPage": 34
+    },
+    "2.4": {
+      "title": "Function application",
+      "pdfPage": 36
+    },
+    "2.5": {
+      "title": "Haskell scripts",
+      "pdfPage": 36
+    },
+    "2.7": {
+      "title": "Exercises",
+      "pdfPage": 40
+    },
+    "3.1": {
+      "title": "Basic concepts",
+      "pdfPage": 42
+    },
+    "3.2": {
+      "title": "Basic types",
+      "pdfPage": 44
+    },
+    "3.3": {
+      "title": "List types",
+      "pdfPage": 46
+    },
+    "3.4": {
+      "title": "Tuple types",
+      "pdfPage": 46
+    },
+    "3.5": {
+      "title": "Function types",
+      "pdfPage": 47
+    },
+    "3.6": {
+      "title": "Curried functions",
+      "pdfPage": 48
+    },
+    "3.7": {
+      "title": "Polymorphic types",
+      "pdfPage": 50
+    },
+    "3.8": {
+      "title": "Overloaded types",
+      "pdfPage": 51
+    },
+    "3.9": {
+      "title": "Basic classes",
+      "pdfPage": 52
+    },
+    "3.11": {
+      "title": "Exercises",
+      "pdfPage": 58
+    },
+    "4.2": {
+      "title": "Conditional expressions",
+      "pdfPage": 61
+    },
+    "4.3": {
+      "title": "Guarded equations",
+      "pdfPage": 61
+    },
+    "4.4": {
+      "title": "Pattern matching",
+      "pdfPage": 62
+    },
+    "4.5": {
+      "title": "Lambda expressions",
+      "pdfPage": 65
+    },
+    "4.6": {
+      "title": "Operator sections",
+      "pdfPage": 66
+    },
+    "5.1": {
+      "title": "Basic concepts",
+      "pdfPage": 70
+    },
+    "5.2": {
+      "title": "Guards",
+      "pdfPage": 71
+    },
+    "5.3": {
+      "title": "The zip function",
+      "pdfPage": 73
+    },
+    "5.4": {
+      "title": "String comprehensions",
+      "pdfPage": 74
+    },
+    "6.1": {
+      "title": "Basic concepts",
+      "pdfPage": 83
+    },
+    "6.2": {
+      "title": "Recursion on lists",
+      "pdfPage": 85
+    },
+    "6.3": {
+      "title": "Multiple arguments",
+      "pdfPage": 88
+    },
+    "6.4": {
+      "title": "Multiple recursion",
+      "pdfPage": 89
+    },
+    "6.8": {
+      "title": "Exercises",
+      "pdfPage": 97
+    },
+    "7.1": {
+      "title": "Basic concepts",
+      "pdfPage": 100
+    },
+    "7.2": {
+      "title": "Processing lists",
+      "pdfPage": 101
+    },
+    "7.3": {
+      "title": "The foldr function",
+      "pdfPage": 104
+    },
+    "7.5": {
+      "title": "The composition operator",
+      "pdfPage": 109
+    },
+    "7.9": {
+      "title": "Exercises",
+      "pdfPage": 118
+    },
+    "8.1": {
+      "title": "Type declarations",
+      "pdfPage": 121
+    },
+    "8.2": {
+      "title": "Data declarations",
+      "pdfPage": 122
+    },
+    "8.3": {
+      "title": "Newtype declarations",
+      "pdfPage": 124
+    },
+    "8.4": {
+      "title": "Recursive types",
+      "pdfPage": 125
+    },
+    "8.7": {
+      "title": "Abstract machine",
+      "pdfPage": 136
+    },
+    "8.9": {
+      "title": "Exercises",
+      "pdfPage": 139
+    },
+    "9.1": {
+      "title": "Introduction",
+      "pdfPage": 141
+    },
+    "9.2": {
+      "title": "Arithmetic operators",
+      "pdfPage": 142
+    },
+    "9.3": {
+      "title": "Numeric expressions",
+      "pdfPage": 143
+    },
+    "9.4": {
+      "title": "Combinatorial functions",
+      "pdfPage": 144
+    },
+    "9.5": {
+      "title": "Formalising the problem",
+      "pdfPage": 145
+    },
+    "9.6": {
+      "title": "Brute force solution",
+      "pdfPage": 146
+    },
+    "9.7": {
+      "title": "Performance testing",
+      "pdfPage": 147
+    },
+    "9.8": {
+      "title": "Combining generation and evaluation",
+      "pdfPage": 148
+    },
+    "9.9": {
+      "title": "Exploiting algebraic properties",
+      "pdfPage": 149
+    },
+    "9.11": {
+      "title": "Exercises",
+      "pdfPage": 151
+    },
+    "10.1": {
+      "title": "The problem",
+      "pdfPage": 153
+    },
+    "10.2": {
+      "title": "The solution",
+      "pdfPage": 154
+    },
+    "10.3": {
+      "title": "Basic actions",
+      "pdfPage": 155
+    },
+    "10.4": {
+      "title": "Sequencing",
+      "pdfPage": 156
+    },
+    "10.5": {
+      "title": "Derived primitives",
+      "pdfPage": 157
+    },
+    "10.6": {
+      "title": "Hangman",
+      "pdfPage": 158
+    },
+    "12.3": {
+      "title": "Monads",
+      "pdfPage": 198
+    },
+    "13.1": {
+      "title": "What is a parser?",
+      "pdfPage": 212
+    },
+    "13.2": {
+      "title": "Parsers as functions",
+      "pdfPage": 213
+    },
+    "13.3": {
+      "title": "Basic definitions",
+      "pdfPage": 214
+    },
+    "13.4": {
+      "title": "Sequencing parsers",
+      "pdfPage": 215
+    },
+    "13.5": {
+      "title": "Making choices",
+      "pdfPage": 217
+    },
+    "13.6": {
+      "title": "Derived primitives",
+      "pdfPage": 218
+    },
+    "13.7": {
+      "title": "Handling spacing",
+      "pdfPage": 222
+    },
+    "13.8": {
+      "title": "Arithmetic expressions",
+      "pdfPage": 223
+    },
+    "15.1": {
+      "title": "Introduction",
+      "pdfPage": 249
+    },
+    "15.2": {
+      "title": "Evaluation strategies",
+      "pdfPage": 251
+    },
+    "15.3": {
+      "title": "Termination",
+      "pdfPage": 254
+    },
+    "15.4": {
+      "title": "Number of reductions",
+      "pdfPage": 255
+    },
+    "15.5": {
+      "title": "Infinite structures",
+      "pdfPage": 257
+    },
+    "15.6": {
+      "title": "Modular programming",
+      "pdfPage": 259
+    },
+    "15.9": {
+      "title": "Exercises",
+      "pdfPage": 265
+    }
+  },
+  "lessons": {
+    "001": {
+      "sections": [
+        "1.2"
+      ],
+      "related": [
+        "1.1",
+        "1.3"
+      ],
+      "note": "In sum [1..10], which expression produces the list and which function consumes it? Compare Hutton’s general case with n in place of 10."
+    },
+    "002": {
+      "sections": [
+        "1.4",
+        "1.5"
+      ],
+      "related": [
+        "1.7"
+      ],
+      "detail": {
+        "1.7": "Exercise 5"
+      },
+      "note": "Trace quicksort on [2,2,1]. Where does the second 2 go if both partitions use strict comparisons?"
+    },
+    "003": {
+      "sections": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4"
+      ],
+      "related": [],
+      "note": "Try head (tail [1,2,3]) in GHCi. Which function runs on the original list?"
+    },
+    "004": {
+      "sections": [
+        "2.5"
+      ],
+      "related": [
+        "2.7"
+      ],
+      "detail": {
+        "2.7": "Exercise 3 on p. 41"
+      },
+      "note": "Put two definitions in a script. Change the indentation of one, reload in GHCi and check which definitions belong together."
+    },
+    "005": {
+      "sections": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4"
+      ],
+      "related": [],
+      "note": "Why can a tuple pair a character with a Boolean while a list needs a common element type?"
+    },
+    "006": {
+      "sections": [
+        "3.5",
+        "3.6"
+      ],
+      "related": [],
+      "note": "Compare a function that takes a pair with a curried function. What can you do after supplying just one argument?"
+    },
+    "007": {
+      "sections": [
+        "3.7",
+        "3.8",
+        "3.9"
+      ],
+      "related": [
+        "3.11"
+      ],
+      "detail": {
+        "3.11": "Exercise 4 on p. 59"
+      },
+      "note": "Predict the types of length, (==) and (+). Which operations require a type class constraint? Check with :type in GHCi."
+    },
+    "008": {
+      "sections": [
+        "4.2",
+        "4.3",
+        "4.4"
+      ],
+      "related": [],
+      "note": "Write the same decision with an if expression and with guards. Which list cases can you recognize directly by pattern matching?"
+    },
+    "009": {
+      "sections": [
+        "4.5",
+        "4.6"
+      ],
+      "related": [],
+      "note": "Rewrite the operator section (+1) as a lambda. What argument does each version still need?"
+    },
+    "010": {
+      "sections": [
+        "5.1",
+        "5.2"
+      ],
+      "related": [],
+      "note": "Look at the factors of a number. Which candidates does the generator supply, and which ones does the guard keep?"
+    },
+    "011": {
+      "sections": [
+        "5.3",
+        "5.4"
+      ],
+      "related": [],
+      "note": "Zip a string with successive indices. How can a comprehension return just the positions of a chosen character?"
+    },
+    "012": {
+      "sections": [
+        "6.1",
+        "6.2",
+        "6.3"
+      ],
+      "related": [
+        "6.8"
+      ],
+      "detail": {
+        "6.8": "Exercise 1"
+      },
+      "note": "Compare factorial with recursion on lists. What gets smaller at each call, and when does the recursion stop?"
+    },
+    "013": {
+      "sections": [
+        "6.4",
+        "6.8"
+      ],
+      "related": [
+        "1.5"
+      ],
+      "detail": {
+        "6.8": "Exercise 6c–e on p. 98"
+      },
+      "note": "Locate both recursive calls in quicksort. Then write the base case for replicate, indexing (!!) and elem."
+    },
+    "014": {
+      "sections": [
+        "7.1",
+        "7.2"
+      ],
+      "related": [
+        "7.9"
+      ],
+      "detail": {
+        "7.9": "Exercise 1"
+      },
+      "note": "Trace twice (+1) 3. How does passing a function to map differ from passing a predicate to filter?"
+    },
+    "015": {
+      "sections": [
+        "7.3"
+      ],
+      "related": [
+        "7.9"
+      ],
+      "detail": {
+        "7.9": "Exercise 3"
+      },
+      "note": "Compare sum and length as right folds. Which value replaces the empty list, and what does each step do with the head?"
+    },
+    "016": {
+      "sections": [
+        "7.5",
+        "7.2"
+      ],
+      "related": [
+        "7.9"
+      ],
+      "detail": {
+        "7.9": "Exercise 2"
+      },
+      "note": "Read odd = not . even from right to left. Try the same predicate with all, any, takeWhile and dropWhile."
+    },
+    "017": {
+      "sections": [
+        "13.1",
+        "13.2",
+        "13.3",
+        "13.5"
+      ],
+      "related": [
+        "13.4"
+      ],
+      "note": "What remains of the input after item succeeds? Follow the choice of a second parser on failure. Hutton wraps the parsing function in a newtype."
+    },
+    "018": {
+      "sections": [
+        "13.4",
+        "13.5",
+        "13.6"
+      ],
+      "related": [
+        "12.3",
+        "13.7"
+      ],
+      "detail": {
+        "12.3": "Bind and do notation"
+      },
+      "note": "Follow the unconsumed input through a do block. Meijer’s many1 corresponds to Hutton’s some. How many matches does many require?"
+    },
+    "019": {
+      "sections": [
+        "13.8"
+      ],
+      "related": [
+        "13.7"
+      ],
+      "note": "Trace 2*3+4 through the expression, term and factor parsers. Which grammar rule gives multiplication priority?"
+    },
+    "020": {
+      "sections": [
+        "10.1",
+        "10.2",
+        "10.3",
+        "10.4",
+        "10.5"
+      ],
+      "related": [
+        "12.3"
+      ],
+      "note": "Build getLine from character actions. In a do block, which line obtains a value and which action displays it?"
+    },
+    "021": {
+      "sections": [
+        "10.6"
+      ],
+      "related": [
+        "5.4"
+      ],
+      "note": "Separate the actions that read guesses from the pure function that reveals matching letters. Meijer calls it diff and Hutton calls it match."
+    },
+    "022": {
+      "sections": [
+        "8.1",
+        "8.2"
+      ],
+      "related": [
+        "8.3"
+      ],
+      "note": "Compare a type synonym for a position with the constructors of Shape. Which declaration introduces a distinct type?"
+    },
+    "023": {
+      "sections": [
+        "8.4"
+      ],
+      "related": [
+        "8.9"
+      ],
+      "detail": {
+        "8.4": "Natural numbers, pp. 125–126",
+        "8.9": "Exercise 1"
+      },
+      "note": "Write two using Zero and Succ. Which constructor determines the base case of addition?"
+    },
+    "024": {
+      "sections": [
+        "8.4",
+        "8.7"
+      ],
+      "related": [
+        "8.9"
+      ],
+      "detail": {
+        "8.4": "Trees, pp. 127–128",
+        "8.7": "Opening example only",
+        "8.9": "Exercises 5–6 on p. 140"
+      },
+      "note": "Compare evaluating a Val or Add expression with looking up a value in a search tree. When can you skip a whole branch?"
+    },
+    "025": {
+      "sections": [
+        "9.1",
+        "9.2",
+        "9.3",
+        "9.4",
+        "9.5",
+        "9.6",
+        "9.7"
+      ],
+      "related": [
+        "9.11"
+      ],
+      "detail": {
+        "9.11": "Exercise 4"
+      },
+      "note": "Follow the target 765 from the rules to brute force. How many candidate expressions must the solver consider before filtering by value?"
+    },
+    "026": {
+      "sections": [
+        "9.8"
+      ],
+      "related": [],
+      "note": "Why carry an expression together with its value? Find a case where this lets the solver discard an invalid branch early."
+    },
+    "027": {
+      "sections": [
+        "9.9"
+      ],
+      "related": [],
+      "note": "Try ordering the operands of addition and skipping multiplication by one. Which expressions disappear, and why can you still reach the same targets?"
+    },
+    "028": {
+      "sections": [
+        "15.1",
+        "15.2",
+        "15.3",
+        "15.4",
+        "15.5",
+        "15.6"
+      ],
+      "related": [
+        "15.9"
+      ],
+      "detail": {
+        "15.6": "Opening example",
+        "15.9": "Exercise 2"
+      },
+      "note": "Trace head ones and take 5 ones. How much of the infinite list must each expression inspect?"
+    },
+    "029": {
+      "sections": [
+        "15.6"
+      ],
+      "related": [
+        "5.2"
+      ],
+      "detail": {
+        "15.6": "Prime sieve, pp. 260–262",
+        "5.2": "Bounded primes on p. 72"
+      },
+      "note": "Compare the finite list of primes from Lesson 010 with the infinite sieve. What makes take 10 primes finish?"
+    }
+  }
+}

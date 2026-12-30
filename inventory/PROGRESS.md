@@ -1,6 +1,6 @@
 # Progress across eight layers
 
-[Study journal](../README.md) · [Recordings](README.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
+[Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
 
 **Chapter progress** · 1 complete · 1 in progress · 27 awaiting study notes
 

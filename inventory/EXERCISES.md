@@ -1,6 +1,6 @@
 # Exercise inventory
 
-[Study journal](../README.md) · [Recordings](README.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
+[Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
 
 **84 Haskell files in 11 homework sets.** 0 checked · 0 in progress · 84 open.
 

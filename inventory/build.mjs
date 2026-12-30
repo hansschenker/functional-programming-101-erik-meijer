@@ -5,12 +5,13 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const path = name => new URL(name, import.meta.url);
 const read = name => readFileSync(path(name), 'utf8');
 const data = JSON.parse(read('course.json'));
+const book = JSON.parse(read('book.json'));
 const { source, layers, exercises } = data;
 // Keep the complete TU Delft catalog as provenance. Only the Haskell chapters enter the journal and site.
 const items = data.items.filter(x => x.kind === 'chapter');
 const chapters = items.filter(x => x.part === 1);
 const concepts = new Map(JSON.parse(read('../lessons.json')).map(x=>[x.lesson, x.concepts]));
-const published = { source, layers, exercises, items: items.map(x=>({
+const published = { source, layers, exercises, book, items: items.map(x=>({
   ...x, concepts: concepts.get(x.id) ?? []
 })) };
 const homework = [...new Set(exercises.map(x => x.group))];
@@ -53,6 +54,31 @@ unique(items.map(x => x.id));
 unique(subtitles.map(x => x.transcript));
 unique(variants);
 unique(exercises.map(x => x.file));
+// The 2015 course and Hutton's second edition use different chapter orders.
+const bookChapter = ref => ref.split('.')[0];
+const primaryChapters = [1,2,3,4,5,6,7,13,10,8,9,15];
+assert.equal(book.edition, 2);
+assert.deepEqual(Object.keys(book.lessons).sort(), items.map(x=>x.id).sort(), 'Book map must cover each lesson');
+const used = new Set();
+for (const {id,chapter} of items) {
+  const entry = book.lessons[id];
+  assert(entry.sections.length && entry.note.trim(), 'Missing reading for '+id);
+  const refs = [...entry.sections, ...entry.related];
+  unique(refs);
+  for (const ref of refs) {
+    assert(book.sections[ref] && book.chapters[bookChapter(ref)], 'Unknown book section '+ref+' for '+id);
+    used.add(ref);
+  }
+  assert(entry.sections.every(ref=>Number(bookChapter(ref)) === primaryChapters[chapter]), 'Check main chapter for '+id);
+  for (const [ref,detail] of Object.entries(entry.detail ?? {})) assert(refs.includes(ref) && detail.trim(), id);
+}
+assert.equal(used.size, Object.keys(book.sections).length, 'Unused book section');
+let lastPage = 1;
+for (const [ref,{title,pdfPage}] of Object.entries(book.sections)) {
+  assert(/^\d+\.\d+$/.test(ref) && title.trim() && Number.isInteger(pdfPage) &&
+    pdfPage >= lastPage && pdfPage <= book.pdfPages, 'Check title or PDF page for '+ref);
+  lastPage = pdfPage;
+}
 for (const [i,x] of items.entries()) {
   assert(!i || x.sourceLine > items[i-1].sourceLine, 'Unexpected course sequence');
   assert.equal(Object.keys(x.progress).length, layers.length, x.id);
@@ -83,7 +109,7 @@ for (const x of exercises) {
   }
 }
 
-const nav = '[Study journal](../README.md) · [Recordings](README.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)';
+const nav = '[Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)';
 const sourceRef = link('TU Delft’s course repository',source.readme) + ' at ' + link(source.commit.slice(0,8),
   'https://github.com/' + source.repository + '/commit/' + source.commit);
 const summary = '**Chapter progress** · ' + items.filter(complete).length + ' complete · ' +
@@ -99,8 +125,10 @@ const overview = pages([
   nextLink('inventory/')
 ]).trimEnd();
 
-const recordingTable = group => table(['ID','TU Delft title','Study focus','Video','SRT end'],group.map(x => [
+const refsLabel = refs => refs.map(s=>'§'+s).join(', ');
+const recordingTable = group => table(['ID','TU Delft title','Study focus','Hutton · 2nd ed.','Video','SRT end'],group.map(x => [
   x.evidence.L2 ? link(x.id, '../'+x.evidence.L2) : x.id, x.title, x.focus,
+  link(refsLabel(book.lessons[x.id].sections), 'BOOK.md#'+section(x)),
   join([x.youtube && link('YouTube',x.youtube), ...Object.entries(x.video).map(([label,url]) =>
     link(label === 'video' ? 'edX' : label,url))]),
   x.transcript ? link(stamp(x.subtitleEndMs), x.transcript) : 'No SRT'
@@ -126,6 +154,35 @@ const recordings = pages([
   'All ' + items.length + ' chapter parts have subtitles. Chapter 7 uses the shorter title “Functional Parser” in the subtitle filenames.',
   'The archive also contains the ' + link('homework instructions',source.exerciseGuide) + ' and a ' +
     link('historical Mac installer',source.legacyInstaller) + '. The installer is outside the lesson and exercise counts.'
+]);
+
+const liveBook = 'https://netxpert.ch/functional-programming-101-erik-meijer/#book';
+const bookRefs = (entry,refs) => refs.map(ref=>{
+  const s = book.sections[ref];
+  return join(['**§'+ref+'** '+s.title,'p. '+s.pdfPage,entry.detail?.[ref]]);
+}).join('<br>') || '—';
+const bookPage = pages([
+  '# FP101x · Reading guide', nav,
+  book.author + ', ' + link('*'+book.title+'*','https://doi.org/'+book.doi) + ', second edition ('+book.year+'). '+
+    link('Search the interactive book map',liveBook)+' · '+link('Mapping data','book.json'),
+  'We matched each part in '+sourceRef+' to the second edition by topic and example. The 2015 course predates this edition. The matches and study questions are our own. Related sections offer practice or background.',
+  'Pages count from the cover of the '+book.pdfPages+'-page PDF in `'+book.pdfFile+'`. The first page listed is where the section begins. Use section numbers with other copies. Select a lesson ID to open that reading in the browser.',
+  table(['TU Delft chapter','Lessons','Hutton chapter'],chapters.map(x=>{
+    const group = items.filter(y=>y.chapter===x.chapter);
+    const n = bookChapter(book.lessons[x.id].sections[0]);
+    return [link(x.chapter+' · '+chapterName(x),'#'+section(x)),x.id+'–'+group.at(-1).id,n+' · '+book.chapters[n]];
+  })),
+  ...chapters.flatMap(x=>[
+    '## Chapter '+x.chapter,
+    link(chapterName(x),'README.md#'+section(x)),
+    table(['Lesson','Main sections','Related reading','Study question'],items.filter(y=>y.chapter===x.chapter).map(y=>{
+      const entry = book.lessons[y.id];
+      return [link(y.id,liveBook+'/'+y.id)+' · Part '+y.part,bookRefs(entry,entry.sections),
+        bookRefs(entry,entry.related),entry.note];
+    }))
+  ]),
+  '## Maintaining the map',
+  'Update [book.json](book.json) by lesson ID. Keep the section titles and page numbers in book order. Then run the [inventory checks](PROGRESS.md#update-the-tracker).'
 ]);
 
 const statusLabel = {linked:'Linked', gap:'Gap', done:'✓', partial:'Partial',todo:'·',na:'N/A'};
@@ -192,7 +249,7 @@ const replace = (file, pattern, value) => {
   return text.replace(pattern, (_, start, end) => start + value + end);
 };
 const generated = {
-  'README.md': recordings, 'PROGRESS.md': progress, 'EXERCISES.md': homeworkPage,
+  'README.md': recordings, 'BOOK.md': bookPage, 'PROGRESS.md': progress, 'EXERCISES.md': homeworkPage,
   '../README.md': replace('../README.md', /(<!-- course-summary -->)[\s\S]*?(<!-- \/course-summary -->)/, '\n\n'+overview+'\n\n'),
   'index.html': replace('index.html', /(<script id="inventory-data" type="application\/json">)[\s\S]*?(<\/script>)/,
     JSON.stringify(published).replaceAll('<','\\u003c'))
@@ -202,4 +259,4 @@ for(const [file, text] of Object.entries(generated)){
   if(check) assert(read(file) === text, 'Stale view: ' + file + '. Run node inventory/build.mjs');
   else writeFileSync(path(file),text);
 }
-console.log((check?'Verified':'Updated')+' '+items.length+' recordings, '+layers.length+' layers and '+exercises.length+' homework files.');
+console.log((check?'Verified':'Updated')+' '+items.length+' recordings, '+used.size+' book sections, '+layers.length+' layers and '+exercises.length+' homework files.');
