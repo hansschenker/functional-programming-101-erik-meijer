@@ -1,6 +1,20 @@
 # Functional Programming 101 · Erik Meijer
 
-A study journal for [FP101x — Introduction to Functional Programming](https://www.youtube.com/playlist?list=PLV2NoRZ9uxVg). Each lesson follows one video. Lesson numbers follow viewing order, while chapter and part numbers follow the course.
+A study journal for [FP101x — Introduction to Functional Programming](https://www.youtube.com/playlist?list=PLV2NoRZ9uxVg). Each lesson follows one video. Lessons 001–029 follow the numbered chapter videos. The book presentation and jam sessions keep separate IDs so they fit into TU Delft’s order without renumbering our notes.
+
+**[Complete course inventory](inventory/README.md) · [Eight-layer progress](inventory/PROGRESS.md) · [Homework index](inventory/EXERCISES.md) · [Search offline](https://github.com/hansschenker/functional-programming-101-erik-meijer/raw/refs/heads/main/inventory/index.html)**
+
+<!-- course-summary -->
+
+**12 chapters** · 29 chapter videos · 7 jam sessions · 1 book presentation · 34 transcripts · 12 slide decks · 84 exercise files
+
+**Chapter progress** · 1 complete · 1 in progress · 27 awaiting study notes
+
+**Next chapter video** · [003 · First Steps, Part 1](inventory/README.md#chapter-1) · Try list operations and function application in GHCi.
+
+<!-- /course-summary -->
+
+For the searchable table, download [index.html](inventory/index.html) and open it locally. It includes the catalog and progress snapshot. The linked materials open online.
 
 ## Video index
 
@@ -13,4 +27,4 @@ A study journal for [FP101x — Introduction to Functional Programming](https://
 
 Start with the question at the top of a lesson. Its timestamps open the corresponding moments in the video. Use the transcript to revisit the explanation and open each answer to check your understanding. Independent exercises explore how the same idea works in another language.
 
-The [JSON index](lessons.json) records the source, key concepts, section start times in seconds and study files for each video. To add a video, create the next numbered folder under `lessons/` and update both indexes. Keep the original chapter and part numbers even when several videos belong to the same chapter.
+The [lesson journal](lessons.json) holds our written notes, concepts, and timestamps. The [complete inventory](inventory/course.json) holds TU Delft’s resources and the progress of every recording and exercise. Use the [update guide](inventory/PROGRESS.md#update-the-tracker) when recording new work.

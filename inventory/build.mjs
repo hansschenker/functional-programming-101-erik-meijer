@@ -1,0 +1,206 @@
+// Regenerate the journal views from the reviewed course snapshot. No network or npm packages.
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const path = name => new URL(name, import.meta.url);
+const read = name => readFileSync(path(name), 'utf8');
+const data = JSON.parse(read('course.json'));
+const { source, items, layers, exercises } = data;
+const lessons = items.filter(x => x.kind === 'chapter');
+const chapters = lessons.filter(x => x.part === 1);
+const homework = [...new Set(exercises.map(x => x.group))];
+const jams = items.filter(x => x.kind === 'jam');
+const subtitles = items.filter(x => x.transcript);
+const noSubs = items.filter(x => !x.transcript);
+const isDone = status => status === 'done' || status === 'linked';
+const complete = x => Object.values(x.progress).every(s => isDone(s) || s === 'na');
+const started = x => layers.slice(1).some(({ id }) => ['done','partial'].includes(x.progress[id]));
+const next = lessons.find(x => !started(x));
+const variants = items.flatMap(x => Object.values(x.video));
+const blob = 'https://github.com/' + source.repository + '/blob/' + source.commit + '/';
+const unique = arr => assert.equal(new Set(arr).size, arr.length, 'Duplicate ID or resource');
+const link = (text, url) => '[' + text + '](' + url + ')';
+const table = (head, rows) => [head, head.map(() => '---'), ...rows]
+  .map(row => '| ' + row.join(' | ') + ' |').join('\n');
+const join = xs => xs.filter(Boolean).join(' · ');
+const pages = parts => parts.filter(Boolean).join('\n\n') + '\n';
+const chapterName = x => x.title.replace(/^\d+\. /, '').replace(/ Part \d+$/, '');
+const section = x => x.kind === 'book' ? 'book-presentation' :
+  x.kind === 'jam' ? x.id.toLowerCase() : 'chapter-' + x.chapter;
+const hw = n => 'HW' + String(n).padStart(2, '0');
+const stamp = ms => {
+  const seconds = Math.round(ms / 1000);
+  return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0');
+};
+const local = location => {
+  const [file, hash] = location.split('#');
+  assert(file && !file.startsWith('/') && !file.split('/').includes('..'), location);
+  const text = read('../' + file);
+  if (hash) assert(text.split('\n').some(line => /^#+ /.test(line) &&
+    line.replace(/^#+ /,'').toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu,'').replaceAll(' ','-') === hash),
+    'Missing evidence heading ' + location);
+};
+
+// Counts describe the pinned 2015 archive. Review these checks alongside any new source revision.
+assert.deepEqual(layers.map(x => x.id), Array.from({length:8}, (_,i) => 'L' + (i+1)));
+assert.deepEqual([items.length, lessons.length, chapters.length, jams.length, subtitles.length,
+  variants.length, exercises.length, homework.length], [37,29,12,7,34,109,84,11]);
+unique(items.map(x => x.id));
+unique(subtitles.map(x => x.transcript));
+unique(variants);
+unique(exercises.map(x => x.file));
+for (const [i,x] of items.entries()) {
+  assert(!i || x.sourceLine > items[i-1].sourceLine, 'Unexpected course sequence');
+  assert.equal(Object.keys(x.progress).length, layers.length, x.id);
+  assert.equal(x.progress.L1, x.transcript ? 'linked' : 'gap', x.id);
+  assert(Object.values(x.video).every(href => /^https?:\/\/.+\.mp4$/.test(href)), x.id);
+  if (x.transcript) assert(x.transcript.startsWith(blob + 'transcripts/') && x.subtitleEndMs > 0, x.id);
+  if (x.kind === 'chapter') {
+    for (const ext of ['pdf','pptx']) assert.equal(x.slides[ext], blob + 'slides/Chapter' + x.chapter + '.' + ext);
+    assert(x.transcript.includes('Chapter%20'+x.chapter+'%20') && x.transcript.endsWith('Part%20'+x.part+'.srt'), x.id);
+  }
+  for (const {id} of layers.slice(1)) {
+    const s = x.progress[id];
+    assert(['todo','partial','done','na'].includes(s), x.id + ' ' + id);
+    if (s === 'na') assert(x.note?.trim(), 'Explain the exemption for ' + x.id);
+    if (s === 'done' || s === 'partial') {
+      assert(x.evidence[id], 'Missing evidence for ' + x.id + ' ' + id);
+      local(x.evidence[id]);
+    }
+  }
+}
+for (const x of exercises) {
+  assert.equal(x.url, blob + x.file);
+  assert.equal(x.group, x.file.split('/')[1]);
+  assert(['todo','partial','done'].includes(x.status), x.file);
+  if (x.status !== 'todo') {
+    assert(x.evidence, 'Link work for ' + x.file);
+    local(x.evidence);
+  }
+}
+
+const nav = '[Study journal](../README.md) · [Recordings](README.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [JSON](course.json)';
+const sourceRef = link('TU Delft’s course repository',source.readme) + ' at ' + link(source.commit.slice(0,8),
+  'https://github.com/' + source.repository + '/commit/' + source.commit);
+const summary = '**Chapter progress** · ' + lessons.filter(complete).length + ' complete · ' +
+  lessons.filter(x => started(x) && !complete(x)).length + ' in progress · ' +
+  lessons.filter(x => !started(x)).length + ' awaiting study notes';
+const nextLink = prefix => next ? '**Next chapter video** · ' + link(next.id + ' · ' + chapterName(next) + ', Part ' + next.part,
+  prefix + 'README.md#' + section(next)) + ' · ' + next.focus : '';
+const overview = pages([
+  '**' + chapters.length + ' chapters** · ' + lessons.length + ' chapter videos · ' + jams.length +
+  ' jam sessions · 1 book presentation · ' + subtitles.length + ' transcripts · ' + chapters.length +
+  ' slide decks · ' + exercises.length + ' exercise files',
+  summary,
+  nextLink('inventory/')
+]).trimEnd();
+
+const recordingTable = group => table(['ID','TU Delft title','Study focus','Video','SRT end'],group.map(x => [
+  x.evidence.L2 ? link(x.id, '../'+x.evidence.L2) : x.id, x.title, x.focus,
+  join([x.youtube && link('YouTube',x.youtube), ...Object.entries(x.video).map(([label,url]) =>
+    link(label === 'video' ? 'edX' : label,url))]),
+  x.transcript ? link(stamp(x.subtitleEndMs), x.transcript) : 'No SRT'
+]));
+const sections = items.flatMap(x => {
+  if (x.kind === 'chapter' && x.part !== 1) return [];
+  if (x.kind !== 'chapter') return ['## ' + (x.kind === 'book' ? 'Book presentation' : x.id),
+    recordingTable([x])];
+  const group = hw(x.chapter);
+  return ['## Chapter ' + x.chapter,
+    join(['**' + chapterName(x) + '**',link('PDF', x.slides.pdf),link('PowerPoint',x.slides.pptx),
+      homework.includes(group) && link(group,'EXERCISES.md#'+group.toLowerCase()),
+      x.chapter === 0 && link('Related quicksort exercise','EXERCISES.md#hw01')]),
+    recordingTable(lessons.filter(y => y.chapter === x.chapter))];
+});
+const recordings = pages([
+  '# FP101x · Course inventory', nav,
+  'All **' + items.length + ' recordings** follow ' + sourceRef + '. The numbered lessons keep their chapter and part. BOOK and J01–J07 identify the presentation and jam sessions.',
+  nextLink(''),
+  '**Chapters** · ' + join(chapters.map(x => link(String(x.chapter),'#chapter-'+x.chapter))),
+  '**Extras** · ' + join(items.filter(x => x.kind !== 'chapter').map(x =>
+    link(x.title.replace('Jam Session - ','').replace('Functional Programming in ',''),'#'+section(x)))),
+  'Choose a resolution for the original MP4. The **SRT end** link opens the official subtitles and shows the last cue rounded to the nearest second, a guide to study time. Linked IDs open our notes. Slide decks cover a whole chapter.',
+  'The ' + variants.length + ' media links reproduce the source listing, including the single edX link for QuickCheck. Playback on these older hosts is unverified. The guide uses our own topic labels. Homework links are based on subject matter.',
+  ...sections,
+  '## Source notes',
+  'All ' + lessons.length + ' chapter parts have subtitles. No separate decks are listed for the extras. ' +
+    noSubs.map(x => x.id + ' (' + x.title.split(' in ').pop().replace('Jam Session - Testing and Debugging with ', '') + ')').join(', ') +
+    ' have no SRT in this revision.',
+  'Chapter 7 uses the shorter title “Functional Parser” in the subtitle filenames. The Church Numerals session is the student demo on higher-order functions. Its fourth cue identifies the topic.',
+  'The archive also contains the ' + link('homework instructions',source.exerciseGuide) + ' and a ' +
+    link('historical Mac installer',source.legacyInstaller) + '. The installer is outside the lesson and exercise counts.'
+]);
+
+const statusLabel = {linked:'Linked', gap:'Gap', done:'✓', partial:'Partial',todo:'·',na:'N/A'};
+const cell = (x,id) => {
+  const label = statusLabel[x.progress[id]];
+  if(id === 'L1') return link(label,'README.md#'+section(x));
+  return x.evidence[id] ? link(label,'../'+x.evidence[id]) : label;
+};
+const breakdown = table(['Layer','Work to record','Done or linked','Partial or gap','To do','N/A'],layers.map(l=>{
+  const values = items.map(x => x.progress[l.id]);
+  const count = (...states) => values.filter(x => states.includes(x)).length;
+  return ['**'+l.id+' · '+l.name+'**',l.description,count('done','linked'),count('partial','gap'),count('todo'),count('na')];
+}));
+const matrix = table(['ID','Recording',...layers.map(l=>l.id)],items.map(x=>[
+  x.id, link(x.title.replace('Jam Session - ','').replace('Functional Programming in ', ''), 'README.md#'+section(x)),
+  ...layers.map(l=>cell(x,l.id))]));
+const progress = pages([
+  '# Progress across eight layers',nav,summary,nextLink(''),
+  '## Layer totals',
+  'These counts include all ' + items.length + ' recordings. L1 measures catalog coverage. L2–L8 track our contributions. Viewing and homework completion are independent of these counts.',
+  breakdown,
+  '## Evidence by recording',
+  '**Linked** means that the original media links, transcript and any chapter deck are indexed. **Gap** flags a missing transcript. Click a **✓** or **Partial** to open the completed or partial work. A dot marks work still to do. **N/A** requires an explanation.',
+  matrix,
+  '## Review notes',
+  ...items.filter(x=>x.note).map(x=>'**'+x.id+'** · '+x.note),
+  '## Update the tracker',
+  '1. Find the ID in [course.json](course.json). Each recording has eight entries in `progress`. Keep L1 aligned with the source inventory. For L2–L8 choose `todo`, `partial`, `done` or `na`.\n' +
+  '2. For partial or completed work, add a matching entry in `evidence`, such as `"L3": "lessons/003/questions.md"`. Paths start at the repository root. Explain any `na` entry in `note`.\n' +
+  '3. For an exercise, change its own `status` from `todo` to `partial` or `done` and add an `evidence` path. Register new notes in [lessons.json](../lessons.json) and the [journal](../README.md#video-index).',
+  'From the project root, regenerate the tables, journal summary and offline view with Node.js. The second command checks the snapshot, evidence links and rendered files without writing changes.',
+  '```bash\nnode inventory/build.mjs\nnode inventory/build.mjs --check\n```',
+  'Commit the data and regenerated views together. Source links stay pinned to the reviewed revision until a new comparison with TU Delft.'
+]);
+
+const bySet = group => exercises.filter(e => e.group === group);
+const topic = group => {
+  const n = Number(group.slice(2));
+  const row = chapters.find(x => x.chapter === n);
+  return row ? link(n+' · '+chapterName(row),'README.md#chapter-'+n) : 'No matching chapter';
+};
+const homeworkPage = pages([
+  '# Exercise inventory', nav,
+  '**' + exercises.length + ' Haskell files in ' + homework.length + ' homework sets.** ' +
+    exercises.filter(e=>e.status==='done').length + ' checked · ' +
+    exercises.filter(e=>e.status==='partial').length + ' in progress · ' +
+    exercises.filter(e=>e.status==='todo').length + ' open.',
+  'Each filename opens the original code. The topics and chapter links are our reading guide. Some files contain possible answers or partial definitions. '+link('TU Delft’s guidance',source.exerciseGuide)+' warns of typos and recommends checking the MOOC question.',
+  table(['Set','Files','Related chapter','Checked'],homework.map(group=>[
+    link(group,'#'+group.toLowerCase()),bySet(group).length,topic(group),bySet(group).filter(e=>e.status==='done').length])),
+  'There is no HW00 or HW02 directory in this snapshot. HW01 also revisits [quicksort from Chapter 0](../lessons/002/README.md#the-missing-equals-sign). HW12 has no corresponding recording or deck. File numbers follow the originals, including gaps.',
+  ...homework.flatMap(group=>['## '+group,
+    group === 'HW12' && 'Exercises 4 and 5 have identical source content. Each retains its own link and progress.',
+    table(['Source file','Topic','Progress'],bySet(group).map(x=>[
+      link(x.file.split('/').pop(),x.url),x.topic,x.evidence ? link(statusLabel[x.status],'../'+x.evidence) : 'To do'
+    ]))])
+]);
+
+const replace = (file, pattern, value) => {
+  const text = read(file);
+  assert(pattern.test(text), 'Missing generated block in '+file);
+  return text.replace(pattern, (_, start, end) => start + value + end);
+};
+const generated = {
+  'README.md': recordings, 'PROGRESS.md': progress, 'EXERCISES.md': homeworkPage,
+  '../README.md': replace('../README.md', /(<!-- course-summary -->)[\s\S]*?(<!-- \/course-summary -->)/, '\n\n'+overview+'\n\n'),
+  'index.html': replace('index.html', /(<script id="inventory-data" type="application\/json">)[\s\S]*?(<\/script>)/,
+    JSON.stringify(data).replaceAll('<','\\u003c'))
+};
+const check = process.argv.includes('--check');
+for(const [file, text] of Object.entries(generated)){
+  if(check) assert(read(file) === text, 'Stale view: ' + file + '. Run node inventory/build.mjs');
+  else writeFileSync(path(file),text);
+}
+console.log((check?'Verified':'Updated')+' '+items.length+' recordings, '+layers.length+' layers and '+exercises.length+' homework files.');

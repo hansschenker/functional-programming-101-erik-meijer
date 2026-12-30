@@ -1,6 +1,6 @@
 # 001 · Introduction, Part 1
 
-[Course index](../../README.md) · [Watch the video](https://www.youtube.com/watch?v=LWUpTXqXJ_8&list=PLV2NoRZ9uxVg&index=1&t=12s) · [Read the transcript](transcript.md) · [Review 15 questions](questions.md)
+[Course index](../../README.md) · [Original materials](../../inventory/README.md#chapter-0) · [Watch the video](https://www.youtube.com/watch?v=LWUpTXqXJ_8&list=PLV2NoRZ9uxVg&index=1&t=12s) · [Read the transcript](transcript.md) · [Review 15 questions](questions.md)
 
 **How can you add the numbers from 1 to 10 without writing a loop or naming a running total?**
 
@@ -48,8 +48,10 @@ The work of accumulating the total is inside `sum`. The caller supplies **one li
 
 Meijer mentions Java 8 streams at [07:59](https://www.youtube.com/watch?v=LWUpTXqXJ_8&t=479s) and leaves the details for a later lesson.
 
-> **Essential statement · Study note**
->
+## Essential statement
+
+*Study note*
+
 > An expression produces a value. We compose expressions when we use that value as input to a larger expression.
 
 ## Test the idea

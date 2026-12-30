@@ -1,6 +1,6 @@
 # 002 · Introduction, Part 2
 
-[Course index](../../README.md) · [Part 1](../001/README.md) · [Watch Part 2](https://www.youtube.com/watch?v=4KUx8Yqh0Ss&list=PLV2NoRZ9uxVg&index=3) · [Reconstructed transcript](transcript.md) · [12 questions](questions.md)
+[Course index](../../README.md) · [Original materials](../../inventory/README.md#chapter-0) · [Part 1](../001/README.md) · [Watch Part 2](https://www.youtube.com/watch?v=4KUx8Yqh0Ss&list=PLV2NoRZ9uxVg&index=3) · [Reconstructed transcript](transcript.md) · [12 questions](questions.md)
 
 **Can a sorting function put every number in order and still give the wrong answer?**
 
@@ -64,8 +64,10 @@ For a finite list with a total order, three observations explain why this works.
 
 At [11:29](https://www.youtube.com/watch?v=4KUx8Yqh0Ss&t=689s) Meijer separates this explanation from the cost of executing it. The list version builds partitions. An in-place implementation rearranges an array and can still use stack space for recursion.
 
-> **Essential statement · Study note**
->
+## Essential statement
+
+*Study note*
+
 > A correct sort must put the values in order and preserve how many times each one occurs. The input `[3, 3]` tests the part of the rule that `[3, 1, 4]` never touches.
 
 ## Try it in RxJS
