@@ -1,12 +1,14 @@
 # Functional Programming 101 · Erik Meijer
 
-A study journal for [FP101x — Introduction to Functional Programming](https://www.youtube.com/playlist?list=PLV2NoRZ9uxVg). Each lesson follows one video. Lessons 001–029 follow the numbered chapter videos. The book presentation and jam sessions keep separate IDs so they fit into TU Delft’s order without renumbering our notes.
+A study journal for Erik Meijer’s **Functional Programming 101** at TU Delft. Lessons 001–029 follow the concepts taught through Haskell. The [original source archive](inventory/course.json) keeps the full TU Delft listing separate from our study plan.
 
-**[Complete course inventory](inventory/README.md) · [Eight-layer progress](inventory/PROGRESS.md) · [Homework index](inventory/EXERCISES.md) · [Search offline](https://github.com/hansschenker/functional-programming-101-erik-meijer/raw/refs/heads/main/inventory/index.html)**
+**[Search the Haskell course](https://netxpert.ch/functional-programming-101-erik-meijer/) · [My progress](https://netxpert.ch/functional-programming-101-erik-meijer/#personal)**
+
+[Haskell lectures](inventory/README.md) · [Eight-layer journal](inventory/PROGRESS.md) · [Homework index](inventory/EXERCISES.md) · [Offline copy](https://github.com/hansschenker/functional-programming-101-erik-meijer/raw/refs/heads/main/inventory/index.html)
 
 <!-- course-summary -->
 
-**12 chapters** · 29 chapter videos · 7 jam sessions · 1 book presentation · 34 transcripts · 12 slide decks · 84 exercise files
+**12 chapters** · 29 Haskell lessons · 29 transcripts · 12 slide decks · 84 exercise files
 
 **Chapter progress** · 1 complete · 1 in progress · 27 awaiting study notes
 
@@ -14,7 +16,7 @@ A study journal for [FP101x — Introduction to Functional Programming](https://
 
 <!-- /course-summary -->
 
-For the searchable table, download [index.html](inventory/index.html) and open it locally. It includes the catalog and progress snapshot. The linked materials open online.
+**Journal progress** links to our shared work. **My progress** starts empty. Select any layer or exercise to cycle through To do, Partial and Done. Personal marks stay in this browser and can be cleared with site data. For offline search, download [index.html](inventory/index.html) and open it locally. Resource links need an internet connection.
 
 ## Video index
 
@@ -27,4 +29,4 @@ For the searchable table, download [index.html](inventory/index.html) and open i
 
 Start with the question at the top of a lesson. Its timestamps open the corresponding moments in the video. Use the transcript to revisit the explanation and open each answer to check your understanding. Independent exercises explore how the same idea works in another language.
 
-The [lesson journal](lessons.json) holds our written notes, concepts, and timestamps. The [complete inventory](inventory/course.json) holds TU Delft’s resources and the progress of every recording and exercise. Use the [update guide](inventory/PROGRESS.md#update-the-tracker) when recording new work.
+The [lesson journal](lessons.json) holds our written notes, concepts, and timestamps. The [complete inventory](inventory/course.json) holds TU Delft’s resources and the shared progress records. Use the [update guide](inventory/PROGRESS.md#update-the-tracker) when recording new work.

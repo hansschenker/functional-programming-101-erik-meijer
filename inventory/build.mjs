@@ -5,17 +5,20 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const path = name => new URL(name, import.meta.url);
 const read = name => readFileSync(path(name), 'utf8');
 const data = JSON.parse(read('course.json'));
-const { source, items, layers, exercises } = data;
-const lessons = items.filter(x => x.kind === 'chapter');
-const chapters = lessons.filter(x => x.part === 1);
+const { source, layers, exercises } = data;
+// Keep the complete TU Delft catalog as provenance. Only the Haskell chapters enter the journal and site.
+const items = data.items.filter(x => x.kind === 'chapter');
+const chapters = items.filter(x => x.part === 1);
+const concepts = new Map(JSON.parse(read('../lessons.json')).map(x=>[x.lesson, x.concepts]));
+const published = { source, layers, exercises, items: items.map(x=>({
+  ...x, concepts: concepts.get(x.id) ?? []
+})) };
 const homework = [...new Set(exercises.map(x => x.group))];
-const jams = items.filter(x => x.kind === 'jam');
 const subtitles = items.filter(x => x.transcript);
-const noSubs = items.filter(x => !x.transcript);
 const isDone = status => status === 'done' || status === 'linked';
 const complete = x => Object.values(x.progress).every(s => isDone(s) || s === 'na');
 const started = x => layers.slice(1).some(({ id }) => ['done','partial'].includes(x.progress[id]));
-const next = lessons.find(x => !started(x));
+const next = items.find(x => !started(x));
 const variants = items.flatMap(x => Object.values(x.video));
 const blob = 'https://github.com/' + source.repository + '/blob/' + source.commit + '/';
 const unique = arr => assert.equal(new Set(arr).size, arr.length, 'Duplicate ID or resource');
@@ -25,8 +28,7 @@ const table = (head, rows) => [head, head.map(() => '---'), ...rows]
 const join = xs => xs.filter(Boolean).join(' · ');
 const pages = parts => parts.filter(Boolean).join('\n\n') + '\n';
 const chapterName = x => x.title.replace(/^\d+\. /, '').replace(/ Part \d+$/, '');
-const section = x => x.kind === 'book' ? 'book-presentation' :
-  x.kind === 'jam' ? x.id.toLowerCase() : 'chapter-' + x.chapter;
+const section = x => 'chapter-' + x.chapter;
 const hw = n => 'HW' + String(n).padStart(2, '0');
 const stamp = ms => {
   const seconds = Math.round(ms / 1000);
@@ -43,8 +45,10 @@ const local = location => {
 
 // Counts describe the pinned 2015 archive. Review these checks alongside any new source revision.
 assert.deepEqual(layers.map(x => x.id), Array.from({length:8}, (_,i) => 'L' + (i+1)));
-assert.deepEqual([items.length, lessons.length, chapters.length, jams.length, subtitles.length,
-  variants.length, exercises.length, homework.length], [37,29,12,7,34,109,84,11]);
+assert.deepEqual([data.items.length, data.items.filter(x=>x.transcript).length,
+  data.items.flatMap(x=>Object.values(x.video)).length], [37,34,109]);
+assert.deepEqual([items.length, chapters.length, subtitles.length, variants.length,
+  exercises.length, homework.length], [29,12,29,87,84,11]);
 unique(items.map(x => x.id));
 unique(subtitles.map(x => x.transcript));
 unique(variants);
@@ -79,17 +83,17 @@ for (const x of exercises) {
   }
 }
 
-const nav = '[Study journal](../README.md) · [Recordings](README.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [JSON](course.json)';
+const nav = '[Study journal](../README.md) · [Recordings](README.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)';
 const sourceRef = link('TU Delft’s course repository',source.readme) + ' at ' + link(source.commit.slice(0,8),
   'https://github.com/' + source.repository + '/commit/' + source.commit);
-const summary = '**Chapter progress** · ' + lessons.filter(complete).length + ' complete · ' +
-  lessons.filter(x => started(x) && !complete(x)).length + ' in progress · ' +
-  lessons.filter(x => !started(x)).length + ' awaiting study notes';
+const summary = '**Chapter progress** · ' + items.filter(complete).length + ' complete · ' +
+  items.filter(x => started(x) && !complete(x)).length + ' in progress · ' +
+  items.filter(x => !started(x)).length + ' awaiting study notes';
 const nextLink = prefix => next ? '**Next chapter video** · ' + link(next.id + ' · ' + chapterName(next) + ', Part ' + next.part,
   prefix + 'README.md#' + section(next)) + ' · ' + next.focus : '';
 const overview = pages([
-  '**' + chapters.length + ' chapters** · ' + lessons.length + ' chapter videos · ' + jams.length +
-  ' jam sessions · 1 book presentation · ' + subtitles.length + ' transcripts · ' + chapters.length +
+  '**' + chapters.length + ' chapters** · ' + items.length + ' Haskell lessons · ' +
+  subtitles.length + ' transcripts · ' + chapters.length +
   ' slide decks · ' + exercises.length + ' exercise files',
   summary,
   nextLink('inventory/')
@@ -102,31 +106,24 @@ const recordingTable = group => table(['ID','TU Delft title','Study focus','Vide
   x.transcript ? link(stamp(x.subtitleEndMs), x.transcript) : 'No SRT'
 ]));
 const sections = items.flatMap(x => {
-  if (x.kind === 'chapter' && x.part !== 1) return [];
-  if (x.kind !== 'chapter') return ['## ' + (x.kind === 'book' ? 'Book presentation' : x.id),
-    recordingTable([x])];
+  if (x.part !== 1) return [];
   const group = hw(x.chapter);
   return ['## Chapter ' + x.chapter,
     join(['**' + chapterName(x) + '**',link('PDF', x.slides.pdf),link('PowerPoint',x.slides.pptx),
       homework.includes(group) && link(group,'EXERCISES.md#'+group.toLowerCase()),
       x.chapter === 0 && link('Related quicksort exercise','EXERCISES.md#hw01')]),
-    recordingTable(lessons.filter(y => y.chapter === x.chapter))];
+    recordingTable(items.filter(y => y.chapter === x.chapter))];
 });
 const recordings = pages([
-  '# FP101x · Course inventory', nav,
-  'All **' + items.length + ' recordings** follow ' + sourceRef + '. The numbered lessons keep their chapter and part. BOOK and J01–J07 identify the presentation and jam sessions.',
+  '# FP101x · Functional programming through Haskell', nav,
+  'The **' + items.length + ' Haskell lessons** follow ' + sourceRef + '. The original chapter and part numbers are preserved. The separate source archive retains the book presentation and jam sessions for reference. They do not enter the study plan or progress totals.',
   nextLink(''),
   '**Chapters** · ' + join(chapters.map(x => link(String(x.chapter),'#chapter-'+x.chapter))),
-  '**Extras** · ' + join(items.filter(x => x.kind !== 'chapter').map(x =>
-    link(x.title.replace('Jam Session - ','').replace('Functional Programming in ',''),'#'+section(x)))),
   'Choose a resolution for the original MP4. The **SRT end** link opens the official subtitles and shows the last cue rounded to the nearest second, a guide to study time. Linked IDs open our notes. Slide decks cover a whole chapter.',
-  'The ' + variants.length + ' media links reproduce the source listing, including the single edX link for QuickCheck. Playback on these older hosts is unverified. The guide uses our own topic labels. Homework links are based on subject matter.',
+  'The ' + variants.length + ' media links reproduce the original chapter listings. Playback on these older hosts is unverified. The guide uses our own topic labels. Homework links are based on subject matter.',
   ...sections,
   '## Source notes',
-  'All ' + lessons.length + ' chapter parts have subtitles. No separate decks are listed for the extras. ' +
-    noSubs.map(x => x.id + ' (' + x.title.split(' in ').pop().replace('Jam Session - Testing and Debugging with ', '') + ')').join(', ') +
-    ' have no SRT in this revision.',
-  'Chapter 7 uses the shorter title “Functional Parser” in the subtitle filenames. The Church Numerals session is the student demo on higher-order functions. Its fourth cue identifies the topic.',
+  'All ' + items.length + ' chapter parts have subtitles. Chapter 7 uses the shorter title “Functional Parser” in the subtitle filenames.',
   'The archive also contains the ' + link('homework instructions',source.exerciseGuide) + ' and a ' +
     link('historical Mac installer',source.legacyInstaller) + '. The installer is outside the lesson and exercise counts.'
 ]);
@@ -148,7 +145,7 @@ const matrix = table(['ID','Recording',...layers.map(l=>l.id)],items.map(x=>[
 const progress = pages([
   '# Progress across eight layers',nav,summary,nextLink(''),
   '## Layer totals',
-  'These counts include all ' + items.length + ' recordings. L1 measures catalog coverage. L2–L8 track our contributions. Viewing and homework completion are independent of these counts.',
+  'These counts cover the ' + items.length + ' Haskell lectures. L1 measures catalog coverage. L2–L8 track our contributions. Viewing and homework completion are independent of these counts.',
   breakdown,
   '## Evidence by recording',
   '**Linked** means that the original media links, transcript and any chapter deck are indexed. **Gap** flags a missing transcript. Click a **✓** or **Partial** to open the completed or partial work. A dot marks work still to do. **N/A** requires an explanation.',
@@ -156,12 +153,14 @@ const progress = pages([
   '## Review notes',
   ...items.filter(x=>x.note).map(x=>'**'+x.id+'** · '+x.note),
   '## Update the tracker',
+  'For personal study, open [My progress](https://netxpert.ch/functional-programming-101-erik-meijer/#personal). Select a layer or exercise to cycle through To do, Partial and Done. Each browser stores its own marks. To update the shared journal, follow these steps.',
+
   '1. Find the ID in [course.json](course.json). Each recording has eight entries in `progress`. Keep L1 aligned with the source inventory. For L2–L8 choose `todo`, `partial`, `done` or `na`.\n' +
   '2. For partial or completed work, add a matching entry in `evidence`, such as `"L3": "lessons/003/questions.md"`. Paths start at the repository root. Explain any `na` entry in `note`.\n' +
   '3. For an exercise, change its own `status` from `todo` to `partial` or `done` and add an `evidence` path. Register new notes in [lessons.json](../lessons.json) and the [journal](../README.md#video-index).',
-  'From the project root, regenerate the tables, journal summary and offline view with Node.js. The second command checks the snapshot, evidence links and rendered files without writing changes.',
+  'From the project root, regenerate the tables, journal summary and browser view with Node.js. The second command checks the snapshot, evidence links and rendered files without writing changes.',
   '```bash\nnode inventory/build.mjs\nnode inventory/build.mjs --check\n```',
-  'Commit the data and regenerated views together. Source links stay pinned to the reviewed revision until a new comparison with TU Delft.'
+  'Commit the data and regenerated views together. The [portfolio workflow](https://github.com/hansschenker/hansschenker.github.io/actions/workflows/pages.yml) publishes the latest main branch on its next deployment. Source links stay pinned to the reviewed revision until a new comparison with TU Delft.'
 ]);
 
 const bySet = group => exercises.filter(e => e.group === group);
@@ -196,7 +195,7 @@ const generated = {
   'README.md': recordings, 'PROGRESS.md': progress, 'EXERCISES.md': homeworkPage,
   '../README.md': replace('../README.md', /(<!-- course-summary -->)[\s\S]*?(<!-- \/course-summary -->)/, '\n\n'+overview+'\n\n'),
   'index.html': replace('index.html', /(<script id="inventory-data" type="application\/json">)[\s\S]*?(<\/script>)/,
-    JSON.stringify(data).replaceAll('<','\\u003c'))
+    JSON.stringify(published).replaceAll('<','\\u003c'))
 };
 const check = process.argv.includes('--check');
 for(const [file, text] of Object.entries(generated)){
