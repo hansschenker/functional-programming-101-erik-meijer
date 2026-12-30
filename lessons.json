@@ -594,5 +594,235 @@
         }
       ]
     }
+  },
+  {
+    "lesson": "015",
+    "chapter": 6,
+    "part": 2,
+    "title": "FP101x - Programming in Haskell Chapter 6 - Higher order functions Part 2",
+    "alternateTitle": "Haskell Chapter 2 - High order functions Part 2",
+    "instructor": "Erik Meijer",
+    "url": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week3/FP101x-chapter6-part2-video.720.mp4",
+    "credit": "Erik Meijer, TU Delft · FP101x",
+    "concepts": [
+      "higher-order functions",
+      "foldr",
+      "fold right",
+      "right fold",
+      "foldl",
+      "right association",
+      "lazy evaluation",
+      "recursion",
+      "constructors",
+      "cons",
+      "base value",
+      "seed",
+      "step function",
+      "homomorphism",
+      "Visitor pattern",
+      "sum",
+      "product",
+      "and",
+      "or",
+      "length",
+      "wildcard",
+      "reverse",
+      "append",
+      "++",
+      "map",
+      "filter",
+      "short-circuiting",
+      "fusion",
+      "fold/build",
+      "banana split rule",
+      "deforestation",
+      "strictness",
+      "optimization",
+      "HW6_Ex5",
+      "HW6_Ex6",
+      "HW06"
+    ],
+    "sections": [
+      {
+        "startSeconds": 11,
+        "title": "Recursion shared by map and filter"
+      },
+      {
+        "startSeconds": 50,
+        "title": "Fold directions"
+      },
+      {
+        "startSeconds": 78,
+        "title": "Two list cases"
+      },
+      {
+        "startSeconds": 151,
+        "title": "Replacing constructors"
+      },
+      {
+        "startSeconds": 168,
+        "title": "Homomorphism"
+      },
+      {
+        "startSeconds": 187,
+        "title": "Sum, product and conjunction"
+      },
+      {
+        "startSeconds": 265,
+        "title": "Four right folds"
+      },
+      {
+        "startSeconds": 317,
+        "title": "Type and definition"
+      },
+      {
+        "startSeconds": 378,
+        "title": "Mental model"
+      },
+      {
+        "startSeconds": 408,
+        "title": "Sum by substitution"
+      },
+      {
+        "startSeconds": 477,
+        "title": "Visitor pattern"
+      },
+      {
+        "startSeconds": 501,
+        "title": "Product by substitution"
+      },
+      {
+        "startSeconds": 532,
+        "title": "Length"
+      },
+      {
+        "startSeconds": 550,
+        "title": "Ignoring the head"
+      },
+      {
+        "startSeconds": 656,
+        "title": "Reverse"
+      },
+      {
+        "startSeconds": 723,
+        "title": "Reverse by substitution"
+      },
+      {
+        "startSeconds": 818,
+        "title": "Append"
+      },
+      {
+        "startSeconds": 852,
+        "title": "Why foldr is useful"
+      },
+      {
+        "startSeconds": 880,
+        "title": "Derive map and filter"
+      },
+      {
+        "startSeconds": 899,
+        "title": "Fusion and banana split"
+      },
+      {
+        "startSeconds": 908,
+        "title": "Removing intermediate lists"
+      },
+      {
+        "startSeconds": 938,
+        "title": "Exercises"
+      }
+    ],
+    "notes": "lessons/015/README.md",
+    "transcript": "lessons/015/transcript.md",
+    "questions": "lessons/015/questions.md",
+    "exercise": "lessons/015/exercises.md",
+    "exerciseCode": "lessons/015/Foldr.hs",
+    "companionCode": "lessons/015/Fusion.hs",
+    "checksCode": "lessons/015/Foldr.hs",
+    "independentExperiment": "lessons/015/experiment.md",
+    "transcriptKind": "timestamped paraphrase of TU Delft subtitles with slide notation",
+    "questionsKind": "original questions and verified answers based on the supplied YouTube Ask conversation",
+    "sources": {
+      "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%206%20-%20Higher%20order%20functions%20Part%202.srt",
+      "earlierSubtitles": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/YouTube-Auto-Transcript/FP101x%20-%20Programming%20in%20Haskell%20Chapter%202%20-%20High%20order%20functions%20Part%202.srt",
+      "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter6.pdf",
+      "slidePages": [
+        8,
+        18
+      ],
+      "exerciseSlide": 24,
+      "book": "inventory/book.json",
+      "bookLesson": "015",
+      "ask": "YouTube Ask (Gemini) follow-ups supplied by the learner"
+    },
+    "practice": {
+      "verifiedWith": "GHCi 9.6.6",
+      "setup": [
+        "let xs = [1,2,3] :: [Int]"
+      ],
+      "foldDemo": true,
+      "checks": [
+        {
+          "expression": "foldr (*) 1 []",
+          "answer": "1",
+          "reason": "There is no step to perform. The empty answer for product is one."
+        },
+        {
+          "expression": "foldr (-) 0 xs",
+          "answer": "2",
+          "reason": "Group to the right. The innermost subtraction is 3 - 0."
+        },
+        {
+          "expression": "foldl (-) 0 xs",
+          "answer": "-6",
+          "reason": "Group to the left. Start with 0 - 1, then subtract 2 and 3."
+        },
+        {
+          "expression": "foldr (&&) True (False : undefined)",
+          "answer": "False",
+          "reason": "The first False decides the result before the missing tail is demanded."
+        },
+        {
+          "expression": "foldr (||) False (True : repeat False)",
+          "answer": "True",
+          "reason": "The first True settles the question, even on this infinite list."
+        },
+        {
+          "expression": "foldr (\\_ n -> 1+n) 0 xs",
+          "answer": "3",
+          "reason": "Each list cell adds one. Its value is ignored."
+        },
+        {
+          "expression": "foldr (\\x r -> r ++ [x]) [] xs",
+          "answer": "[3,2,1]",
+          "reason": "Append the head to the reversed tail."
+        },
+        {
+          "expression": "foldr (:) [4,5] xs",
+          "answer": "[1,2,3,4,5]",
+          "reason": "Keep each cons and replace the empty list with a suffix."
+        },
+        {
+          "expression": "foldr (\\x r -> (x+1) : r) [] xs",
+          "answer": "[2,3,4]",
+          "reason": "Prepend one transformed value for every input."
+        },
+        {
+          "expression": "foldr (\\x r -> if even x then x:r else r) [] xs",
+          "answer": "[2]",
+          "reason": "A failing predicate returns the filtered tail unchanged."
+        },
+        {
+          "expression": "foldr (\\x s -> x*x+s) 0 xs",
+          "answer": "14",
+          "reason": "Add each square directly, without constructing a separate list of squares."
+        },
+        {
+          "expression": "foldr (\\x (s,p) -> (x+s,x*p)) (0,1) [1..4]",
+          "answer": "(10,24)",
+          "reason": "The paired fold gives each calculation its own step and empty answer."
+        }
+      ]
+    }
   }
 ]

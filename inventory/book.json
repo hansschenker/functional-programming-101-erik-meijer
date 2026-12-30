@@ -179,6 +179,10 @@
       "title": "The foldr function",
       "pdfPage": 104
     },
+    "7.4": {
+      "title": "The foldl function",
+      "pdfPage": 107
+    },
     "7.5": {
       "title": "The composition operator",
       "pdfPage": 109
@@ -496,10 +500,12 @@
         "7.3"
       ],
       "related": [
+        "7.4",
         "7.9"
       ],
       "detail": {
-        "7.9": "Exercise 3"
+        "7.4": "Compare the two groupings with subtraction",
+        "7.9": "Exercise 3 · Derive map and filter with foldr"
       },
       "note": "Compare sum and length as right folds. Which value replaces the empty list, and what does each step do with the head?"
     },

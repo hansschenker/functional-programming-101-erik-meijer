@@ -85,7 +85,7 @@ Pages count from the cover of the 361-page PDF in `book/programming-in-haskell-2
 | Lesson | Main sections | Related reading | Study question |
 | --- | --- | --- | --- |
 | [014](https://netxpert.ch/functional-programming-101-erik-meijer/#book/014) · Part 1 | **§7.1** Basic concepts · p. 100<br>**§7.2** Processing lists · p. 101 | **§7.9** Exercises · p. 118 · Exercise 1 | Trace twice (+1) 3. How does passing a function to map differ from passing a predicate to filter? |
-| [015](https://netxpert.ch/functional-programming-101-erik-meijer/#book/015) · Part 2 | **§7.3** The foldr function · p. 104 | **§7.9** Exercises · p. 118 · Exercise 3 | Compare sum and length as right folds. Which value replaces the empty list, and what does each step do with the head? |
+| [015](https://netxpert.ch/functional-programming-101-erik-meijer/#book/015) · Part 2 | **§7.3** The foldr function · p. 104 | **§7.4** The foldl function · p. 107 · Compare the two groupings with subtraction<br>**§7.9** Exercises · p. 118 · Exercise 3 · Derive map and filter with foldr | Compare sum and length as right folds. Which value replaces the empty list, and what does each step do with the head? |
 | [016](https://netxpert.ch/functional-programming-101-erik-meijer/#book/016) · Part 3 | **§7.5** The composition operator · p. 109<br>**§7.2** Processing lists · p. 101 | **§7.9** Exercises · p. 118 · Exercise 2 | Read odd = not . even from right to left. Try the same predicate with all, any, takeWhile and dropWhile. |
 
 ## Chapter 7

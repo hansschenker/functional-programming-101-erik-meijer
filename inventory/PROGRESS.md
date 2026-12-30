@@ -2,7 +2,7 @@
 
 [Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
 
-**Chapter progress** · 4 complete · 1 in progress · 24 awaiting study notes
+**Chapter progress** · 5 complete · 1 in progress · 23 awaiting study notes
 
 **Next chapter video** · [005 · Types and Classes, Part 1](README.md#chapter-2) · Distinguish expression types, lists and tuples.
 
@@ -13,13 +13,13 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 | Layer | Work to record | Done or linked | Partial or gap | To do | N/A |
 | --- | --- | --- | --- | --- | --- |
 | **L1 · Original materials** | Link the source video, subtitles and any chapter deck. Record gaps in the archive. | 29 | 0 | 0 | 0 |
-| **L2 · Summary and key concepts** | Explain the main idea and identify the key concepts in our notes. | 5 | 0 | 24 | 0 |
-| **L3 · Questions and answers** | Provide review questions with answers and identify their origin. | 5 | 0 | 24 | 0 |
-| **L4 · Computer science principles** | Explain the reasoning behind an example, its assumptions or its limits. | 5 | 0 | 24 | 0 |
-| **L5 · Functional TypeScript** | Implement the central computation in TypeScript using pure functions independent of RxJS. | 4 | 1 | 24 | 0 |
-| **L6 · RxJS translation** | Show the corresponding reactive behavior and explain timing, cancellation and sharing. | 5 | 0 | 24 | 0 |
-| **L7 · Experiments and verification** | Run an experiment and record the expected and observed behavior or executable checks. | 5 | 0 | 24 | 0 |
-| **L8 · Essential Statements** | Condense the lesson into at least one clearly identified takeaway. | 5 | 0 | 24 | 0 |
+| **L2 · Summary and key concepts** | Explain the main idea and identify the key concepts in our notes. | 6 | 0 | 23 | 0 |
+| **L3 · Questions and answers** | Provide review questions with answers and identify their origin. | 6 | 0 | 23 | 0 |
+| **L4 · Computer science principles** | Explain the reasoning behind an example, its assumptions or its limits. | 6 | 0 | 23 | 0 |
+| **L5 · Functional TypeScript** | Implement the central computation in TypeScript using pure functions independent of RxJS. | 5 | 1 | 23 | 0 |
+| **L6 · RxJS translation** | Show the corresponding reactive behavior and explain timing, cancellation and sharing. | 6 | 0 | 23 | 0 |
+| **L7 · Experiments and verification** | Run an experiment and record the expected and observed behavior or executable checks. | 6 | 0 | 23 | 0 |
+| **L8 · Essential Statements** | Condense the lesson into at least one clearly identified takeaway. | 6 | 0 | 23 | 0 |
 
 ## Evidence by recording
 
@@ -41,7 +41,7 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 | 012 | [5. Recursive Functions Part 1](README.md#chapter-5) | [Linked](README.md#chapter-5) | · | · | · | · | · | · | · |
 | 013 | [5. Recursive Functions Part 2](README.md#chapter-5) | [Linked](README.md#chapter-5) | · | · | · | · | · | · | · |
 | 014 | [6. Higher Order Functions Part 1](README.md#chapter-6) | [Linked](README.md#chapter-6) | [✓](../lessons/014/README.md) | [✓](../lessons/014/questions.md) | [✓](../lessons/014/questions.md#reasoning-about-lists) | [✓](../lessons/014/pipeline.mts) | [✓](../lessons/014/experiment.md#values-over-time) | [✓](../lessons/014/exercises.md#repeat-the-checks) | [✓](../lessons/014/README.md#essential-statement) |
-| 015 | [6. Higher Order Functions Part 2](README.md#chapter-6) | [Linked](README.md#chapter-6) | · | · | · | · | · | · | · |
+| 015 | [6. Higher Order Functions Part 2](README.md#chapter-6) | [Linked](README.md#chapter-6) | [✓](../lessons/015/README.md) | [✓](../lessons/015/questions.md) | [✓](../lessons/015/exercises.md#fusion-and-banana-split) | [✓](../lessons/015/fold.mts) | [✓](../lessons/015/experiment.md#values-over-time) | [✓](../lessons/015/exercises.md#repeat-the-checks) | [✓](../lessons/015/README.md#essential-statement) |
 | 016 | [6. Higher Order Functions Part 3](README.md#chapter-6) | [Linked](README.md#chapter-6) | · | · | · | · | · | · | · |
 | 017 | [7. Functional Parsers and Monads Part 1](README.md#chapter-7) | [Linked](README.md#chapter-7) | · | · | · | · | · | · | · |
 | 018 | [7. Functional Parsers and Monads Part 2](README.md#chapter-7) | [Linked](README.md#chapter-7) | · | · | · | · | · | · | · |
@@ -68,6 +68,8 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 **004** · Verified the edit and reload sequence, inferred types and layout with GHCi 9.6.6. Checked 19 alternatives in HW01 exercises 1–3 and five definitions of last and init on 3,279 nonempty lists. The optional average experiment passed 3,280 list checks and five timing scenarios.
 
 **014** · Matched the 2014 Chapter 2 recording to Chapter 6 in the 2015 course. GHC 9.6.6 verified list definitions and laws on 3,280 lists. Only choice c in HW6_Ex0 matched all 65,600 cases. The optional RxJS experiment checked 1,365 lists and five virtual time scenarios.
+
+**015** · Checked foldr on 3,280 lists with GHC 9.6.6, including 65,600 combinations of filter, map and sum. Verified HW6_Ex5 and HW6_Ex6, short-circuiting, the paired sum and product and fold/build fusion. The optional companion verified 1,365 lists and seven virtual-time subscriptions.
 
 ## Update the tracker
 

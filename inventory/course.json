@@ -516,8 +516,17 @@
         "pdf": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter6.pdf",
         "pptx": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter6.pptx"
       },
-      "progress": {"L1": "linked", "L2": "todo", "L3": "todo", "L4": "todo", "L5": "todo", "L6": "todo", "L7": "todo", "L8": "todo"},
-      "evidence": {}
+      "progress": {"L1": "linked", "L2": "done", "L3": "done", "L4": "done", "L5": "done", "L6": "done", "L7": "done", "L8": "done"},
+      "evidence": {
+        "L2": "lessons/015/README.md",
+        "L3": "lessons/015/questions.md",
+        "L4": "lessons/015/exercises.md#fusion-and-banana-split",
+        "L5": "lessons/015/fold.mts",
+        "L6": "lessons/015/experiment.md#values-over-time",
+        "L7": "lessons/015/exercises.md#repeat-the-checks",
+        "L8": "lessons/015/README.md#essential-statement"
+      },
+      "note": "Checked foldr on 3,280 lists with GHC 9.6.6, including 65,600 combinations of filter, map and sum. Verified HW6_Ex5 and HW6_Ex6, short-circuiting, the paired sum and product and fold/build fusion. The optional companion verified 1,365 lists and seven virtual-time subscriptions."
     },
     {
       "id": "016",
@@ -1161,14 +1170,16 @@
       "group": "HW06",
       "topic": "Define map using a fold",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex5.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/015/exercises.md#derive-map"
     },
     {
       "file": "exercises/HW06/HW6_Ex6.hs",
       "group": "HW06",
       "topic": "Define filter using a fold",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex6.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/015/exercises.md#derive-filter"
     },
     {
       "file": "exercises/HW06/HW6_Ex7.hs",

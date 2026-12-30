@@ -2,7 +2,7 @@
 
 [Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
 
-**84 Haskell files in 11 homework sets.** 4 checked · 0 in progress · 80 open.
+**84 Haskell files in 11 homework sets.** 6 checked · 0 in progress · 78 open.
 
 Each filename opens the original code. The topics and chapter links are our reading guide. Some files contain possible answers or partial definitions. [TU Delft’s guidance](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/README.md) warns of typos and recommends checking the MOOC question.
 
@@ -12,7 +12,7 @@ Each filename opens the original code. The topics and chapter links are our read
 | [HW03](#hw03) | 6 | [3 · Defining Functions](README.md#chapter-3) | 0 |
 | [HW04](#hw04) | 10 | [4 · List Comprehensions](README.md#chapter-4) | 0 |
 | [HW05](#hw05) | 8 | [5 · Recursive Functions](README.md#chapter-5) | 0 |
-| [HW06](#hw06) | 13 | [6 · Higher Order Functions](README.md#chapter-6) | 1 |
+| [HW06](#hw06) | 13 | [6 · Higher Order Functions](README.md#chapter-6) | 3 |
 | [HW07](#hw07) | 4 | [7 · Functional Parsers and Monads](README.md#chapter-7) | 0 |
 | [HW08](#hw08) | 11 | [8 · Interactive Programs](README.md#chapter-8) | 0 |
 | [HW09](#hw09) | 12 | [9 · Declaring Types and Classes](README.md#chapter-9) | 0 |
@@ -79,8 +79,8 @@ There is no HW00 or HW02 directory in this snapshot. HW01 also revisits [quickso
 | [HW6_Ex2.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex2.hs) | Alternative definitions of any | To do |
 | [HW6_Ex3.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex3.hs) | Take a prefix with takeWhile | To do |
 | [HW6_Ex4.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex4.hs) | Skip a prefix with dropWhile | To do |
-| [HW6_Ex5.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex5.hs) | Define map using a fold | To do |
-| [HW6_Ex6.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex6.hs) | Define filter using a fold | To do |
+| [HW6_Ex5.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex5.hs) | Define map using a fold | [✓](../lessons/015/exercises.md#derive-map) |
+| [HW6_Ex6.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex6.hs) | Define filter using a fold | [✓](../lessons/015/exercises.md#derive-filter) |
 | [HW6_Ex7.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex7.hs) | Fold decimal digits into an integer | To do |
 | [HW6_Ex9.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex9.hs) | Convert a paired function with curry | To do |
 | [HW6_Ex10.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex10.hs) | Convert a curried function with uncurry | To do |
