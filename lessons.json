@@ -1,0 +1,33 @@
+[
+  {
+    "lesson": "001",
+    "chapter": 0,
+    "part": 1,
+    "title": "FP101x - Programming in Haskell Chapter 0 - Introduction Part 1",
+    "instructor": "Erik Meijer",
+    "url": "https://www.youtube.com/watch?v=LWUpTXqXJ_8&list=PLV2NoRZ9uxVg&index=1&t=12s",
+    "published": "2021-01-27",
+    "credit": "© TU Delft, CC BY-NC-SA",
+    "concepts": [
+      "functional programming",
+      "expression composition",
+      "statements",
+      "mutable state",
+      "lambda calculus",
+      "lambda expressions",
+      "function application",
+      "Java",
+      "Haskell"
+    ],
+    "sections": [
+      { "startSeconds": 1, "title": "Welcome to FP101x" },
+      { "startSeconds": 129, "title": "The software crisis" },
+      { "startSeconds": 258, "title": "Defining functional style" },
+      { "startSeconds": 374, "title": "Comparing code approaches" }
+    ],
+    "notes": "lessons/001/README.md",
+    "transcript": "lessons/001/transcript.md",
+    "questions": "lessons/001/questions.md",
+    "exercise": "lessons/001/README.md#try-it-in-rxjs"
+  }
+]
