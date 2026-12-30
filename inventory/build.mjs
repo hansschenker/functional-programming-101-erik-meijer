@@ -14,6 +14,7 @@ const notes = JSON.parse(read('../lessons.json'));
 const journal = new Map(notes.map(x=>[x.lesson,x]));
 const published = { source, layers, exercises, book, items: items.map(x=>({
   ...x, concepts: journal.get(x.id)?.concepts ?? [],
+  alternateTitle: journal.get(x.id)?.alternateTitle,
   practice: journal.get(x.id)?.practice,
   worksheet: journal.get(x.id)?.practice ? journal.get(x.id).exerciseCode : undefined,
   workedExercises: journal.get(x.id)?.checksCode ? journal.get(x.id).exercise : undefined,
@@ -156,7 +157,8 @@ const overview = pages([
 
 const refsLabel = refs => refs.map(s=>'§'+s).join(', ');
 const recordingTable = group => table(['ID','TU Delft title','Study focus','Hutton · 2nd ed.','Video','SRT end'],group.map(x => [
-  x.evidence.L2 ? link(x.id, '../'+x.evidence.L2) : x.id, x.title, x.focus,
+  x.evidence.L2 ? link(x.id, '../'+x.evidence.L2) : x.id,
+  join([x.title, journal.get(x.id)?.alternateTitle]), x.focus,
   link(refsLabel(book.lessons[x.id].sections), 'BOOK.md#'+section(x)),
   join([x.youtube && link('YouTube',x.youtube), ...Object.entries(x.video).map(([label,url]) =>
     link(label === 'video' ? 'edX' : label,url))]),

@@ -484,8 +484,17 @@
         "pdf": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter6.pdf",
         "pptx": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter6.pptx"
       },
-      "progress": {"L1": "linked", "L2": "todo", "L3": "todo", "L4": "todo", "L5": "todo", "L6": "todo", "L7": "todo", "L8": "todo"},
-      "evidence": {}
+      "progress": {"L1": "linked", "L2": "done", "L3": "done", "L4": "done", "L5": "done", "L6": "done", "L7": "done", "L8": "done"},
+      "evidence": {
+        "L2": "lessons/014/README.md",
+        "L3": "lessons/014/questions.md",
+        "L4": "lessons/014/questions.md#reasoning-about-lists",
+        "L5": "lessons/014/pipeline.mts",
+        "L6": "lessons/014/experiment.md#values-over-time",
+        "L7": "lessons/014/exercises.md#repeat-the-checks",
+        "L8": "lessons/014/README.md#essential-statement"
+      },
+      "note": "Matched the 2014 Chapter 2 recording to Chapter 6 in the 2015 course. GHC 9.6.6 verified list definitions and laws on 3,280 lists. Only choice c in HW6_Ex0 matched all 65,600 cases. The optional RxJS experiment checked 1,365 lists and five virtual time scenarios."
     },
     {
       "id": "015",
@@ -1116,7 +1125,8 @@
       "group": "HW06",
       "topic": "Compare compositions of map and filter",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex0.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/014/exercises.md#which-values-does-the-predicate-see"
     },
     {
       "file": "exercises/HW06/HW6_Ex1.hs",

@@ -411,5 +411,188 @@
         }
       ]
     }
+  },
+  {
+    "lesson": "014",
+    "chapter": 6,
+    "part": 1,
+    "title": "FP101x - Programming in Haskell Chapter 6 - Higher order functions Part 1",
+    "alternateTitle": "Haskell Chapter 2 - High order functions Part 1",
+    "instructor": "Erik Meijer",
+    "url": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week3/FP101x-chapter6-part1-video.720.mp4",
+    "credit": "Erik Meijer, TU Delft · FP101x",
+    "concepts": [
+      "higher-order functions",
+      "twice",
+      "function factory",
+      "partial application",
+      "currying",
+      "right-associative arrows",
+      "::",
+      "type signature",
+      "map",
+      "filter",
+      "map fusion",
+      "predicate",
+      "guard",
+      "operator section",
+      "list comprehension",
+      "structural recursion",
+      "structural induction",
+      "reduction",
+      "foldr",
+      "lazy evaluation",
+      "DRY",
+      "programming idioms",
+      "embedded DSL",
+      "domain-specific API",
+      "Celsius",
+      "algebraic laws",
+      "universal properties",
+      "HW6_Ex0",
+      "HW06"
+    ],
+    "sections": [
+      {
+        "startSeconds": 14,
+        "title": "Opening"
+      },
+      {
+        "startSeconds": 59,
+        "title": "Functions as arguments and results"
+      },
+      {
+        "startSeconds": 72,
+        "title": "Applying a function twice"
+      },
+      {
+        "startSeconds": 141,
+        "title": "Right-associative type arrows"
+      },
+      {
+        "startSeconds": 173,
+        "title": "Reusing a programming pattern"
+      },
+      {
+        "startSeconds": 211,
+        "title": "Lazy evaluation"
+      },
+      {
+        "startSeconds": 233,
+        "title": "Domain-specific APIs"
+      },
+      {
+        "startSeconds": 256,
+        "title": "Algebraic properties"
+      },
+      {
+        "startSeconds": 301,
+        "title": "The type of map"
+      },
+      {
+        "startSeconds": 353,
+        "title": "An operator section"
+      },
+      {
+        "startSeconds": 387,
+        "title": "Map by comprehension"
+      },
+      {
+        "startSeconds": 421,
+        "title": "Map by recursion"
+      },
+      {
+        "startSeconds": 498,
+        "title": "Filtering with a predicate"
+      },
+      {
+        "startSeconds": 534,
+        "title": "Filter by comprehension"
+      },
+      {
+        "startSeconds": 561,
+        "title": "Filter by recursion"
+      },
+      {
+        "startSeconds": 628,
+        "title": "The shared pattern behind foldr"
+      }
+    ],
+    "notes": "lessons/014/README.md",
+    "transcript": "lessons/014/transcript.md",
+    "questions": "lessons/014/questions.md",
+    "exercise": "lessons/014/exercises.md",
+    "exerciseCode": "lessons/014/HigherOrder.hs",
+    "checksCode": "lessons/014/HigherOrder.hs",
+    "independentExperiment": "lessons/014/experiment.md",
+    "transcriptKind": "timestamped paraphrase of TU Delft subtitles with slide notation",
+    "questionsKind": "original questions and verified answers based on the supplied YouTube Ask conversation",
+    "sources": {
+      "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%206%20-%20Higher%20order%20functions%20Part%201.srt",
+      "earlierSubtitles": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/YouTube-Auto-Transcript/FP101x%20-%20Programming%20in%20Haskell%20Chapter%202%20-%20High%20order%20functions%20Part%201.srt",
+      "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter6.pdf",
+      "slidePages": [
+        1,
+        7
+      ],
+      "book": "inventory/book.json",
+      "bookLesson": "014",
+      "ask": "YouTube Ask (Gemini) follow-ups supplied by the learner"
+    },
+    "practice": {
+      "verifiedWith": "GHCi 9.6.6",
+      "setup": [
+        "let twice f x = f (f x)",
+        "let xs = [2,3,4] :: [Int]"
+      ],
+      "compareOrder": true,
+      "checks": [
+        {
+          "expression": ":type twice",
+          "answer": "twice :: (t -> t) -> t -> t",
+          "reason": "GHCi calls the type t here. It plays the same role as a in the slides. The first result must fit the next input."
+        },
+        {
+          "expression": "twice (*2) 3",
+          "answer": "12",
+          "reason": "Double 3 to get 6. Double 6 to get 12."
+        },
+        {
+          "expression": "twice reverse xs",
+          "answer": "[2,3,4]",
+          "reason": "Reversing a finite list twice restores its order."
+        },
+        {
+          "expression": "map (+1) [1,3,5,7]",
+          "answer": "[2,4,6,8]",
+          "reason": "The section (+1) adds one at every position."
+        },
+        {
+          "expression": "filter even [1..10]",
+          "answer": "[2,4,6,8,10]",
+          "reason": "Each passing value keeps its place relative to the other matches."
+        },
+        {
+          "expression": "map even xs",
+          "answer": "[True,False,True]",
+          "reason": "Each number produces a Boolean. All three positions remain."
+        },
+        {
+          "expression": "[x+1 | x <- xs, even x]",
+          "answer": "[3,5]",
+          "reason": "Test the original x, then include its successor."
+        },
+        {
+          "expression": "map (+1) (takeWhile even xs)",
+          "answer": "[3]",
+          "reason": "The prefix stops at the first odd value. It never includes 4."
+        },
+        {
+          "expression": "take 3 (filter even [1..])",
+          "answer": "[2,4,6]",
+          "reason": "The third match is available after testing 6. No later values are needed."
+        }
+      ]
+    }
   }
 ]

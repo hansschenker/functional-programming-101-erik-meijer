@@ -2,7 +2,7 @@
 
 [Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
 
-**84 Haskell files in 11 homework sets.** 3 checked · 0 in progress · 81 open.
+**84 Haskell files in 11 homework sets.** 4 checked · 0 in progress · 80 open.
 
 Each filename opens the original code. The topics and chapter links are our reading guide. Some files contain possible answers or partial definitions. [TU Delft’s guidance](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/README.md) warns of typos and recommends checking the MOOC question.
 
@@ -12,7 +12,7 @@ Each filename opens the original code. The topics and chapter links are our read
 | [HW03](#hw03) | 6 | [3 · Defining Functions](README.md#chapter-3) | 0 |
 | [HW04](#hw04) | 10 | [4 · List Comprehensions](README.md#chapter-4) | 0 |
 | [HW05](#hw05) | 8 | [5 · Recursive Functions](README.md#chapter-5) | 0 |
-| [HW06](#hw06) | 13 | [6 · Higher Order Functions](README.md#chapter-6) | 0 |
+| [HW06](#hw06) | 13 | [6 · Higher Order Functions](README.md#chapter-6) | 1 |
 | [HW07](#hw07) | 4 | [7 · Functional Parsers and Monads](README.md#chapter-7) | 0 |
 | [HW08](#hw08) | 11 | [8 · Interactive Programs](README.md#chapter-8) | 0 |
 | [HW09](#hw09) | 12 | [9 · Declaring Types and Classes](README.md#chapter-9) | 0 |
@@ -74,7 +74,7 @@ There is no HW00 or HW02 directory in this snapshot. HW01 also revisits [quickso
 
 | Source file | Topic | Progress |
 | --- | --- | --- |
-| [HW6_Ex0.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex0.hs) | Compare compositions of map and filter | To do |
+| [HW6_Ex0.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex0.hs) | Compare compositions of map and filter | [✓](../lessons/014/exercises.md#which-values-does-the-predicate-see) |
 | [HW6_Ex1.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex1.hs) | Alternative definitions of all | To do |
 | [HW6_Ex2.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex2.hs) | Alternative definitions of any | To do |
 | [HW6_Ex3.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex3.hs) | Take a prefix with takeWhile | To do |
