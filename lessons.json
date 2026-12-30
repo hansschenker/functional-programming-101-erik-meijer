@@ -29,5 +29,61 @@
     "transcript": "lessons/001/transcript.md",
     "questions": "lessons/001/questions.md",
     "exercise": "lessons/001/README.md#try-it-in-rxjs"
+  },
+  {
+    "lesson": "002",
+    "chapter": 0,
+    "part": 2,
+    "title": "FP101x - Programming in Haskell Chapter 0 - Introduction Part 2",
+    "instructor": "Erik Meijer",
+    "url": "https://www.youtube.com/watch?v=4KUx8Yqh0Ss&list=PLV2NoRZ9uxVg&index=3",
+    "playlistIndex": 3,
+    "credit": "Erik Meijer, TU Delft · FP101x",
+    "concepts": [
+      "history of functional programming",
+      "Alonzo Church",
+      "lambda calculus",
+      "Lisp",
+      "ISWIM",
+      "FP",
+      "higher-order functions",
+      "ML",
+      "type inference",
+      "polymorphism",
+      "SASL",
+      "KRC",
+      "Miranda",
+      "lazy evaluation",
+      "Haskell 98",
+      "Haskell Platform",
+      "quicksort",
+      "recursion",
+      "list comprehensions",
+      "partitioning",
+      "duplicate preservation"
+    ],
+    "sections": [
+      { "startSeconds": 1, "title": "Introduction" },
+      { "startSeconds": 16, "title": "History of Functional Programming" },
+      { "startSeconds": 107, "title": "Lisp" },
+      { "startSeconds": 173, "title": "Functional Programming" },
+      { "startSeconds": 222, "title": "ML" },
+      { "startSeconds": 321, "title": "David Turner" },
+      { "startSeconds": 394, "title": "History of Haskell" },
+      { "startSeconds": 465, "title": "Haskell 98" },
+      { "startSeconds": 538, "title": "Haskell Platform" },
+      { "startSeconds": 592, "title": "Haskell Program" }
+    ],
+    "notes": "lessons/002/README.md",
+    "transcript": "lessons/002/transcript.md",
+    "questions": "lessons/002/questions.md",
+    "exercise": "lessons/002/README.md#try-it-in-rxjs",
+    "exerciseCode": "lessons/002/sort.mts",
+    "transcriptKind": "timestamped paraphrase",
+    "questionsKind": "original study questions",
+    "sources": {
+      "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%200%20-%20Introduction%20Part%202.srt",
+      "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter0.pdf"
+    }
   }
 ]

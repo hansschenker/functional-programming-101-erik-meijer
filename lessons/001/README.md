@@ -99,3 +99,5 @@ Defining the pipelines produces no numbers. Each subscription starts a fresh syn
 ---
 
 **Source** · Erik Meijer, [FP101x - Programming in Haskell Chapter 0 - Introduction Part 1](https://www.youtube.com/watch?v=LWUpTXqXJ_8), published by Functional Programming on 27 January 2021. The supplied video description credits © TU Delft, CC BY-NC-SA. The [edited transcript](transcript.md) and [study questions](questions.md) document their sources separately.
+
+[Continue to 002 · Introduction, Part 2](../002/README.md)

@@ -7,6 +7,7 @@ A study journal for [FP101x — Introduction to Functional Programming](https://
 | Lesson notes | Chapter | Key idea | Watch and review |
 | --- | --- | --- | --- |
 | [001 · Introduction, Part 1](lessons/001/README.md) | 0 | Use the value of one expression as the input to another. | [Video](https://www.youtube.com/watch?v=LWUpTXqXJ_8&list=PLV2NoRZ9uxVg&index=1) · [Transcript](lessons/001/transcript.md) · [15 questions](lessons/001/questions.md) · [RxJS exercise](lessons/001/README.md#try-it-in-rxjs) |
+| [002 · Introduction, Part 2](lessons/002/README.md) | 0 | Trace the history of functional programming and test quicksort with a duplicate pivot. | [Video](https://www.youtube.com/watch?v=4KUx8Yqh0Ss&list=PLV2NoRZ9uxVg&index=3) · [Transcript](lessons/002/transcript.md) · [12 questions](lessons/002/questions.md) · [RxJS exercise](lessons/002/README.md#try-it-in-rxjs) |
 
 ## How to use the journal
 
