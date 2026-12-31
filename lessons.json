@@ -709,6 +709,223 @@
     "companionCode": "lessons/008/patterns.mts"
   },
   {
+    "lesson": "011",
+    "chapter": 4,
+    "part": 2,
+    "title": "FP101x - Programming in Haskell Chapter 4 - List Comprehensions Part 2",
+    "searchAlias": "Haskell Chapter 3 - List Comprehensions Part 2",
+    "instructor": "Erik Meijer",
+    "url": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week2/FP101x-chapter4-part2-video.720.mp4",
+    "credit": "Erik Meijer, TU Delft · FP101x",
+    "concepts": [
+      "Haskell Chapter 4 - List Comprehensions Part 2",
+      "zip",
+      "uncurry",
+      "adjacent pairs",
+      "sliding window",
+      "neighbors",
+      "sorted",
+      "nondecreasing",
+      "and",
+      "short-circuit",
+      "positions",
+      "zero-based indexing",
+      "find",
+      "index",
+      "infinite lists",
+      "strings",
+      "String",
+      "Char",
+      "isLower",
+      "lowers",
+      "Zürich",
+      "lowercase",
+      "guard",
+      "generator",
+      "Cartesian product",
+      "scalar product",
+      "dot product",
+      "truncation",
+      "pyths",
+      "Pythagorean triples",
+      "perfects",
+      "perfect numbers",
+      "HW4_Ex2",
+      "HW4_Ex3",
+      "HW4_Ex5",
+      "HW4_Ex6",
+      "HW04"
+    ],
+    "sections": [
+      {
+        "startSeconds": 1,
+        "title": "List comprehensions, part 2"
+      },
+      {
+        "startSeconds": 18,
+        "title": "The type of zip"
+      },
+      {
+        "startSeconds": 44,
+        "title": "Unequal lengths"
+      },
+      {
+        "startSeconds": 70,
+        "title": "A pair of lists as input"
+      },
+      {
+        "startSeconds": 90,
+        "title": "Adjacent pairs"
+      },
+      {
+        "startSeconds": 144,
+        "title": "Zip a list with its tail"
+      },
+      {
+        "startSeconds": 191,
+        "title": "Checking for sorted order"
+      },
+      {
+        "startSeconds": 245,
+        "title": "The first descent"
+      },
+      {
+        "startSeconds": 262,
+        "title": "Positions"
+      },
+      {
+        "startSeconds": 309,
+        "title": "A finite index range"
+      },
+      {
+        "startSeconds": 320,
+        "title": "Generate indices on demand"
+      },
+      {
+        "startSeconds": 344,
+        "title": "Positions of zero"
+      },
+      {
+        "startSeconds": 365,
+        "title": "Label before selecting"
+      },
+      {
+        "startSeconds": 379,
+        "title": "Strings as lists of characters"
+      },
+      {
+        "startSeconds": 418,
+        "title": "Length, take and zip"
+      },
+      {
+        "startSeconds": 488,
+        "title": "Counting lowercase letters"
+      },
+      {
+        "startSeconds": 529,
+        "title": "Practice"
+      }
+    ],
+    "notes": "lessons/011/README.md",
+    "transcript": "lessons/011/transcript.md",
+    "questions": "lessons/011/questions.md",
+    "exercise": "lessons/011/exercises.md",
+    "exerciseCode": "lessons/011/ListComprehensions.hs",
+    "checksCode": "lessons/011/ListComprehensions.hs",
+    "independentExperiment": "lessons/011/experiment.md",
+    "transcriptKind": "timestamped paraphrase of TU Delft subtitles with slide notation",
+    "questionsKind": "20 original study questions based on the lecture, slides, HW04 and Hutton",
+    "sources": {
+      "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%204%20-%20List%20Comprehensions%20Part%202.srt",
+      "earlierSubtitles": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/YouTube-Auto-Transcript/FP101x%20-%20Programming%20in%20Haskell%20Chapter%204%20-%20List%20Comprehensions%20Part%202.srt",
+      "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter4.pdf",
+      "slidePages": [
+        13,
+        19
+      ],
+      "exerciseSlides": [
+        20,
+        22
+      ],
+      "book": "inventory/book.json",
+      "bookLesson": "011"
+    },
+    "practice": {
+      "verifiedWith": "GHCi 9.6.6",
+      "zipDemo": true,
+      "setup": [
+        "import Data.Char (isLower)",
+        "let pairs xs = zip xs (tail xs)",
+        "let sorted xs = and [x <= y | (x,y) <- pairs xs]",
+        "let positions x xs = [i | (y,i) <- zip xs [0..], x == y] :: [Int]",
+        "let lowers xs = length [x | x <- xs, isLower x]",
+        "let scalarproduct xs ys = sum [x*y | (x,y) <- zip xs ys]"
+      ],
+      "checks": [
+        {
+          "expression": "zip \"abc\" [1,2,3,4]",
+          "answer": "[('a',1),('b',2),('c',3)]",
+          "reason": "The fourth number has no partner."
+        },
+        {
+          "expression": "[(x,y) | x <- \"ab\", y <- [1,2]]",
+          "answer": "[('a',1),('a',2),('b',1),('b',2)]",
+          "reason": "An independent generator restarts for each letter."
+        },
+        {
+          "expression": "pairs [1,2,3,4]",
+          "answer": "[(1,2),(2,3),(3,4)]",
+          "reason": "Each element meets its immediate successor."
+        },
+        {
+          "expression": "pairs ([] :: [Int])",
+          "answer": "[]",
+          "reason": "The first input to zip is empty. Its second input is never needed."
+        },
+        {
+          "expression": "map sorted [[],[7],[1,1,2],[1,3,2,4]]",
+          "answer": "[True,True,True,False]",
+          "reason": "An empty list of comparisons passes. Equal neighbors pass too. Only (3,2) fails."
+        },
+        {
+          "expression": "sorted (1 : 3 : 2 : undefined)",
+          "answer": "False",
+          "reason": "The first descent settles the result before the remaining input is needed."
+        },
+        {
+          "expression": "positions 0 [1,0,0,1,0,1,1,0]",
+          "answer": "[1,2,4,7]",
+          "reason": "The first value has index zero. Keep the original labels of all four matches."
+        },
+        {
+          "expression": "positions 'a' \"banana\"",
+          "answer": "[1,3,5]",
+          "reason": "The generator labels the letters before the guard selects them."
+        },
+        {
+          "expression": "take 4 (positions 'b' (cycle \"abc\"))",
+          "answer": "[1,4,7,10]",
+          "reason": "The open range supplies labels as needed. Four matches are enough."
+        },
+        {
+          "expression": "take 3 \"abcde\"",
+          "answer": "\"abc\"",
+          "reason": "A String is a list of Char values."
+        },
+        {
+          "expression": "map lowers [\"Haskell\",\"Zürich\",\"42!\"]",
+          "answer": "[6,5,0]",
+          "reason": "isLower includes ü. Digits and punctuation fail the test."
+        },
+        {
+          "expression": "map (scalarproduct [1,2,3]) [[4,5,6],[4,5]]",
+          "answer": "[32,14]",
+          "reason": "The second call drops 3. For a mathematical scalar product check that the lengths match."
+        }
+      ]
+    }
+  },
+  {
     "lesson": "014",
     "chapter": 6,
     "part": 1,

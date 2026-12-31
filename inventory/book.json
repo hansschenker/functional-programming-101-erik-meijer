@@ -151,6 +151,10 @@
       "title": "String comprehensions",
       "pdfPage": 74
     },
+    "5.7": {
+      "title": "Exercises",
+      "pdfPage": 80
+    },
     "6.1": {
       "title": "Basic concepts",
       "pdfPage": 83
@@ -461,8 +465,15 @@
         "5.3",
         "5.4"
       ],
-      "related": [],
-      "note": "Zip a string with successive indices. How can a comprehension return just the positions of a chosen character?"
+      "related": [
+        "5.7"
+      ],
+      "detail": {
+        "5.3": "Neighbors, order and positions, pp. 73–74",
+        "5.4": "Strings and lowercase letters, pp. 74–75",
+        "5.7": "Exercises 8–9 · Positions and scalar product, p. 82. Review 5–6 · Triples and perfect numbers, p. 81."
+      },
+      "note": "Why do we number the characters in \"banana\" before selecting the occurrences of the letter a?"
     },
     "012": {
       "sections": [

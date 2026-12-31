@@ -370,7 +370,7 @@
       "chapter": 4,
       "part": 2,
       "title": "4. List Comprehensions Part 2",
-      "focus": "Pair lists with zip and work with strings as character lists.",
+      "focus": "Pair neighbors to check order, label positions with zip and count lowercase letters in strings.",
       "sourceLine": 27,
       "video": {
         "360p": "http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week2/FP101x-chapter4-part2-video.360.mp4",
@@ -384,8 +384,17 @@
         "pdf": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter4.pdf",
         "pptx": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter4.pptx"
       },
-      "progress": {"L1": "linked", "L2": "todo", "L3": "todo", "L4": "todo", "L5": "todo", "L6": "todo", "L7": "todo", "L8": "todo"},
-      "evidence": {}
+      "progress": {"L1": "linked", "L2": "done", "L3": "done", "L4": "done", "L5": "done", "L6": "done", "L7": "done", "L8": "done"},
+      "evidence": {
+        "L2": "lessons/011/README.md",
+        "L3": "lessons/011/questions.md",
+        "L4": "lessons/011/README.md#from-neighbors-to-a-decision",
+        "L5": "lessons/011/zip.mts",
+        "L6": "lessons/011/experiment.md#values-over-time",
+        "L7": "lessons/011/exercises.md#repeat-the-checks",
+        "L8": "lessons/011/README.md#essential-statement"
+      },
+      "note": "GHC 9.6.6 checked 3,280 lists and 14,641 vector pairs. Reviewed all 16 choices in HW4_Ex2, Ex3, Ex5 and Ex6. The independent companion checks pairing and subscription lifetimes in seven virtual-time runs."
     },
     {
       "id": "012",
@@ -1034,14 +1043,16 @@
       "group": "HW04",
       "topic": "Generate Pythagorean triples within a bound",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex2.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/011/exercises.md#pythagorean-triples"
     },
     {
       "file": "exercises/HW04/HW4_Ex3.hs",
       "group": "HW04",
       "topic": "Find perfect numbers using factors",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex3.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/011/exercises.md#perfect-numbers"
     },
     {
       "file": "exercises/HW04/HW4_Ex4.hs",
@@ -1055,14 +1066,16 @@
       "group": "HW04",
       "topic": "Find matching positions with find and zip",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex5.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/011/exercises.md#positions"
     },
     {
       "file": "exercises/HW04/HW4_Ex6.hs",
       "group": "HW04",
       "topic": "Scalar product of two lists",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex6.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/011/exercises.md#scalar-product"
     },
     {
       "file": "exercises/HW04/HW4_Ex7.hs",

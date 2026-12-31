@@ -36,6 +36,7 @@ const practiceFor = note => {
 };
 const published = { source, layers, exercises, book, items: items.map(x=>({
   ...x, concepts: journal.get(x.id)?.concepts ?? [],
+  searchAlias: journal.get(x.id)?.searchAlias,
   alternateTitle: journal.get(x.id)?.alternateTitle,
   practice: practiceFor(journal.get(x.id)),
   worksheet: journal.get(x.id)?.practice ? journal.get(x.id).exerciseCode : undefined,

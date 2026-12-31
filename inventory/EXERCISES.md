@@ -2,7 +2,7 @@
 
 [Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
 
-**84 Haskell files in 11 homework sets.** 9 checked · 0 in progress · 75 open.
+**84 Haskell files in 11 homework sets.** 13 checked · 0 in progress · 71 open.
 
 Each filename opens the original code. The topics and chapter links are our reading guide. Some files contain possible answers or partial definitions. [TU Delft’s guidance](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/README.md) warns of typos and recommends checking the MOOC question.
 
@@ -10,7 +10,7 @@ Each filename opens the original code. The topics and chapter links are our read
 | --- | --- | --- | --- |
 | [HW01](#hw01) | 4 | [1 · First Steps](README.md#chapter-1) | 3 |
 | [HW03](#hw03) | 6 | [3 · Defining Functions](README.md#chapter-3) | 3 |
-| [HW04](#hw04) | 10 | [4 · List Comprehensions](README.md#chapter-4) | 0 |
+| [HW04](#hw04) | 10 | [4 · List Comprehensions](README.md#chapter-4) | 4 |
 | [HW05](#hw05) | 8 | [5 · Recursive Functions](README.md#chapter-5) | 0 |
 | [HW06](#hw06) | 13 | [6 · Higher Order Functions](README.md#chapter-6) | 3 |
 | [HW07](#hw07) | 4 | [7 · Functional Parsers and Monads](README.md#chapter-7) | 0 |
@@ -48,11 +48,11 @@ There is no HW00 or HW02 directory in this snapshot. HW01 also revisits [quickso
 | --- | --- | --- |
 | [HW4_Ex0.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex0.hs) | Sum the squares from 1 to 100 | To do |
 | [HW4_Ex1.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex1.hs) | Define replicate with a list comprehension | To do |
-| [HW4_Ex2.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex2.hs) | Generate Pythagorean triples within a bound | To do |
-| [HW4_Ex3.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex3.hs) | Find perfect numbers using factors | To do |
+| [HW4_Ex2.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex2.hs) | Generate Pythagorean triples within a bound | [✓](../lessons/011/exercises.md#pythagorean-triples) |
+| [HW4_Ex3.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex3.hs) | Find perfect numbers using factors | [✓](../lessons/011/exercises.md#perfect-numbers) |
 | [HW4_Ex4.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex4.hs) | Compare nested comprehensions for ordered pairs | To do |
-| [HW4_Ex5.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex5.hs) | Find matching positions with find and zip | To do |
-| [HW4_Ex6.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex6.hs) | Scalar product of two lists | To do |
+| [HW4_Ex5.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex5.hs) | Find matching positions with find and zip | [✓](../lessons/011/exercises.md#positions) |
+| [HW4_Ex6.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex6.hs) | Scalar product of two lists | [✓](../lessons/011/exercises.md#scalar-product) |
 | [HW4_Ex7.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex7.hs) | Shift and encode lowercase characters | To do |
 | [HW4_Ex12.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex12.hs) | Interleave two lists with riffle | To do |
 | [HW4_Ex13.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex13.hs) | Define divides and enumerate divisors | To do |
