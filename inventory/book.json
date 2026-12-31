@@ -509,12 +509,18 @@
         "6.8"
       ],
       "related": [
-        "1.5"
+        "1.5",
+        "1.7",
+        "3.9"
       ],
       "detail": {
-        "6.8": "Exercise 6c–e on p. 98"
+        "6.4": "Multiple recursion and quicksort, p. 89",
+        "6.8": "Exercise 6c–e, p. 98. Optional merge and merge sort, exercises 7–8, pp. 98–99",
+        "1.5": "Quicksort trace on [3,5,1,4,2], pp. 29–30",
+        "1.7": "Exercise 5 on equal values, p. 32",
+        "3.9": "The equality class Eq, p. 52"
       },
-      "note": "Locate both recursive calls in quicksort. Then write the base case for replicate, indexing (!!) and elem."
+      "note": "Which guard keeps the second copy of the pivot? Compare the information needed to select position 2 with the information needed to find the value 2."
     },
     "014": {
       "sections": [

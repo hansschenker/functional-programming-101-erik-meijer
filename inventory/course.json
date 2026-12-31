@@ -6,7 +6,7 @@
     "exerciseGuide": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/README.md",
     "legacyInstaller": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/hugs98-mac.dmg"
   },
-  "journalLesson": "012",
+  "journalLesson": "013",
   "layers": [
     {
       "id": "L1",
@@ -444,7 +444,7 @@
       "chapter": 5,
       "part": 2,
       "title": "5. Recursive Functions Part 2",
-      "focus": "Trace quicksort and build recursive list functions.",
+      "focus": "Trace quicksort using a pivot and two list comprehensions. Compare the stopping rules for replication, indexing and membership.",
       "sourceLine": 29,
       "video": {
         "360p": "http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week2/FP101x-chapter5-part2-video.360.mp4",
@@ -458,8 +458,17 @@
         "pdf": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter5.pdf",
         "pptx": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter5.pptx"
       },
-      "progress": {"L1": "linked", "L2": "todo", "L3": "todo", "L4": "todo", "L5": "todo", "L6": "todo", "L7": "todo", "L8": "todo"},
-      "evidence": {}
+      "progress": {"L1": "linked", "L2": "done", "L3": "done", "L4": "done", "L5": "done", "L6": "done", "L7": "done", "L8": "done"},
+      "evidence": {
+        "L2": "lessons/013/README.md",
+        "L3": "lessons/013/questions.md",
+        "L4": "lessons/013/README.md#why-the-split-works",
+        "L5": "lessons/013/recursion.mts",
+        "L6": "lessons/013/experiment.md#values-over-time",
+        "L7": "lessons/013/exercises.md#repeat-the-checks",
+        "L8": "lessons/013/README.md#essential-statements"
+      },
+      "note": "GHC 9.6.6 checked both sorts on 3,280 lists, 303 replication cases plus a negative count, 1,641 valid positions, 1,456 searches and 3,136 pairs for merge. HW5_Ex6–8 cover the recording. Ex9–10 add practice from the slides."
     },
     {
       "id": "J02",
@@ -1150,35 +1159,40 @@
       "group": "HW05",
       "topic": "Recursive definitions of replicate",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex6.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/013/exercises.md#replication"
     },
     {
       "file": "exercises/HW05/HW5_Ex7.hs",
       "group": "HW05",
       "topic": "Index a list using recursion",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex7.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/013/exercises.md#indexing"
     },
     {
       "file": "exercises/HW05/HW5_Ex8.hs",
       "group": "HW05",
       "topic": "Test list membership recursively with elem",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex8.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/013/exercises.md#membership"
     },
     {
       "file": "exercises/HW05/HW5_Ex9.hs",
       "group": "HW05",
       "topic": "Merge two lists in sorted order",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex9.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/013/exercises.md#merge"
     },
     {
       "file": "exercises/HW05/HW5_Ex10.hs",
       "group": "HW05",
       "topic": "Define merge sort using halve and merge",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex10.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/013/exercises.md#merge-sort"
     },
     {
       "file": "exercises/HW06/HW6_Ex0.hs",

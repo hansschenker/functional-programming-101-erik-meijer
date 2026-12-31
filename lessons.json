@@ -1423,6 +1423,303 @@
     }
   },
   {
+    "lesson": "013",
+    "chapter": 5,
+    "part": 2,
+    "title": "FP101x - Programming in Haskell Chapter 5 - Recursive Functions Part 2",
+    "instructor": "Erik Meijer",
+    "url": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week2/FP101x-chapter5-part2-video.720.mp4",
+    "credit": "Erik Meijer, TU Delft · FP101x",
+    "concepts": [
+      "Haskell Chapter 5 - Recursive Functions Part 2",
+      "recursive functions",
+      "quicksort",
+      "qsort",
+      "pivot",
+      "duplicate pivot",
+      "partition",
+      "multiple recursion",
+      "divide and conquer",
+      "list comprehensions",
+      "guards",
+      "base case",
+      "singleton",
+      "replicate",
+      "zero-based indexing",
+      "!!",
+      "indexMaybe",
+      "membership",
+      "elem",
+      "Eq a",
+      "equality",
+      "short-circuit evaluation",
+      "linked lists",
+      "array access",
+      "Data.Array",
+      "dynamic array",
+      "amortized cost",
+      "YouTube Ask",
+      "merge",
+      "merge sort",
+      "msort",
+      "HW5_Ex6",
+      "HW5_Ex7",
+      "HW5_Ex8",
+      "HW5_Ex9",
+      "HW5_Ex10",
+      "HW05"
+    ],
+    "sections": [
+      {
+        "startSeconds": 1,
+        "title": "Review and exercises"
+      },
+      {
+        "startSeconds": 24,
+        "title": "Revisit quicksort"
+      },
+      {
+        "startSeconds": 44,
+        "title": "Split the problem"
+      },
+      {
+        "startSeconds": 64,
+        "title": "Empty list"
+      },
+      {
+        "startSeconds": 83,
+        "title": "Head as pivot"
+      },
+      {
+        "startSeconds": 111,
+        "title": "In-place sorting"
+      },
+      {
+        "startSeconds": 135,
+        "title": "Two equations"
+      },
+      {
+        "startSeconds": 154,
+        "title": "Two comprehensions"
+      },
+      {
+        "startSeconds": 174,
+        "title": "Append the results"
+      },
+      {
+        "startSeconds": 201,
+        "title": "Trace qsort"
+      },
+      {
+        "startSeconds": 211,
+        "title": "Choose 3"
+      },
+      {
+        "startSeconds": 227,
+        "title": "Separate the tail"
+      },
+      {
+        "startSeconds": 242,
+        "title": "Split at 2"
+      },
+      {
+        "startSeconds": 263,
+        "title": "Split at 4"
+      },
+      {
+        "startSeconds": 287,
+        "title": "Empty calls"
+      },
+      {
+        "startSeconds": 294,
+        "title": "Check the singleton"
+      },
+      {
+        "startSeconds": 311,
+        "title": "Recombine"
+      },
+      {
+        "startSeconds": 333,
+        "title": "Three exercises"
+      },
+      {
+        "startSeconds": 346,
+        "title": "Replicate a value"
+      },
+      {
+        "startSeconds": 374,
+        "title": "Recurse on the count"
+      },
+      {
+        "startSeconds": 392,
+        "title": "Zero copies"
+      },
+      {
+        "startSeconds": 402,
+        "title": "Prepend a copy"
+      },
+      {
+        "startSeconds": 436,
+        "title": "List indexing"
+      },
+      {
+        "startSeconds": 472,
+        "title": "Two inputs decrease"
+      },
+      {
+        "startSeconds": 489,
+        "title": "Index zero"
+      },
+      {
+        "startSeconds": 513,
+        "title": "An empty list has no head"
+      },
+      {
+        "startSeconds": 551,
+        "title": "Skip one cell"
+      },
+      {
+        "startSeconds": 577,
+        "title": "Membership"
+      },
+      {
+        "startSeconds": 611,
+        "title": "Empty search"
+      },
+      {
+        "startSeconds": 623,
+        "title": "Compare with the head"
+      },
+      {
+        "startSeconds": 643,
+        "title": "Equality constraint"
+      },
+      {
+        "startSeconds": 676,
+        "title": "Further practice"
+      }
+    ],
+    "notes": "lessons/013/README.md",
+    "transcript": "lessons/013/transcript.md",
+    "questions": "lessons/013/questions.md",
+    "followUps": "lessons/013/questions.md#youtube-ask-follow-ups",
+    "exercise": "lessons/013/exercises.md",
+    "exerciseCode": "lessons/013/RecursiveLists.hs",
+    "checksCode": "lessons/013/RecursiveLists.hs",
+    "independentExperiment": "lessons/013/experiment.md",
+    "transcriptKind": "timestamped paraphrase of TU Delft subtitles with slide notation",
+    "questionsKind": "Twelve review questions on recursive lists and eleven follow-ups adapted from the learner’s YouTube Ask discussion",
+    "sources": {
+      "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%205%20-%20Recursive%20Functions%20Part%202.srt",
+      "earlierSubtitles": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/YouTube-Auto-Transcript/FP101x%20-%20Programming%20in%20Haskell%20Chapter%205%20-%20Recursive%20Functions%20Part%202.srt",
+      "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter5.pdf",
+      "slidePages": [
+        16,
+        18
+      ],
+      "exerciseSlides": [
+        20
+      ],
+      "additionalExerciseSlides": [
+        21,
+        22
+      ],
+      "book": "inventory/book.json",
+      "bookLesson": "013"
+    },
+    "practice": {
+      "verifiedWith": "GHCi 9.6.6",
+      "recursiveListsDemo": true,
+      "setup": [
+        "let xs = [3,2,4,1,5]",
+        "let qsort [] = []; qsort (x:xs) = qsort [a | a <- xs, a <= x] ++ [x] ++ qsort [b | b <- xs, b > x]",
+        "let indexMaybe _ i | i < 0 = Nothing; indexMaybe [] _ = Nothing; indexMaybe (x:_) 0 = Just x; indexMaybe (_:xs) i = indexMaybe xs (i-1)"
+      ],
+      "checks": [
+        {
+          "expression": "[a | a <- tail xs, a <= 3]",
+          "answer": "[2,1]",
+          "reason": "The left guard selects values in their original order."
+        },
+        {
+          "expression": "[b | b <- tail xs, b > 3]",
+          "answer": "[4,5]",
+          "reason": "The right guard excludes the pivot and its equals."
+        },
+        {
+          "expression": "qsort xs",
+          "answer": "[1,2,3,4,5]",
+          "reason": "Put 3 between the two sorted lists."
+        },
+        {
+          "expression": "qsort [7]",
+          "answer": "[7]",
+          "reason": "Both recursive calls return the empty list."
+        },
+        {
+          "expression": "qsort [3,2,3,1]",
+          "answer": "[1,2,3,3]",
+          "reason": "The left guard preserves the second copy of 3."
+        },
+        {
+          "expression": "replicate 3 'Q'",
+          "answer": "\"QQQ\"",
+          "reason": "The count goes down to zero. GHCi prints a list of characters as a string."
+        },
+        {
+          "expression": "replicate (-1) 'Q'",
+          "answer": "\"\"",
+          "reason": "Prelude treats every nonpositive count as zero."
+        },
+        {
+          "expression": "replicate 2 [1,2]",
+          "answer": "[[1,2],[1,2]]",
+          "reason": "Each copy is a whole list."
+        },
+        {
+          "expression": "xs !! 2",
+          "answer": "4",
+          "reason": "Skip two heads and read the third."
+        },
+        {
+          "expression": "map (indexMaybe \"abc\") [-1,0,2,3]",
+          "answer": "[Nothing,Just 'a',Just 'c',Nothing]",
+          "reason": "A negative position and the first position beyond the end are both missing."
+        },
+        {
+          "expression": "indexMaybe [1..] 3",
+          "answer": "Just 4",
+          "reason": "Four cells suffice even though the list has no end."
+        },
+        {
+          "expression": "elem 2 xs",
+          "answer": "True",
+          "reason": "The second value already answers the question."
+        },
+        {
+          "expression": "elem 9 xs",
+          "answer": "False",
+          "reason": "Every cell must be ruled out before the empty list settles the search."
+        },
+        {
+          "expression": "elem 2 (3 : 2 : undefined)",
+          "answer": "True",
+          "reason": "The first match makes the rest unnecessary."
+        },
+        {
+          "expression": "foldr (\\x rest -> x == 2 || rest) False xs",
+          "answer": "True",
+          "reason": "The fold encodes the same stopping rule as the recursive search."
+        },
+        {
+          "expression": "length (replicate 4 undefined)",
+          "answer": "4",
+          "reason": "Counting cells leaves the values inside them unevaluated."
+        }
+      ]
+    }
+  },
+  {
     "lesson": "014",
     "chapter": 6,
     "part": 1,
