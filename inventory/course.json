@@ -6,7 +6,7 @@
     "exerciseGuide": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/README.md",
     "legacyInstaller": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/hugs98-mac.dmg"
   },
-  "journalLesson": "013",
+  "journalLesson": "016",
   "layers": [
     {
       "id": "L1",
@@ -580,7 +580,7 @@
       "chapter": 6,
       "part": 3,
       "title": "6. Higher Order Functions Part 3",
-      "focus": "Compose functions and read point-free definitions.",
+      "focus": "Function composition (.). Combine two compatible functions into one. Trace the intermediate type, swap stages and compare point-free definitions.",
       "sourceLine": 34,
       "video": {
         "360p": "http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week3/FP101x-chapter6-part3-video.360.mp4",
@@ -594,8 +594,17 @@
         "pdf": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter6.pdf",
         "pptx": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter6.pptx"
       },
-      "progress": {"L1": "linked", "L2": "todo", "L3": "todo", "L4": "todo", "L5": "todo", "L6": "todo", "L7": "todo", "L8": "todo"},
-      "evidence": {}
+      "progress": {"L1": "linked", "L2": "done", "L3": "done", "L4": "done", "L5": "done", "L6": "done", "L7": "done", "L8": "done"},
+      "evidence": {
+        "L2": "lessons/016/README.md",
+        "L3": "lessons/016/questions.md",
+        "L4": "lessons/016/README.md#laws-of-composition",
+        "L5": "lessons/016/predicates.mts",
+        "L6": "lessons/016/experiment.md#values-over-time",
+        "L7": "lessons/016/exercises.md#repeat-the-checks",
+        "L8": "lessons/016/README.md#essential-statements"
+      },
+      "note": "GHC 9.6.6 checked composition on 201 integers, laws on 3,280 lists and 16,400 list/predicate cases. Reviewed all 24 choices in HW6_Ex1–4. The optional companion checks 1,093 lists and 24 timed subscriptions."
     },
     {
       "id": "J04",
@@ -1207,28 +1216,32 @@
       "group": "HW06",
       "topic": "Alternative definitions of all",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex1.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/016/exercises.md#all"
     },
     {
       "file": "exercises/HW06/HW6_Ex2.hs",
       "group": "HW06",
       "topic": "Alternative definitions of any",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex2.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/016/exercises.md#any"
     },
     {
       "file": "exercises/HW06/HW6_Ex3.hs",
       "group": "HW06",
       "topic": "Take a prefix with takeWhile",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex3.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/016/exercises.md#takewhile"
     },
     {
       "file": "exercises/HW06/HW6_Ex4.hs",
       "group": "HW06",
       "topic": "Skip a prefix with dropWhile",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW06/HW6_Ex4.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/016/exercises.md#dropwhile"
     },
     {
       "file": "exercises/HW06/HW6_Ex5.hs",

@@ -2131,5 +2131,334 @@
         }
       ]
     }
+  },
+  {
+    "lesson": "016",
+    "chapter": 6,
+    "part": 3,
+    "title": "FP101x - Programming in Haskell Chapter 6 - Higher order functions Part 3",
+    "alternateTitle": "Haskell Chapter 2 - High order functions Part 3",
+    "instructor": "Erik Meijer",
+    "url": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week3/FP101x-chapter6-part3-video.720.mp4",
+    "credit": "Erik Meijer, TU Delft · FP101x",
+    "concepts": [
+      "function composition",
+      "do not fear the algebra",
+      "addition",
+      "(+)",
+      "(.)",
+      "dot operator",
+      "identity",
+      "associativity",
+      "function application",
+      "type arrows",
+      "point-free style",
+      "pointfree",
+      "point free",
+      "odd = not . even",
+      "compose",
+      "higher-order functions",
+      "intermediate type",
+      "and . map",
+      "or . map",
+      "predicate",
+      "all",
+      "any",
+      "takeWhile",
+      "dropWhile",
+      "filter",
+      "map",
+      "foldr",
+      "prefix",
+      "suffix",
+      "isSpace",
+      "isAlpha",
+      "YouTube Ask",
+      "HW6_Ex1",
+      "HW6_Ex2",
+      "HW6_Ex3",
+      "HW6_Ex4",
+      "HW06"
+    ],
+    "sections": [
+      {
+        "startSeconds": 1,
+        "title": "From folding to composing"
+      },
+      {
+        "startSeconds": 23,
+        "title": "Function composition"
+      },
+      {
+        "startSeconds": 41,
+        "title": "The addition analogy"
+      },
+      {
+        "startSeconds": 53,
+        "title": "Dot notation"
+      },
+      {
+        "startSeconds": 66,
+        "title": "What the dot means here"
+      },
+      {
+        "startSeconds": 88,
+        "title": "Type of the operator"
+      },
+      {
+        "startSeconds": 108,
+        "title": "Find the shared type"
+      },
+      {
+        "startSeconds": 123,
+        "title": "Expand the definition"
+      },
+      {
+        "startSeconds": 146,
+        "title": "Check each type"
+      },
+      {
+        "startSeconds": 178,
+        "title": "Read the result type"
+      },
+      {
+        "startSeconds": 197,
+        "title": "Grouping clarification"
+      },
+      {
+        "startSeconds": 204,
+        "title": "A predicate from two functions"
+      },
+      {
+        "startSeconds": 229,
+        "title": "Point-free style"
+      },
+      {
+        "startSeconds": 233,
+        "title": "Restore the argument"
+      },
+      {
+        "startSeconds": 252,
+        "title": "When brevity costs time"
+      },
+      {
+        "startSeconds": 293,
+        "title": "Write for another reader"
+      },
+      {
+        "startSeconds": 326,
+        "title": "Other library functions"
+      },
+      {
+        "startSeconds": 337,
+        "title": "Folds and comprehensions"
+      },
+      {
+        "startSeconds": 357,
+        "title": "Why define a fold?"
+      },
+      {
+        "startSeconds": 376,
+        "title": "Reuse a recursion pattern"
+      },
+      {
+        "startSeconds": 386,
+        "title": "Every element passes"
+      },
+      {
+        "startSeconds": 401,
+        "title": "Spell out the composition"
+      },
+      {
+        "startSeconds": 410,
+        "title": "One match suffices"
+      },
+      {
+        "startSeconds": 421,
+        "title": "Find a space"
+      },
+      {
+        "startSeconds": 436,
+        "title": "A boundary in the list"
+      },
+      {
+        "startSeconds": 461,
+        "title": "Empty prefix"
+      },
+      {
+        "startSeconds": 469,
+        "title": "Test the current head"
+      },
+      {
+        "startSeconds": 498,
+        "title": "Continue with the tail"
+      },
+      {
+        "startSeconds": 506,
+        "title": "Take the letters"
+      },
+      {
+        "startSeconds": 531,
+        "title": "Keep the suffix"
+      },
+      {
+        "startSeconds": 546,
+        "title": "Keep the first failure"
+      },
+      {
+        "startSeconds": 565,
+        "title": "Exercise invitation"
+      },
+      {
+        "startSeconds": 582,
+        "title": "Recognize folds by behavior"
+      },
+      {
+        "startSeconds": 613,
+        "title": "Aggregation"
+      },
+      {
+        "startSeconds": 630,
+        "title": "Next week"
+      }
+    ],
+    "notes": "lessons/016/README.md",
+    "transcript": "lessons/016/transcript.md",
+    "questions": "lessons/016/questions.md",
+    "followUps": "lessons/016/questions.md#youtube-ask-follow-ups",
+    "exercise": "lessons/016/exercises.md",
+    "exerciseCode": "lessons/016/Composition.hs",
+    "checksCode": "lessons/016/Composition.hs",
+    "independentExperiment": "lessons/016/experiment.md",
+    "transcriptKind": "timestamped paraphrase of TU Delft subtitles with slide notation",
+    "questionsKind": "Twelve study questions on composition, with twelve follow-ups adapted from the learner’s YouTube Ask discussion",
+    "sources": {
+      "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%206%20-%20Higher%20order%20functions%20Part%203.srt",
+      "earlierSubtitles": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/YouTube-Auto-Transcript/FP101x%20-%20Programming%20in%20Haskell%20Chapter%202%20-%20High%20order%20functions%20Part%203.srt",
+      "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter6.pdf",
+      "slidePages": [
+        19,
+        23
+      ],
+      "exerciseSlide": 24,
+      "book": "inventory/book.json",
+      "bookLesson": "016",
+      "ask": "YouTube Ask (Gemini) follow-ups supplied by the learner",
+      "languageReport": "https://www.haskell.org/onlinereport/haskell2010/haskellch3.html"
+    },
+    "practice": {
+      "verifiedWith": "GHCi 9.6.6",
+      "compositionDemo": true,
+      "setup": [
+        "import Data.Char (isAlpha, isSpace)",
+        "let total = (+) 2 3",
+        "let isOdd = (.) not even",
+        "let composeMany = foldr (.) id :: [Int -> Int] -> Int -> Int",
+        "let firstWord = takeWhile isAlpha . dropWhile isSpace",
+        "let xs = [2,4,1,6]"
+      ],
+      "checks": [
+        {
+          "expression": "(total + 4, isOdd 7)",
+          "answer": "(9,True)",
+          "reason": "Reuse a number in addition. Reuse the function by applying it to 7."
+        },
+        {
+          "expression": "(0 + 7, (id . not . even) 7)",
+          "answer": "(7,True)",
+          "reason": "Zero leaves an integer unchanged. The identity function passes its input through."
+        },
+        {
+          "expression": "(isOdd . length) \"abc\"",
+          "answer": "True",
+          "reason": "The length is 3. The function built from not and even can itself be composed."
+        },
+        {
+          "expression": "((not . even) 4, not (even 4))",
+          "answer": "(False,False)",
+          "reason": "Expanding the dot shows the exact argument to not."
+        },
+        {
+          "expression": "filter (not . even) [1..6]",
+          "answer": "[1,3,5]",
+          "reason": "The composed predicate is a value passed to filter."
+        },
+        {
+          "expression": "(((+1) . (*2)) 3, ((*2) . (+1)) 3)",
+          "answer": "(7,8)",
+          "reason": "Both orders fit the types. Only the first doubles before adding."
+        },
+        {
+          "expression": "(((not . even) . length) \"ab\", (not . (even . length)) \"ab\")",
+          "answer": "(False,False)",
+          "reason": "Regrouping preserves the order of all three functions."
+        },
+        {
+          "expression": "composeMany [(+1), (*2)] 3",
+          "answer": "7",
+          "reason": "The fold builds a function. The rightmost function receives 3."
+        },
+        {
+          "expression": "(foldr (+) 0 [2,3], composeMany [(+2),(+3)] 7)",
+          "answer": "(5,12)",
+          "reason": "The first fold gives a number. The second gives a function that adds five to its input."
+        },
+        {
+          "expression": "(7 + (2 + 3), ((+2) . (+3)) 7)",
+          "answer": "(12,12)",
+          "reason": "Add the numbers or compose the additions. Both give 12 on this input."
+        },
+        {
+          "expression": "composeMany [] 3",
+          "answer": "3",
+          "reason": "The empty composition is id."
+        },
+        {
+          "expression": "firstWord \"  abc def\"",
+          "answer": "\"abc\"",
+          "reason": "Remove leading spaces before taking letters."
+        },
+        {
+          "expression": "(dropWhile isSpace . takeWhile isAlpha) \"  abc def\"",
+          "answer": "\"\"",
+          "reason": "Reversing the stages stops on the first space."
+        },
+        {
+          "expression": "(and . map even) [2,4,6,8,10]",
+          "answer": "True",
+          "reason": "The intermediate type is [Bool]. All five values pass."
+        },
+        {
+          "expression": "(or . map isSpace) \"abc def\"",
+          "answer": "True",
+          "reason": "A single space suffices."
+        },
+        {
+          "expression": "(all even [], any even [])",
+          "answer": "(True,False)",
+          "reason": "There is no counterexample and no witness."
+        },
+        {
+          "expression": "(and . map even) (1 : undefined)",
+          "answer": "False",
+          "reason": "The first value settles the result. The tail is never demanded."
+        },
+        {
+          "expression": "(takeWhile even xs, dropWhile even xs, filter even xs)",
+          "answer": "([2,4],[1,6],[2,4,6])",
+          "reason": "The first failure ends the prefix. The filter can still keep 6."
+        },
+        {
+          "expression": "takeWhile even xs ++ dropWhile even xs == xs",
+          "answer": "True",
+          "reason": "The same predicate splits the list into complementary parts."
+        },
+        {
+          "expression": "(foldl (-) 0 [1,2,3], foldr (-) 0 [1,2,3])",
+          "answer": "(-6,2)",
+          "reason": "Subtraction exposes the two groupings."
+        }
+      ]
+    }
   }
 ]

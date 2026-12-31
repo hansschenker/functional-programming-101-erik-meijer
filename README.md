@@ -10,9 +10,9 @@ A study journal for Erik Meijer’s **Functional Programming 101** at TU Delft. 
 
 **12 chapters** · 29 Haskell lessons · 29 transcripts · 12 slide decks · 84 exercise files
 
-**Lesson progress** · 10 complete · 1 in progress · 18 awaiting study notes
+**Lesson progress** · 11 complete · 1 in progress · 17 awaiting study notes
 
-**Current lesson** · [Chapter 5 · Recursive Functions, Part 2](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/013) · **Next** · [Chapter 6 · Higher Order Functions, Part 1](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/014)
+**Current lesson** · [Chapter 6 · Higher Order Functions, Part 3](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/016) · **Next** · [Chapter 7 · Functional Parsers and Monads, Part 1](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/017)
 
 <!-- /course-summary -->
 
@@ -35,8 +35,9 @@ The [complete sequence](inventory/README.md) follows the chapter number first an
 | [013 · Recursive Functions, Part 2](lessons/013/README.md) | 5 | Split a list around its head. Compare when replication, indexing and membership can stop. | [Video](https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week2/FP101x-chapter5-part2-video.720.mp4) · [Transcript guide](lessons/013/transcript.md) · [23 questions](lessons/013/questions.md) · [Trace quicksort](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/013) · [Exercises](lessons/013/exercises.md) |
 | [014 · Higher-Order Functions, Part 1](lessons/014/README.md) | 6 | Pass functions to twice, map and filter. Which values does the predicate see? | [Video](https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week3/FP101x-chapter6-part1-video.720.mp4) · [Transcript guide](lessons/014/transcript.md) · [20 questions](lessons/014/questions.md) · [Compare orders](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/014) · [Exercises](lessons/014/exercises.md) |
 | [015 · Higher-Order Functions, Part 2](lessons/015/README.md) | 6 | Replace list constructors with a step and a base. Trace foldr, fusion and banana split. | [Video](https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week3/FP101x-chapter6-part2-video.720.mp4) · [Transcript guide](lessons/015/transcript.md) · [20 questions](lessons/015/questions.md) · [Trace a fold](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/015) · [Exercises](lessons/015/exercises.md) |
+| [016 · Higher-Order Functions, Part 3](lessons/016/README.md) | 6 | Function composition · Do not fear the algebra. How do two functions become one? | [Video](https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week3/FP101x-chapter6-part3-video.720.mp4) · [Transcript guide](lessons/016/transcript.md) · [24 questions](lessons/016/questions.md) · [Compose and swap](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/016) · [Exercises](lessons/016/exercises.md) |
 
-Looking for **Haskell Chapter 2 - High order functions**? In the 2015 inventory the earlier titles correspond to [014 · Part 1](lessons/014/README.md) and [015 · Part 2](lessons/015/README.md). Follow [Hutton §§7.1–7.2](https://netxpert.ch/functional-programming-101-erik-meijer/#book/014) for map and filter, then [§7.3 and exercise 3](https://netxpert.ch/functional-programming-101-erik-meijer/#book/015) for foldr.
+Looking for **Haskell Chapter 2 - High order functions**? In the 2015 inventory the earlier titles correspond to [014 · Part 1](lessons/014/README.md), [015 · Part 2](lessons/015/README.md) and [016 · Part 3](lessons/016/README.md). Follow [Hutton §§7.1–7.2](https://netxpert.ch/functional-programming-101-erik-meijer/#book/014) for map and filter, then [§7.3 and exercise 3](https://netxpert.ch/functional-programming-101-erik-meijer/#book/015) for foldr and [§7.5](https://netxpert.ch/functional-programming-101-erik-meijer/#book/016) for function composition.
 
 ## How to use the journal
 

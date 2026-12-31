@@ -555,12 +555,20 @@
         "7.2"
       ],
       "related": [
+        "2.4",
+        "3.6",
+        "7.3",
         "7.9"
       ],
       "detail": {
-        "7.9": "Exercise 2"
+        "7.5": "Function composition, identity and associativity, pp. 109–110",
+        "7.2": "Map, all, any and the prefix functions, pp. 101–104",
+        "2.4": "Compare f g x and f (g x), p. 36",
+        "3.6": "Application and type arrows, p. 49",
+        "7.3": "Revisit the foldr step, pp. 104–106",
+        "7.9": "Exercise 2a–d, p. 118"
       },
-      "note": "Read odd = not . even from right to left. Try the same predicate with all, any, takeWhile and dropWhile."
+      "note": "Addition makes another number. Composition makes another function. What type connects not and even? Can you swap them?"
     },
     "017": {
       "sections": [

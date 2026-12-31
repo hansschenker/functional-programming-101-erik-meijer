@@ -2,9 +2,9 @@
 
 [Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
 
-**Lesson progress** · 10 complete · 1 in progress · 18 awaiting study notes
+**Lesson progress** · 11 complete · 1 in progress · 17 awaiting study notes
 
-**Current lesson** · [Chapter 5 · Recursive Functions, Part 2](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/013) · **Next** · [Chapter 6 · Higher Order Functions, Part 1](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/014)
+**Current lesson** · [Chapter 6 · Higher Order Functions, Part 3](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/016) · **Next** · [Chapter 7 · Functional Parsers and Monads, Part 1](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/017)
 
 ## Layer totals
 
@@ -13,13 +13,13 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 | Layer | Work to record | Done or linked | Partial or gap | To do | N/A |
 | --- | --- | --- | --- | --- | --- |
 | **L1 · Original materials** | Link the source video, subtitles and any chapter deck. Record gaps in the archive. | 29 | 0 | 0 | 0 |
-| **L2 · Summary and key concepts** | Explain the main idea and identify the key concepts in our notes. | 11 | 0 | 18 | 0 |
-| **L3 · Questions and answers** | Provide review questions with answers and identify their origin. | 11 | 0 | 18 | 0 |
-| **L4 · Computer science principles** | Explain the reasoning behind an example, its assumptions or its limits. | 11 | 0 | 18 | 0 |
-| **L5 · Functional TypeScript** | Implement the central computation in TypeScript using pure functions independent of RxJS. | 10 | 1 | 18 | 0 |
-| **L6 · RxJS translation** | Show the corresponding reactive behavior and explain timing, cancellation and sharing. | 11 | 0 | 18 | 0 |
-| **L7 · Experiments and verification** | Run an experiment and record the expected and observed behavior or executable checks. | 11 | 0 | 18 | 0 |
-| **L8 · Essential Statements** | Condense the lesson into at least one clearly identified takeaway. | 11 | 0 | 18 | 0 |
+| **L2 · Summary and key concepts** | Explain the main idea and identify the key concepts in our notes. | 12 | 0 | 17 | 0 |
+| **L3 · Questions and answers** | Provide review questions with answers and identify their origin. | 12 | 0 | 17 | 0 |
+| **L4 · Computer science principles** | Explain the reasoning behind an example, its assumptions or its limits. | 12 | 0 | 17 | 0 |
+| **L5 · Functional TypeScript** | Implement the central computation in TypeScript using pure functions independent of RxJS. | 11 | 1 | 17 | 0 |
+| **L6 · RxJS translation** | Show the corresponding reactive behavior and explain timing, cancellation and sharing. | 12 | 0 | 17 | 0 |
+| **L7 · Experiments and verification** | Run an experiment and record the expected and observed behavior or executable checks. | 12 | 0 | 17 | 0 |
+| **L8 · Essential Statements** | Condense the lesson into at least one clearly identified takeaway. | 12 | 0 | 17 | 0 |
 
 ## Evidence by recording
 
@@ -42,7 +42,7 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 | 013 | [5. Recursive Functions Part 2](README.md#chapter-5) | [Linked](README.md#chapter-5) | [✓](../lessons/013/README.md) | [✓](../lessons/013/questions.md) | [✓](../lessons/013/README.md#why-the-split-works) | [✓](../lessons/013/recursion.mts) | [✓](../lessons/013/experiment.md#values-over-time) | [✓](../lessons/013/exercises.md#repeat-the-checks) | [✓](../lessons/013/README.md#essential-statements) |
 | 014 | [6. Higher Order Functions Part 1](README.md#chapter-6) | [Linked](README.md#chapter-6) | [✓](../lessons/014/README.md) | [✓](../lessons/014/questions.md) | [✓](../lessons/014/questions.md#reasoning-about-lists) | [✓](../lessons/014/pipeline.mts) | [✓](../lessons/014/experiment.md#values-over-time) | [✓](../lessons/014/exercises.md#repeat-the-checks) | [✓](../lessons/014/README.md#essential-statement) |
 | 015 | [6. Higher Order Functions Part 2](README.md#chapter-6) | [Linked](README.md#chapter-6) | [✓](../lessons/015/README.md) | [✓](../lessons/015/questions.md) | [✓](../lessons/015/exercises.md#fusion-and-banana-split) | [✓](../lessons/015/fold.mts) | [✓](../lessons/015/experiment.md#values-over-time) | [✓](../lessons/015/exercises.md#repeat-the-checks) | [✓](../lessons/015/README.md#essential-statement) |
-| 016 | [6. Higher Order Functions Part 3](README.md#chapter-6) | [Linked](README.md#chapter-6) | · | · | · | · | · | · | · |
+| 016 | [6. Higher Order Functions Part 3](README.md#chapter-6) | [Linked](README.md#chapter-6) | [✓](../lessons/016/README.md) | [✓](../lessons/016/questions.md) | [✓](../lessons/016/README.md#laws-of-composition) | [✓](../lessons/016/predicates.mts) | [✓](../lessons/016/experiment.md#values-over-time) | [✓](../lessons/016/exercises.md#repeat-the-checks) | [✓](../lessons/016/README.md#essential-statements) |
 | 017 | [7. Functional Parsers and Monads Part 1](README.md#chapter-7) | [Linked](README.md#chapter-7) | · | · | · | · | · | · | · |
 | 018 | [7. Functional Parsers and Monads Part 2](README.md#chapter-7) | [Linked](README.md#chapter-7) | · | · | · | · | · | · | · |
 | 019 | [7. Functional Parsers and Monads Part 3](README.md#chapter-7) | [Linked](README.md#chapter-7) | · | · | · | · | · | · | · |
@@ -80,6 +80,8 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 **014** · Matched the 2014 Chapter 2 recording to Chapter 6 in the 2015 course. GHC 9.6.6 verified list definitions and laws on 3,280 lists. Only choice c in HW6_Ex0 matched all 65,600 cases. The optional RxJS experiment checked 1,365 lists and five virtual time scenarios.
 
 **015** · Checked foldr on 3,280 lists with GHC 9.6.6, including 65,600 combinations of filter, map and sum. Verified HW6_Ex5 and HW6_Ex6, short-circuiting, the paired sum and product and fold/build fusion. The optional companion verified 1,365 lists and seven virtual-time subscriptions.
+
+**016** · GHC 9.6.6 checked composition on 201 integers, laws on 3,280 lists and 16,400 list/predicate cases. Reviewed all 24 choices in HW6_Ex1–4. The optional companion checks 1,093 lists and 24 timed subscriptions.
 
 ## Update the tracker
 
