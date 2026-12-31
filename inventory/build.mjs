@@ -6,9 +6,10 @@ const path = name => new URL(name, import.meta.url);
 const read = name => readFileSync(path(name), 'utf8');
 const data = JSON.parse(read('course.json'));
 const book = JSON.parse(read('book.json'));
-const { source, layers, exercises } = data;
+const { source, layers, exercises, journalLesson } = data;
 // Keep the complete TU Delft catalog as provenance. Only the Haskell chapters enter the journal and site.
-const items = data.items.filter(x => x.kind === 'chapter');
+const courseOrder = (a, b) => a.chapter - b.chapter || a.part - b.part;
+const items = data.items.filter(x => x.kind === 'chapter').sort(courseOrder);
 const chapters = items.filter(x => x.part === 1);
 const notes = JSON.parse(read('../lessons.json'));
 const journal = new Map(notes.map(x=>[x.lesson,x]));
@@ -34,9 +35,8 @@ const practiceFor = note => {
     title,and:equations(and),or:equations(or)
   }))};
 };
-const published = { source, layers, exercises, book, items: items.map(x=>({
+const published = { source, layers, exercises, book, journalLesson, items: items.map(x=>({
   ...x, concepts: journal.get(x.id)?.concepts ?? [],
-  searchAlias: journal.get(x.id)?.searchAlias,
   alternateTitle: journal.get(x.id)?.alternateTitle,
   practice: practiceFor(journal.get(x.id)),
   worksheet: journal.get(x.id)?.practice ? journal.get(x.id).exerciseCode : undefined,
@@ -51,7 +51,11 @@ const subtitles = items.filter(x => x.transcript);
 const isDone = status => status === 'done' || status === 'linked';
 const complete = x => Object.values(x.progress).every(s => isDone(s) || s === 'na');
 const started = x => layers.slice(1).some(({ id }) => ['done','partial'].includes(x.progress[id]));
-const next = items.find(x => !started(x));
+// The current lesson is an editorial choice. Progress gaps and personal marks never change the sequence.
+const position = items.findIndex(x => x.id === journalLesson);
+assert(position >= 0 && journal.has(journalLesson), 'Select a lesson with notes for journalLesson');
+const current = items[position];
+const next = items[position + 1];
 const variants = items.flatMap(x => Object.values(x.video));
 const blob = 'https://github.com/' + source.repository + '/blob/' + source.commit + '/';
 const unique = arr => assert.equal(new Set(arr).size, arr.length, 'Duplicate ID or resource');
@@ -83,7 +87,17 @@ assert.deepEqual([data.items.length, data.items.filter(x=>x.transcript).length,
 assert.deepEqual([items.length, chapters.length, subtitles.length, variants.length,
   exercises.length, homework.length], [29,12,29,87,84,11]);
 unique(items.map(x => x.id));
+unique(items.map(x => x.chapter + '/' + x.part));
+assert.deepEqual(chapters.map(x=>x.chapter), Array.from({length:12}, (_,i)=>i));
+for (const {chapter} of chapters) {
+  const parts = items.filter(x=>x.chapter === chapter).map(x=>x.part);
+  assert.deepEqual(parts, parts.map((_,i)=>i+1), 'Missing part in Chapter '+chapter);
+}
 unique(notes.map(x => x.lesson));
+assert.deepEqual(notes, [...notes].sort(courseOrder), 'Keep lessons.json in numeric chapter and part order');
+const videoIndex = read('../README.md').split('## Video index')[1].split('\n## ')[0];
+const indexedLessons = [...videoIndex.matchAll(/^\| \[(\d{3}) · /gm)].map(match=>match[1]);
+assert.deepEqual(indexedLessons, notes.map(x=>x.lesson), 'List every journal entry in chapter and part order');
 for (const note of notes) {
   const item = items.find(x=>x.id === note.lesson);
   assert(item && item.chapter === note.chapter && item.part === note.part, note.lesson);
@@ -168,17 +182,18 @@ for (const x of exercises) {
 const nav = '[Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)';
 const sourceRef = link('TU Delft’s course repository',source.readme) + ' at ' + link(source.commit.slice(0,8),
   'https://github.com/' + source.repository + '/commit/' + source.commit);
-const summary = '**Chapter progress** · ' + items.filter(complete).length + ' complete · ' +
+const summary = '**Lesson progress** · ' + items.filter(complete).length + ' complete · ' +
   items.filter(x => started(x) && !complete(x)).length + ' in progress · ' +
   items.filter(x => !started(x)).length + ' awaiting study notes';
-const nextLink = prefix => next ? '**Next chapter video** · ' + link(next.id + ' · ' + chapterName(next) + ', Part ' + next.part,
-  prefix + 'README.md#' + section(next)) + ' · ' + next.focus : '';
+const courseLink = x => link('Chapter '+x.chapter+' · '+chapterName(x)+', Part '+x.part,
+  'https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/'+x.id);
+const sequence = join(['**Current lesson**', courseLink(current), next && '**Next**', next && courseLink(next)]);
 const overview = pages([
   '**' + chapters.length + ' chapters** · ' + items.length + ' Haskell lessons · ' +
   subtitles.length + ' transcripts · ' + chapters.length +
   ' slide decks · ' + exercises.length + ' exercise files',
   summary,
-  nextLink('inventory/')
+  sequence
 ]).trimEnd();
 
 const refsLabel = refs => refs.map(s=>'§'+s).join(', ');
@@ -202,7 +217,7 @@ const sections = items.flatMap(x => {
 const recordings = pages([
   '# FP101x · Functional programming through Haskell', nav,
   'The **' + items.length + ' Haskell lessons** follow ' + sourceRef + '. The original chapter and part numbers are preserved. The separate source archive retains the book presentation and jam sessions for reference. They do not enter the study plan or progress totals.',
-  nextLink(''),
+  sequence,
   '**Chapters** · ' + join(chapters.map(x => link(String(x.chapter),'#chapter-'+x.chapter))),
   'Choose a resolution for the original MP4. The **SRT end** link opens the official subtitles and shows the last cue rounded to the nearest second, a guide to study time. Linked IDs open our notes. Slide decks cover a whole chapter.',
   'The ' + variants.length + ' media links reproduce the original chapter listings. Playback on these older hosts is unverified. The guide uses our own topic labels. Homework links are based on subject matter.',
@@ -257,7 +272,7 @@ const matrix = table(['ID','Recording',...layers.map(l=>l.id)],items.map(x=>[
   x.id, link(x.title.replace('Jam Session - ','').replace('Functional Programming in ', ''), 'README.md#'+section(x)),
   ...layers.map(l=>cell(x,l.id))]));
 const progress = pages([
-  '# Progress across eight layers',nav,summary,nextLink(''),
+  '# Progress across eight layers',nav,summary,sequence,
   '## Layer totals',
   'These counts cover the ' + items.length + ' Haskell lectures. L1 measures catalog coverage. L2–L8 track our contributions. Viewing and homework completion are independent of these counts.',
   breakdown,
@@ -269,7 +284,7 @@ const progress = pages([
   '## Update the tracker',
   'For personal study, open [My progress](https://netxpert.ch/functional-programming-101-erik-meijer/#personal). Select a layer or exercise to cycle through To do, Partial and Done. Each browser stores its own marks. To update the shared journal, follow these steps.',
 
-  '1. Find the ID in [course.json](course.json). Each recording has eight entries in `progress`. Keep L1 aligned with the source inventory. For L2–L8 choose `todo`, `partial`, `done` or `na`.\n' +
+  '1. Set `journalLesson` in [course.json](course.json) to the ID of the lesson being studied. The next lesson follows in numeric chapter and part order, even when earlier lessons have open work. Each recording has eight entries in `progress`. Keep L1 aligned with the source inventory. For L2–L8 choose `todo`, `partial`, `done` or `na`.\n' +
   '2. For partial or completed work, add a matching entry in `evidence`, such as `"L3": "lessons/003/questions.md"`. Paths start at the repository root. Explain any `na` entry in `note`.\n' +
   '3. For an exercise, change its own `status` from `todo` to `partial` or `done` and add an `evidence` path. Register new notes in [lessons.json](../lessons.json) and the [journal](../README.md#video-index).',
   'From the project root, regenerate the tables, journal summary and browser view with Node.js. The second command checks the snapshot, evidence links and rendered files without writing changes.',

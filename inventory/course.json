@@ -6,6 +6,7 @@
     "exerciseGuide": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/README.md",
     "legacyInstaller": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/hugs98-mac.dmg"
   },
+  "journalLesson": "011",
   "layers": [
     {
       "id": "L1",
@@ -403,7 +404,7 @@
         "L7": "lessons/011/exercises.md#repeat-the-checks",
         "L8": "lessons/011/README.md#essential-statement"
       },
-      "note": "GHC 9.6.6 checked 3,280 lists and 14,641 vector pairs. Reviewed all 16 choices in HW4_Ex2, Ex3, Ex5 and Ex6. The independent companion checks pairing and subscription lifetimes in seven virtual-time runs."
+      "note": "GHC 9.6.6 checked 3,280 lists and 14,641 vector pairs. Reviewed all 16 choices in HW4_Ex2, Ex3, Ex5 and Ex6. The independent companion checks pairing, order and subscription lifetimes in eleven virtual-time runs."
     },
     {
       "id": "012",

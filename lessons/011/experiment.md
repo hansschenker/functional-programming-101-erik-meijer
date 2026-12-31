@@ -60,6 +60,30 @@ const shifted$ = zip(source$, source$.pipe(skip(1)));
 
 Both produce the three pairs at 3, 5 and 7 ms in this repeatable example. The subscription counts explain the difference. **`pairwise()` subscribes once** and remembers the previous reading. **The shifted expression subscribes twice.** If each subscription starts a new measurement, the two runs may disagree. Use `pairwise()` when the question concerns consecutive readings in one run.
 
+## When can we decide?
+
+Try the opening question from [Chapter 4, Part 2](README.md) with a stream of readings. The source schedules `1, 3, 2, 4` at 1, 3, 5 and 7 ms. It would complete at 9 ms. At what time can we decide whether the readings are in nondecreasing order?
+
+At 3 ms, the pair `[1,3]` passes. At **5 ms**, the pair `[3,2]` fails. The result emits `false`, completes and closes the subscription. The fourth reading never reaches the test.
+
+| Input | First decisive event | Result |
+| --- | --- | --- |
+| `1, 3, 2, 4` | A smaller neighbor arrives at 5 ms | `false` at 5 ms |
+| `1, 1, 2, 4` | The source completes at 9 ms | `true` at 9 ms |
+| `1` | The source completes at 3 ms with no pairs | `true` at 3 ms |
+| `1, 2, 3, …` | The subscriber cancels at 6 ms | No verdict and no completion notification |
+
+Haskell's `and` can leave the rest of the list unevaluated. In RxJS, `pairwise()` remembers the preceding value, and `every` closes its input on the first failed comparison. Each subscription here starts a separate cold run. Nothing is shared.
+
+```ts
+import { every, pairwise, type Observable } from 'rxjs';
+
+const inOrder = (source$: Observable<number>) =>
+  source$.pipe(pairwise(), every(([x, y]) => x <= y));
+```
+
+**One descending pair proves the readings are out of order. To confirm that every pair passed, we need to know that the sequence has ended.**
+
 ## Verification
 
 With Node.js 24, run these commands in a folder containing [zip.mts](zip.mts).
@@ -69,4 +93,4 @@ npm install --no-save --package-lock=false rxjs@7.8.2
 node zip.mts
 ```
 
-All 121 lists of lengths zero through four over `[-1,0,1]` passed the adjacency and ordering checks. Pairing every list with every other list, including itself, covered 14,641 combinations. Seven virtual-time runs checked outputs and the lifetimes of all 13 source subscriptions.
+All 121 lists of lengths zero through four over `[-1,0,1]` passed the adjacency and ordering checks. Pairing every list with every other list, including itself, covered 14,641 combinations. Eleven virtual-time runs checked outputs and the lifetimes of all 17 source subscriptions.

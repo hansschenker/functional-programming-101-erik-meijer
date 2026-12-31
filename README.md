@@ -10,15 +10,17 @@ A study journal for Erik Meijer’s **Functional Programming 101** at TU Delft. 
 
 **12 chapters** · 29 Haskell lessons · 29 transcripts · 12 slide decks · 84 exercise files
 
-**Chapter progress** · 8 complete · 1 in progress · 20 awaiting study notes
+**Lesson progress** · 8 complete · 1 in progress · 20 awaiting study notes
 
-**Next chapter video** · [005 · Types and Classes, Part 1](inventory/README.md#chapter-2) · Distinguish expression types, lists and tuples.
+**Current lesson** · [Chapter 4 · List Comprehensions, Part 2](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/011) · **Next** · [Chapter 5 · Recursive Functions, Part 1](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/012)
 
 <!-- /course-summary -->
 
 **Journal progress** links to our shared work. **My progress** starts empty. Select any layer or exercise to cycle through To do, Partial and Done. Personal marks stay in this browser and can be cleared with site data. For offline search, download [index.html](inventory/index.html) and open it locally. Resource links need an internet connection.
 
 ## Video index
+
+The [complete sequence](inventory/README.md) follows the chapter number first and the part number second. This table shows the lessons with study notes. Search for `Chapter 4 Part 2` or paste the full recording title. Use **Previous** and **Next** to move through every part, including those awaiting notes.
 
 | Lesson notes | Chapter | Key idea | Watch and review |
 | --- | --- | --- | --- |

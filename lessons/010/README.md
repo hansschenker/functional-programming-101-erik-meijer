@@ -1,4 +1,4 @@
-# 010 · List Comprehensions, Part 1
+# Haskell Chapter 4 – List Comprehensions Part 1
 
 [Course index](../../README.md) · [Watch the recording](https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week2/FP101x-chapter4-part1-video.720.mp4) · [Transcript guide](transcript.md) · [Step through the generators](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/010) · [20 questions](questions.md) · [Exercises](exercises.md)
 
@@ -184,4 +184,4 @@ Run `ghci Comprehensions.hs` in this folder and enter `main` to repeat the [work
 
 **A generator supplies choices, a guard keeps some of them, and the result expression says what each surviving choice contributes. In a list, the order of those choices is part of the answer.**
 
-[Previous · Defining Functions, Part 2](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/009) · [Next · List Comprehensions, Part 2](../011/README.md)
+[Previous · Chapter 3, Part 2 · Defining Functions](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/009) · [Next · Chapter 4, Part 2 · List Comprehensions](../011/README.md)

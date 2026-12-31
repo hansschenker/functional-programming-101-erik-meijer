@@ -2,9 +2,9 @@
 
 [Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
 
-**Chapter progress** · 8 complete · 1 in progress · 20 awaiting study notes
+**Lesson progress** · 8 complete · 1 in progress · 20 awaiting study notes
 
-**Next chapter video** · [005 · Types and Classes, Part 1](README.md#chapter-2) · Distinguish expression types, lists and tuples.
+**Current lesson** · [Chapter 4 · List Comprehensions, Part 2](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/011) · **Next** · [Chapter 5 · Recursive Functions, Part 1](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/012)
 
 ## Layer totals
 
@@ -71,7 +71,7 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 
 **010** · GHC 9.6.6 checked 101 bounds, 14,641 list pairs, 318 copy cases and 500 divisor inputs. Reviewed all 16 options in HW4_Ex0, Ex1, Ex4 and Ex13. The optional companion checks four timed runs and 14 subscriptions.
 
-**011** · GHC 9.6.6 checked 3,280 lists and 14,641 vector pairs. Reviewed all 16 choices in HW4_Ex2, Ex3, Ex5 and Ex6. The independent companion checks pairing and subscription lifetimes in seven virtual-time runs.
+**011** · GHC 9.6.6 checked 3,280 lists and 14,641 vector pairs. Reviewed all 16 choices in HW4_Ex2, Ex3, Ex5 and Ex6. The independent companion checks pairing, order and subscription lifetimes in eleven virtual-time runs.
 
 **014** · Matched the 2014 Chapter 2 recording to Chapter 6 in the 2015 course. GHC 9.6.6 verified list definitions and laws on 3,280 lists. Only choice c in HW6_Ex0 matched all 65,600 cases. The optional RxJS experiment checked 1,365 lists and five virtual time scenarios.
 
@@ -81,7 +81,7 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 
 For personal study, open [My progress](https://netxpert.ch/functional-programming-101-erik-meijer/#personal). Select a layer or exercise to cycle through To do, Partial and Done. Each browser stores its own marks. To update the shared journal, follow these steps.
 
-1. Find the ID in [course.json](course.json). Each recording has eight entries in `progress`. Keep L1 aligned with the source inventory. For L2–L8 choose `todo`, `partial`, `done` or `na`.
+1. Set `journalLesson` in [course.json](course.json) to the ID of the lesson being studied. The next lesson follows in numeric chapter and part order, even when earlier lessons have open work. Each recording has eight entries in `progress`. Keep L1 aligned with the source inventory. For L2–L8 choose `todo`, `partial`, `done` or `na`.
 2. For partial or completed work, add a matching entry in `evidence`, such as `"L3": "lessons/003/questions.md"`. Paths start at the repository root. Explain any `na` entry in `note`.
 3. For an exercise, change its own `status` from `todo` to `partial` or `done` and add an `evidence` path. Register new notes in [lessons.json](../lessons.json) and the [journal](../README.md#video-index).
 

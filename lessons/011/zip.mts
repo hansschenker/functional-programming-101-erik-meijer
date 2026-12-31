@@ -1,6 +1,6 @@
 // FP101x Lesson 011 · Node.js 24 and RxJS 7.8.2
 import { deepStrictEqual } from 'node:assert/strict';
-import { pairwise, skip, zip } from 'rxjs';
+import { every, pairwise, skip, zip, type Observable } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 
 // The shorter length bounds both indices for dense, finite arrays.
@@ -10,6 +10,8 @@ const zipLists = <A, B>(xs: readonly A[], ys: readonly B[]): readonly Pair<A, B>
 
 const pairs = <A,>(xs: readonly A[]) => zipLists(xs, xs.slice(1));
 const sorted = (xs: readonly number[]) => pairs(xs).every(([x, y]) => x <= y);
+const inOrder = (source$: Observable<number>) =>
+  source$.pipe(pairwise(), every(([x, y]) => x <= y));
 
 deepStrictEqual(zipLists(['a', 'b', 'c'], [1, 2, 3, 4]), [['a', 1], ['b', 2], ['c', 3]]);
 deepStrictEqual(pairs([1, 2, 3, 4]), [[1, 2], [2, 3], [3, 4]]);
@@ -67,5 +69,23 @@ clock.run(({ cold, expectObservable, expectSubscriptions }) => {
   const repeated$ = cold<number>('-a-b-c-d-|', values);
   expectObservable(zip(repeated$, repeated$.pipe(skip(1)))).toBe('---p-q-r-|', neighbors);
   expectSubscriptions(repeated$.subscriptions).toBe(['^--------!', '^--------!']);
+
+  // When is the answer certain? Each cold input has a single subscription.
+  const verdict = { t: true, f: false };
+  const descent$ = cold<number>('-a-c-b-d-|', values);
+  expectObservable(inOrder(descent$)).toBe('-----(f|)', verdict);
+  expectSubscriptions(descent$.subscriptions).toBe('^----!');
+
+  const ties$ = cold<number>('-a-a-b-d-|', values);
+  expectObservable(inOrder(ties$)).toBe('---------(t|)', verdict);
+  expectSubscriptions(ties$.subscriptions).toBe('^--------!');
+
+  const singleton$ = cold<number>('-a-|', values);
+  expectObservable(inOrder(singleton$)).toBe('---(t|)', verdict);
+  expectSubscriptions(singleton$.subscriptions).toBe('^--!');
+
+  const open$ = cold<number>('-a-b-c-d---', values);
+  expectObservable(inOrder(open$), '^-----!').toBe('------');
+  expectSubscriptions(open$.subscriptions).toBe('^-----!');
 });
-console.log('Passed 14,641 list combinations, 121 adjacency and order checks, and seven timed runs.');
+console.log('Passed 14,641 list combinations, 121 adjacency and order checks, and eleven timed runs.');

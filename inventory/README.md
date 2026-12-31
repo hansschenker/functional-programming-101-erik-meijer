@@ -4,7 +4,7 @@
 
 The **29 Haskell lessons** follow [TU Delft’s course repository](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/README.md) at [2636517d](https://github.com/fptudelft/FP101x-Content-2015/commit/2636517d418abe57cf13a7cdcadcf698d2d27a7c). The original chapter and part numbers are preserved. The separate source archive retains the book presentation and jam sessions for reference. They do not enter the study plan or progress totals.
 
-**Next chapter video** · [005 · Types and Classes, Part 1](README.md#chapter-2) · Distinguish expression types, lists and tuples.
+**Current lesson** · [Chapter 4 · List Comprehensions, Part 2](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/011) · **Next** · [Chapter 5 · Recursive Functions, Part 1](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/012)
 
 **Chapters** · [0](#chapter-0) · [1](#chapter-1) · [2](#chapter-2) · [3](#chapter-3) · [4](#chapter-4) · [5](#chapter-5) · [6](#chapter-6) · [7](#chapter-7) · [8](#chapter-8) · [9](#chapter-9) · [10](#chapter-10) · [11](#chapter-11)
 
