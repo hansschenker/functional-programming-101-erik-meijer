@@ -131,6 +131,10 @@
       "title": "Operator sections",
       "pdfPage": 66
     },
+    "4.8": {
+      "title": "Exercises",
+      "pdfPage": 68
+    },
     "5.1": {
       "title": "Basic concepts",
       "pdfPage": 70
@@ -428,7 +432,12 @@
         "4.3",
         "4.4"
       ],
-      "related": [],
+      "related": [
+        "4.8"
+      ],
+      "detail": {
+        "4.8": "Exercises 3–6 · Safe tail, disjunction and conjunction, pp. 68–69"
+      },
       "note": "Write the same decision with an if expression and with guards. Which list cases can you recognize directly by pattern matching?"
     },
     "009": {

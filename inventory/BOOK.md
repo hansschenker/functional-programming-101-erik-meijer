@@ -57,7 +57,7 @@ Pages count from the cover of the 361-page PDF in `book/programming-in-haskell-2
 
 | Lesson | Main sections | Related reading | Study question |
 | --- | --- | --- | --- |
-| [008](https://netxpert.ch/functional-programming-101-erik-meijer/#book/008) · Part 1 | **§4.2** Conditional expressions · p. 61<br>**§4.3** Guarded equations · p. 61<br>**§4.4** Pattern matching · p. 62 | — | Write the same decision with an if expression and with guards. Which list cases can you recognize directly by pattern matching? |
+| [008](https://netxpert.ch/functional-programming-101-erik-meijer/#book/008) · Part 1 | **§4.2** Conditional expressions · p. 61<br>**§4.3** Guarded equations · p. 61<br>**§4.4** Pattern matching · p. 62 | **§4.8** Exercises · p. 68 · Exercises 3–6 · Safe tail, disjunction and conjunction, pp. 68–69 | Write the same decision with an if expression and with guards. Which list cases can you recognize directly by pattern matching? |
 | [009](https://netxpert.ch/functional-programming-101-erik-meijer/#book/009) · Part 2 | **§4.5** Lambda expressions · p. 65<br>**§4.6** Operator sections · p. 66 | — | Rewrite the operator section (+1) as a lambda. What argument does each version still need? |
 
 ## Chapter 4

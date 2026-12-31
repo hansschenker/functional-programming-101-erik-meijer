@@ -2,14 +2,14 @@
 
 [Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
 
-**84 Haskell files in 11 homework sets.** 6 checked · 0 in progress · 78 open.
+**84 Haskell files in 11 homework sets.** 9 checked · 0 in progress · 75 open.
 
 Each filename opens the original code. The topics and chapter links are our reading guide. Some files contain possible answers or partial definitions. [TU Delft’s guidance](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/README.md) warns of typos and recommends checking the MOOC question.
 
 | Set | Files | Related chapter | Checked |
 | --- | --- | --- | --- |
 | [HW01](#hw01) | 4 | [1 · First Steps](README.md#chapter-1) | 3 |
-| [HW03](#hw03) | 6 | [3 · Defining Functions](README.md#chapter-3) | 0 |
+| [HW03](#hw03) | 6 | [3 · Defining Functions](README.md#chapter-3) | 3 |
 | [HW04](#hw04) | 10 | [4 · List Comprehensions](README.md#chapter-4) | 0 |
 | [HW05](#hw05) | 8 | [5 · Recursive Functions](README.md#chapter-5) | 0 |
 | [HW06](#hw06) | 13 | [6 · Higher Order Functions](README.md#chapter-6) | 3 |
@@ -36,9 +36,9 @@ There is no HW00 or HW02 directory in this snapshot. HW01 also revisits [quickso
 | Source file | Topic | Progress |
 | --- | --- | --- |
 | [HW3_Ex0.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW03/HW3_Ex0.hs) | Split a list into two halves | To do |
-| [HW3_Ex1.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW03/HW3_Ex1.hs) | Safe alternatives to tail on empty lists | To do |
-| [HW3_Ex2.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW03/HW3_Ex2.hs) | Pattern matching for Boolean disjunction | To do |
-| [HW3_Ex3.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW03/HW3_Ex3.hs) | Pattern matching for Boolean conjunction | To do |
+| [HW3_Ex1.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW03/HW3_Ex1.hs) | Safe alternatives to tail on empty lists | [✓](../lessons/008/exercises.md#safe-tail) |
+| [HW3_Ex2.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW03/HW3_Ex2.hs) | Pattern matching for Boolean disjunction | [✓](../lessons/008/exercises.md#disjunction) |
+| [HW3_Ex3.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW03/HW3_Ex3.hs) | Pattern matching for Boolean conjunction | [✓](../lessons/008/exercises.md#conjunction) |
 | [HW3_Ex7.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW03/HW3_Ex7.hs) | Remove a list element by index | To do |
 | [HW3_Ex8.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW03/HW3_Ex8.hs) | Trace take and drop in funct | To do |
 

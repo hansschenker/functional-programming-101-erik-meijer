@@ -413,6 +413,256 @@
     }
   },
   {
+    "lesson": "008",
+    "chapter": 3,
+    "part": 1,
+    "title": "FP101x - Programming in Haskell Chapter 3 - Defining Functions Part 1",
+    "instructor": "Erik Meijer",
+    "url": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week1/FP101x-chapter3-part1-video.720.mp4",
+    "credit": "Erik Meijer, TU Delft · FP101x",
+    "concepts": [
+      "Haskell Chapter 3 - Defining Functions Part 1",
+      "conditional expressions",
+      "if then else",
+      "abs",
+      "signum",
+      "guarded equations",
+      "otherwise",
+      "pattern matching",
+      "Bool",
+      "negation",
+      "not",
+      "conjunction",
+      "disjunction",
+      "&&",
+      "||",
+      "truth table",
+      "short-circuit evaluation",
+      "short circuit",
+      "lazy evaluation",
+      "undefined",
+      "wildcard",
+      "underscore",
+      "pattern order",
+      "cons",
+      "list patterns",
+      "head",
+      "tail",
+      "partial functions",
+      "total functions",
+      "safeTail",
+      "safeHead",
+      "Maybe",
+      "HW3_Ex1",
+      "HW3_Ex2",
+      "HW3_Ex3",
+      "HW03"
+    ],
+    "sections": [
+      {
+        "startSeconds": 11,
+        "title": "Defining functions"
+      },
+      {
+        "startSeconds": 18,
+        "title": "The familiar hometown"
+      },
+      {
+        "startSeconds": 121,
+        "title": "Conditional expressions"
+      },
+      {
+        "startSeconds": 166,
+        "title": "Absolute value"
+      },
+      {
+        "startSeconds": 200,
+        "title": "Nested conditionals and signum"
+      },
+      {
+        "startSeconds": 244,
+        "title": "Guarded equations"
+      },
+      {
+        "startSeconds": 284,
+        "title": "Otherwise"
+      },
+      {
+        "startSeconds": 340,
+        "title": "Signum with guards"
+      },
+      {
+        "startSeconds": 378,
+        "title": "Pattern matching"
+      },
+      {
+        "startSeconds": 408,
+        "title": "Boolean negation"
+      },
+      {
+        "startSeconds": 430,
+        "title": "Conjunction by truth table"
+      },
+      {
+        "startSeconds": 455,
+        "title": "Compact conjunction"
+      },
+      {
+        "startSeconds": 487,
+        "title": "Wildcards"
+      },
+      {
+        "startSeconds": 504,
+        "title": "Evaluation and laziness"
+      },
+      {
+        "startSeconds": 545,
+        "title": "Return the second argument or False"
+      },
+      {
+        "startSeconds": 598,
+        "title": "Pattern order"
+      },
+      {
+        "startSeconds": 637,
+        "title": "Distinct pattern variables"
+      },
+      {
+        "startSeconds": 655,
+        "title": "List constructors"
+      },
+      {
+        "startSeconds": 684,
+        "title": "Head and tail"
+      },
+      {
+        "startSeconds": 744,
+        "title": "Partial functions"
+      },
+      {
+        "startSeconds": 793,
+        "title": "Parenthesizing a cons pattern"
+      }
+    ],
+    "notes": "lessons/008/README.md",
+    "transcript": "lessons/008/transcript.md",
+    "questions": "lessons/008/questions.md",
+    "exercise": "lessons/008/exercises.md",
+    "exerciseCode": "lessons/008/DefiningFunctions.hs",
+    "checksCode": "lessons/008/DefiningFunctions.hs",
+    "independentExperiment": "lessons/008/experiment.md",
+    "transcriptKind": "timestamped paraphrase of TU Delft subtitles with slide notation",
+    "questionsKind": "original review questions based on the lecture, slides, homework and Hutton, checked with GHCi",
+    "sources": {
+      "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%203%20-%20Defining%20Functions%20Part%201.srt",
+      "earlierSubtitles": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/YouTube-Auto-Transcript/FP101x%20-%20Programming%20in%20Haskell%20Chapter%203%20-%20Defining%20Functions%20Part%201.srt",
+      "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter3.pdf",
+      "slidePages": [
+        1,
+        12
+      ],
+      "exerciseSlides": [
+        21,
+        22
+      ],
+      "book": "inventory/book.json",
+      "bookLesson": "008",
+      "languageReport": "https://www.haskell.org/onlinereport/haskell2010/haskellch3.html#x8-600003.17.2"
+    },
+    "practice": {
+      "verifiedWith": "GHCi 9.6.6",
+      "setup": [
+        "let signG n | n < 0 = -1 | n == 0 = 0 | otherwise = 1",
+        "let safeTail [] = []; safeTail (_:xs) = xs",
+        "let same (x:y:_) | x == y = True; same _ = False"
+      ],
+      "booleanExamples": [
+        {
+          "title": "Full truth table",
+          "and": "andTable",
+          "or": "orTable"
+        },
+        {
+          "title": "Specific case and fallback",
+          "and": "andCompact",
+          "or": "orCompact"
+        },
+        {
+          "title": "Test a first",
+          "and": "andLeft",
+          "or": "orLeft"
+        },
+        {
+          "title": "Test b first",
+          "and": "andRight",
+          "or": "orRight"
+        }
+      ],
+      "checks": [
+        {
+          "expression": "10 + (if True then 5 else 0)",
+          "answer": "15",
+          "reason": "The conditional supplies a value to addition."
+        },
+        {
+          "expression": "if True then 7 else undefined",
+          "answer": "7",
+          "reason": "Only the chosen branch is evaluated."
+        },
+        {
+          "expression": "map signG [-4,0,6]",
+          "answer": "[-1,0,1]",
+          "reason": "Each number takes the first successful guard."
+        },
+        {
+          "expression": "otherwise",
+          "answer": "True",
+          "reason": "The Prelude defines otherwise as True."
+        },
+        {
+          "expression": "False && undefined",
+          "answer": "False",
+          "reason": "The first False settles conjunction."
+        },
+        {
+          "expression": "True || undefined",
+          "answer": "True",
+          "reason": "The first True settles disjunction."
+        },
+        {
+          "expression": "1 : (2 : (3 : []))",
+          "answer": "[1,2,3]",
+          "reason": "Each cons adds one element to the list on its right."
+        },
+        {
+          "expression": "map safeTail [[],[7],[7,8,9]]",
+          "answer": "[[],[],[8,9]]",
+          "reason": "Empty and singleton inputs both give an empty tail."
+        },
+        {
+          "expression": "safeTail (undefined : [2,3])",
+          "answer": "[2,3]",
+          "reason": "The wildcard ignores the first element."
+        },
+        {
+          "expression": "take 3 (safeTail [1..])",
+          "answer": "[2,3,4]",
+          "reason": "Only a finite prefix is needed."
+        },
+        {
+          "expression": "head (9 : undefined)",
+          "answer": "9",
+          "reason": "The head is known without evaluating the tail."
+        },
+        {
+          "expression": "map same [[],[1],[1,2],[2,2,3]]",
+          "answer": "[False,False,False,True]",
+          "reason": "The pattern needs at least two elements. The guard then checks equality."
+        }
+      ]
+    }
+  },
+  {
     "lesson": "014",
     "chapter": 6,
     "part": 1,

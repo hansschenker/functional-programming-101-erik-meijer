@@ -286,8 +286,17 @@
         "pdf": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter3.pdf",
         "pptx": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter3.pptx"
       },
-      "progress": {"L1": "linked", "L2": "todo", "L3": "todo", "L4": "todo", "L5": "todo", "L6": "todo", "L7": "todo", "L8": "todo"},
-      "evidence": {}
+      "progress": {"L1": "linked", "L2": "done", "L3": "done", "L4": "done", "L5": "done", "L6": "done", "L7": "done", "L8": "done"},
+      "evidence": {
+        "L2": "lessons/008/README.md",
+        "L3": "lessons/008/questions.md",
+        "L4": "lessons/008/README.md#what-the-truth-table-misses",
+        "L5": "lessons/008/branches.mts",
+        "L6": "lessons/008/experiment.md#values-over-time",
+        "L7": "lessons/008/exercises.md#repeat-the-checks",
+        "L8": "lessons/008/README.md#essential-statement"
+      },
+      "note": "GHC 9.6.6 verified 2,001 integers, 3,280 lists and 72 Boolean cases. Compared all 23 alternatives in HW3_Ex1–3, including evaluation with undefined. The independent companion checked 3,280 lists and twelve virtual-time subscriptions."
     },
     {
       "id": "009",
@@ -973,21 +982,24 @@
       "group": "HW03",
       "topic": "Safe alternatives to tail on empty lists",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW03/HW3_Ex1.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/008/exercises.md#safe-tail"
     },
     {
       "file": "exercises/HW03/HW3_Ex2.hs",
       "group": "HW03",
       "topic": "Pattern matching for Boolean disjunction",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW03/HW3_Ex2.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/008/exercises.md#disjunction"
     },
     {
       "file": "exercises/HW03/HW3_Ex3.hs",
       "group": "HW03",
       "topic": "Pattern matching for Boolean conjunction",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW03/HW3_Ex3.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/008/exercises.md#conjunction"
     },
     {
       "file": "exercises/HW03/HW3_Ex7.hs",

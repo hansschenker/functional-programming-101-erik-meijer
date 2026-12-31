@@ -12,10 +12,32 @@ const items = data.items.filter(x => x.kind === 'chapter');
 const chapters = items.filter(x => x.part === 1);
 const notes = JSON.parse(read('../lessons.json'));
 const journal = new Map(notes.map(x=>[x.lesson,x]));
+// Keep the Boolean exercise tied to the exact equations tested in GHCi.
+const practiceFor = note => {
+  const practice = note?.practice;
+  if (!practice?.booleanExamples) return practice;
+  const lines = read('../'+note.exerciseCode).split(/\r?\n/);
+  const equations = name => {
+    const rows = lines.filter(line=>line.startsWith(name+' ')).map(line=>{
+      const tokens = line.trim().split(/\s+/);
+      const [,left,right,equals,result] = tokens;
+      assert(tokens.length === 5 && equals === '=' &&
+        ['True','False','_','a'].includes(left) && ['True','False','_','b'].includes(right) &&
+        (['True','False'].includes(result) || (result==='a' && left==='a') || (result==='b' && right==='b')),
+        'Unsupported Boolean equation in '+line);
+      return {line,left,right,result};
+    });
+    assert(rows.length, 'No equations for '+name);
+    return {name,rows};
+  };
+  return {...practice,booleanExamples:practice.booleanExamples.map(({title,and,or})=>({
+    title,and:equations(and),or:equations(or)
+  }))};
+};
 const published = { source, layers, exercises, book, items: items.map(x=>({
   ...x, concepts: journal.get(x.id)?.concepts ?? [],
   alternateTitle: journal.get(x.id)?.alternateTitle,
-  practice: journal.get(x.id)?.practice,
+  practice: practiceFor(journal.get(x.id)),
   worksheet: journal.get(x.id)?.practice ? journal.get(x.id).exerciseCode : undefined,
   companion: journal.get(x.id)?.companionCode,
   workedExercises: journal.get(x.id)?.checksCode ? journal.get(x.id).exercise : undefined,
