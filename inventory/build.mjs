@@ -43,6 +43,7 @@ const published = { source, layers, exercises, book, journalLesson, items: items
   companion: journal.get(x.id)?.companionCode,
   followUps: journal.get(x.id)?.followUps,
   comparison: journal.get(x.id)?.comparison,
+  operatorInventory: journal.get(x.id)?.operatorInventory,
   workedExercises: journal.get(x.id)?.checksCode ? journal.get(x.id).exercise : undefined,
   guide: journal.get(x.id)?.transcript
 })) };
@@ -101,7 +102,7 @@ assert.deepEqual(indexedLessons, notes.map(x=>x.lesson), 'List every journal ent
 for (const note of notes) {
   const item = items.find(x=>x.id === note.lesson);
   assert(item && item.chapter === note.chapter && item.part === note.part, note.lesson);
-  for (const field of ['notes','transcript','questions','exercise','exerciseCode','companionCode','checksCode','independentExperiment','followUps','comparison']) {
+  for (const field of ['notes','transcript','questions','exercise','exerciseCode','companionCode','checksCode','independentExperiment','followUps','comparison','operatorInventory']) {
     if (note[field]) local(note[field]);
   }
   if (!note.practice) continue;

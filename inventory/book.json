@@ -422,8 +422,21 @@
         "3.5",
         "3.6"
       ],
-      "related": [],
-      "note": "Compare a function that takes a pair with a curried function. What can you do after supplying just one argument?"
+      "related": [
+        "2.4",
+        "3.11",
+        "4.5",
+        "4.8"
+      ],
+      "detail": {
+        "3.5": "Function types, pairs and lists, pp. 47–48",
+        "3.6": "Curried functions, partial application and grouping, pp. 48–50",
+        "2.4": "Function application, p. 36",
+        "3.11": "Exercises 2–4, selected functions and GHCi checks, pp. 58–59",
+        "4.5": "Explicit lambda expressions, pp. 65–66",
+        "4.8": "Exercise 7, rewrite mult using lambdas, p. 69"
+      },
+      "note": "Stop at mult 2 3. What type remains? Give it a name and reuse it. Why do type arrows group right and applications group left?"
     },
     "007": {
       "sections": [

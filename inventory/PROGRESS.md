@@ -2,9 +2,9 @@
 
 [Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
 
-**Lesson progress** · 12 complete · 1 in progress · 16 awaiting study notes
+**Lesson progress** · 13 complete · 1 in progress · 15 awaiting study notes
 
-**Current lesson** · [Chapter 2 · Types and Classes, Part 1](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/005) · **Next** · [Chapter 2 · Types and Classes, Part 2](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/006)
+**Current lesson** · [Chapter 2 · Types and Classes, Part 2](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/006) · **Next** · [Chapter 2 · Types and Classes, Part 3](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/007)
 
 ## Layer totals
 
@@ -13,13 +13,13 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 | Layer | Work to record | Done or linked | Partial or gap | To do | N/A |
 | --- | --- | --- | --- | --- | --- |
 | **L1 · Original materials** | Link the source video, subtitles and any chapter deck. Record gaps in the archive. | 29 | 0 | 0 | 0 |
-| **L2 · Summary and key concepts** | Explain the main idea and identify the key concepts in our notes. | 13 | 0 | 16 | 0 |
-| **L3 · Questions and answers** | Provide review questions with answers and identify their origin. | 13 | 0 | 16 | 0 |
-| **L4 · Computer science principles** | Explain the reasoning behind an example, its assumptions or its limits. | 13 | 0 | 16 | 0 |
-| **L5 · Functional TypeScript** | Implement the central computation in TypeScript using pure functions independent of RxJS. | 12 | 1 | 16 | 0 |
-| **L6 · RxJS translation** | Show the corresponding reactive behavior and explain timing, cancellation and sharing. | 13 | 0 | 16 | 0 |
-| **L7 · Experiments and verification** | Run an experiment and record the expected and observed behavior or executable checks. | 13 | 0 | 16 | 0 |
-| **L8 · Essential Statements** | Condense the lesson into at least one clearly identified takeaway. | 13 | 0 | 16 | 0 |
+| **L2 · Summary and key concepts** | Explain the main idea and identify the key concepts in our notes. | 14 | 0 | 15 | 0 |
+| **L3 · Questions and answers** | Provide review questions with answers and identify their origin. | 14 | 0 | 15 | 0 |
+| **L4 · Computer science principles** | Explain the reasoning behind an example, its assumptions or its limits. | 14 | 0 | 15 | 0 |
+| **L5 · Functional TypeScript** | Implement the central computation in TypeScript using pure functions independent of RxJS. | 13 | 1 | 15 | 0 |
+| **L6 · RxJS translation** | Show the corresponding reactive behavior and explain timing, cancellation and sharing. | 14 | 0 | 15 | 0 |
+| **L7 · Experiments and verification** | Run an experiment and record the expected and observed behavior or executable checks. | 14 | 0 | 15 | 0 |
+| **L8 · Essential Statements** | Condense the lesson into at least one clearly identified takeaway. | 14 | 0 | 15 | 0 |
 
 ## Evidence by recording
 
@@ -32,7 +32,7 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 | 003 | [1. First Steps Part 1](README.md#chapter-1) | [Linked](README.md#chapter-1) | [✓](../lessons/003/README.md) | [✓](../lessons/003/questions.md) | [✓](../lessons/003/README.md#the-cost-of-reaching-a-position) | [✓](../lessons/003/split.mts) | [✓](../lessons/003/experiment.md#two-subscriptions) | [✓](../lessons/003/FirstSteps.hs) | [✓](../lessons/003/README.md#essential-statement) |
 | 004 | [1. First Steps Part 2](README.md#chapter-1) | [Linked](README.md#chapter-1) | [✓](../lessons/004/README.md) | [✓](../lessons/004/questions.md) | [✓](../lessons/004/README.md#which-definitions-belong-together) | [✓](../lessons/004/average.mts) | [✓](../lessons/004/experiment.md#two-ways-to-report-an-average) | [✓](../lessons/004/exercises.md#repeat-the-checks) | [✓](../lessons/004/README.md#essential-statement) |
 | 005 | [2. Types and Classes Part 1](README.md#chapter-2) | [Linked](README.md#chapter-2) | [✓](../lessons/005/README.md) | [✓](../lessons/005/questions.md) | [✓](../lessons/005/README.md#counting-inhabitants) | [✓](../lessons/005/shapes.mts) | [✓](../lessons/005/experiment.md#values-over-time) | [✓](../lessons/005/exercises.md#repeat-the-checks) | [✓](../lessons/005/README.md#essential-statements) |
-| 006 | [2. Types and Classes Part 2](README.md#chapter-2) | [Linked](README.md#chapter-2) | · | · | · | · | · | · | · |
+| 006 | [2. Types and Classes Part 2](README.md#chapter-2) | [Linked](README.md#chapter-2) | [✓](../lessons/006/README.md) | [✓](../lessons/006/questions.md) | [✓](../lessons/006/README.md#the-two-grouping-rules) | [✓](../lessons/006/curried.mts) | [✓](../lessons/006/experiment.md#values-over-time) | [✓](../lessons/006/exercises.md#repeat-the-checks) | [✓](../lessons/006/README.md#essential-statements) |
 | 007 | [2. Types and Classes Part 3](README.md#chapter-2) | [Linked](README.md#chapter-2) | · | · | · | · | · | · | · |
 | 008 | [3. Defining Functions Part 1](README.md#chapter-3) | [Linked](README.md#chapter-3) | [✓](../lessons/008/README.md) | [✓](../lessons/008/questions.md) | [✓](../lessons/008/README.md#what-the-truth-table-misses) | [✓](../lessons/008/branches.mts) | [✓](../lessons/008/experiment.md#values-over-time) | [✓](../lessons/008/exercises.md#repeat-the-checks) | [✓](../lessons/008/README.md#essential-statement) |
 | 009 | [3. Defining Functions Part 2](README.md#chapter-3) | [Linked](README.md#chapter-3) | · | · | · | · | · | · | · |
@@ -68,6 +68,8 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 **004** · Verified the edit and reload sequence, inferred types and layout with GHCi 9.6.6. Checked 19 alternatives in HW01 exercises 1–3 and five definitions of last and init on 3,279 nonempty lists. The optional average experiment passed 3,280 list checks and five timing scenarios.
 
 **005** · The earlier Chapter 6 recording matches all 204 subtitle timings in Chapter 2. GHCi 9.6.6 checked 12 type predictions and 16 expressions. Tested all 225 pairs of Boolean lists up to length three. No HW02 folder in the archive. The optional experiment checked 1,093 attendance lists and 13 timed readers.
+
+**006** · Both titles have the same 199 subtitle timings. GHCi verified 116 types and 81 results in the interactive exercise. Checked 121 pairs, 1,331 triples and 3,280 lists. The optional RxJS exercise covers 18 readers and checks the configuration signatures of 114 public factory names.
 
 **008** · GHC 9.6.6 verified 2,001 integers, 3,280 lists and 72 Boolean cases. Compared all 23 alternatives in HW3_Ex1–3, including evaluation with undefined. The YouTube Ask follow-ups add type signatures, totality and a first-reading example. Independent checks cover 24 TypeScript classifications, 3,280 lists and twelve virtual-time subscriptions.
 

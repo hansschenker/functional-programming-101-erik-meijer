@@ -701,6 +701,299 @@
     }
   },
   {
+    "lesson": "006",
+    "chapter": 2,
+    "part": 2,
+    "title": "FP101x - Programming in Haskell Chapter 2 - Types and Classes Part 2",
+    "alternateTitle": "Haskell Chapter 6 - Types and Classes Part 2",
+    "instructor": "Erik Meijer",
+    "url": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week1/FP101x-chapter2-part2-video.720.mp4",
+    "credit": "Erik Meijer, TU Delft · FP101x",
+    "concepts": [
+      "Programming in Haskell Chapter 6 - Types and Classes Part 2",
+      "function types",
+      "curried functions",
+      "currying",
+      "Haskell B. Curry",
+      "partial application",
+      "partially applied function",
+      "pair",
+      "tuple",
+      "uncurried",
+      "arrow",
+      "right associative",
+      "left associative",
+      "associativity",
+      "function application",
+      "domain",
+      "codomain",
+      "range",
+      "morphism",
+      "isDigit",
+      "zeroto",
+      "add",
+      "add'",
+      "mult",
+      "timesSix",
+      "take 5",
+      "drop 5",
+      "flip",
+      "curry",
+      "uncurry",
+      "lambda",
+      "GHCi",
+      ":type",
+      "YouTube Ask",
+      "OperatorFunction",
+      "UnaryFunction",
+      "operator factories",
+      "scanWith",
+      "RxJS 7.8.2"
+    ],
+    "sections": [
+      {
+        "startSeconds": 10,
+        "title": "Function types"
+      },
+      {
+        "startSeconds": 18,
+        "title": "Why this matters"
+      },
+      {
+        "startSeconds": 50,
+        "title": "Mapping values"
+      },
+      {
+        "startSeconds": 61,
+        "title": "Boolean negation"
+      },
+      {
+        "startSeconds": 73,
+        "title": "Recognising a digit"
+      },
+      {
+        "startSeconds": 98,
+        "title": "Domain and output"
+      },
+      {
+        "startSeconds": 127,
+        "title": "Type the arrow"
+      },
+      {
+        "startSeconds": 165,
+        "title": "One pair as input"
+      },
+      {
+        "startSeconds": 190,
+        "title": "A list as output"
+      },
+      {
+        "startSeconds": 219,
+        "title": "Functions as results"
+      },
+      {
+        "startSeconds": 244,
+        "title": "One integer at a time"
+      },
+      {
+        "startSeconds": 276,
+        "title": "Functions are values"
+      },
+      {
+        "startSeconds": 299,
+        "title": "Right grouping"
+      },
+      {
+        "startSeconds": 329,
+        "title": "Compare two additions"
+      },
+      {
+        "startSeconds": 358,
+        "title": "The name Curry"
+      },
+      {
+        "startSeconds": 390,
+        "title": "More than two arguments"
+      },
+      {
+        "startSeconds": 422,
+        "title": "Stop after x, then after y"
+      },
+      {
+        "startSeconds": 456,
+        "title": "Two directions"
+      },
+      {
+        "startSeconds": 494,
+        "title": "How the rules fit"
+      },
+      {
+        "startSeconds": 510,
+        "title": "Why curry?"
+      },
+      {
+        "startSeconds": 538,
+        "title": "Partial application"
+      },
+      {
+        "startSeconds": 582,
+        "title": "Keep a prefix"
+      },
+      {
+        "startSeconds": 608,
+        "title": "Remove a prefix"
+      },
+      {
+        "startSeconds": 635,
+        "title": "Lightweight syntax"
+      },
+      {
+        "startSeconds": 665,
+        "title": "Arrows group right"
+      },
+      {
+        "startSeconds": 705,
+        "title": "Applications group left"
+      },
+      {
+        "startSeconds": 734,
+        "title": "When to use a tuple"
+      },
+      {
+        "startSeconds": 753,
+        "title": "Practise both groupings"
+      }
+    ],
+    "notes": "lessons/006/README.md",
+    "transcript": "lessons/006/transcript.md",
+    "questions": "lessons/006/questions.md",
+    "followUps": "lessons/006/questions.md#youtube-ask-follow-ups",
+    "exercise": "lessons/006/exercises.md",
+    "exerciseCode": "lessons/006/Currying.hs",
+    "checksCode": "lessons/006/Currying.hs",
+    "independentExperiment": "lessons/006/experiment.md",
+    "operatorInventory": "lessons/006/operators.md",
+    "transcriptKind": "timestamped paraphrase of TU Delft subtitles with slide notation",
+    "questionsKind": "Twelve lecture questions and twelve follow-ups adapted from the learner’s YouTube Ask discussion",
+    "sources": {
+      "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%202%20-%20Types%20and%20Classes%20Part%202.srt",
+      "earlierSubtitles": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/YouTube-Auto-Transcript/FP101x%20-%20Programming%20in%20Haskell%20Chapter%206%20-%20Types%20and%20Classes%20Part%202.srt",
+      "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter2.pdf",
+      "slidePages": [
+        11,
+        18
+      ],
+      "exerciseSlide": 26,
+      "book": "inventory/book.json",
+      "bookLesson": "006",
+      "ask": "YouTube Ask (Gemini) follow-ups supplied by the learner",
+      "languageReport": "https://www.haskell.org/onlinereport/haskell2010/haskellch4.html"
+    },
+    "practice": {
+      "verifiedWith": "GHCi 9.6.6",
+      "curryDemo": true,
+      "setup": [
+        "import Data.Char (isDigit)",
+        "let add :: (Int,Int) -> Int; add (x,y) = x+y",
+        "let add' :: Int -> Int -> Int; add' x y = x+y",
+        "let mult :: Int -> Int -> Int -> Int; mult x y z = x*y*z",
+        "let timesSix = mult 2 3"
+      ],
+      "checks": [
+        {
+          "expression": ":type not",
+          "answer": "not :: Bool -> Bool",
+          "reason": "Both the input and result have type Bool."
+        },
+        {
+          "expression": "map isDigit \"A7\"",
+          "answer": "[False,True]",
+          "reason": "isDigit reads one character at a time."
+        },
+        {
+          "expression": ":type add",
+          "answer": "add :: (Int, Int) -> Int",
+          "reason": "The pair is one argument."
+        },
+        {
+          "expression": "(add (2,3), add' 2 3)",
+          "answer": "(5,5)",
+          "reason": "Same sum, different ways to supply the arguments."
+        },
+        {
+          "expression": ":type add' 1",
+          "answer": "add' 1 :: Int -> Int",
+          "reason": "One argument fixes the increment."
+        },
+        {
+          "expression": ":type mult",
+          "answer": "mult :: Int -> Int -> Int -> Int",
+          "reason": "Right grouping hides two nested result functions."
+        },
+        {
+          "expression": ":type mult 2",
+          "answer": "mult 2 :: Int -> Int -> Int",
+          "reason": "The next input is another integer."
+        },
+        {
+          "expression": ":type mult 2 3",
+          "answer": "mult 2 3 :: Int -> Int",
+          "reason": "Name this result timesSix."
+        },
+        {
+          "expression": ":type mult 2 3 4",
+          "answer": "mult 2 3 4 :: Int",
+          "reason": "No function arrow remains."
+        },
+        {
+          "expression": "((mult 2) 3) 4",
+          "answer": "24",
+          "reason": "Application groups to the left."
+        },
+        {
+          "expression": "map timesSix [1,2,4]",
+          "answer": "[6,12,24]",
+          "reason": "We reuse the same partial application on three inputs."
+        },
+        {
+          "expression": ":type take 5",
+          "answer": "take 5 :: [a] -> [a]",
+          "reason": "The slide uses integers. The Prelude accepts any element type."
+        },
+        {
+          "expression": "map (take 5) [\"functional\",\"Haskell\",\"Rx\"]",
+          "answer": "[\"funct\",\"Haske\",\"Rx\"]",
+          "reason": "A shorter input is preserved."
+        },
+        {
+          "expression": "map (drop 5) [\"functional\",\"Haskell\",\"Rx\"]",
+          "answer": "[\"ional\",\"ll\",\"\"]",
+          "reason": "Discard up to five elements."
+        },
+        {
+          "expression": "map (flip take \"Haskell\") [2,4,7]",
+          "answer": "[\"Ha\",\"Hask\",\"Haskell\"]",
+          "reason": "Hold the text fixed and vary the prefix length."
+        },
+        {
+          "expression": "map (uncurry add') [(2,3),(4,5)]",
+          "answer": "[5,9]",
+          "reason": "Adapt the curried function to existing pairs."
+        },
+        {
+          "expression": "map (curry add 1) [1,2,3]",
+          "answer": "[2,3,4]",
+          "reason": "Adapt the pair function before fixing its first number."
+        },
+        {
+          "expression": "((add' 1 . timesSix) 4, (timesSix . add' 1) 4)",
+          "answer": "(25,30)",
+          "reason": "Composition determines which of the partially applied functions sees 4 first."
+        }
+      ]
+    }
+  },
+  {
     "lesson": "008",
     "chapter": 3,
     "part": 1,

@@ -6,7 +6,7 @@
     "exerciseGuide": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/README.md",
     "legacyInstaller": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/hugs98-mac.dmg"
   },
-  "journalLesson": "005",
+  "journalLesson": "006",
   "layers": [
     {
       "id": "L1",
@@ -236,7 +236,7 @@
       "chapter": 2,
       "part": 2,
       "title": "2. Types and Classes Part 2",
-      "focus": "Read function arrows and compare currying with tuples.",
+      "focus": "Function types, currying and partial application. What can you do with mult 2 3 before supplying the final number?",
       "sourceLine": 21,
       "video": {
         "360p": "http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week1/FP101x-chapter2-part2-video.360.mp4",
@@ -250,8 +250,17 @@
         "pdf": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter2.pdf",
         "pptx": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter2.pptx"
       },
-      "progress": {"L1": "linked", "L2": "todo", "L3": "todo", "L4": "todo", "L5": "todo", "L6": "todo", "L7": "todo", "L8": "todo"},
-      "evidence": {}
+      "progress": {"L1": "linked", "L2": "done", "L3": "done", "L4": "done", "L5": "done", "L6": "done", "L7": "done", "L8": "done"},
+      "evidence": {
+        "L2": "lessons/006/README.md",
+        "L3": "lessons/006/questions.md",
+        "L4": "lessons/006/README.md#the-two-grouping-rules",
+        "L5": "lessons/006/curried.mts",
+        "L6": "lessons/006/experiment.md#values-over-time",
+        "L7": "lessons/006/exercises.md#repeat-the-checks",
+        "L8": "lessons/006/README.md#essential-statements"
+      },
+      "note": "Both titles have the same 199 subtitle timings. GHCi verified 116 types and 81 results in the interactive exercise. Checked 121 pairs, 1,331 triples and 3,280 lists. The optional RxJS exercise covers 18 readers and checks the configuration signatures of 114 public factory names."
     },
     {
       "id": "007",
