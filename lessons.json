@@ -413,6 +413,294 @@
     }
   },
   {
+    "lesson": "005",
+    "chapter": 2,
+    "part": 1,
+    "title": "FP101x - Programming in Haskell Chapter 2 - Types and Classes Part 1",
+    "alternateTitle": "Haskell Chapter 6 - Types and Classes Part 1",
+    "instructor": "Erik Meijer",
+    "url": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week1/FP101x-chapter2-part1-video.720.mp4",
+    "credit": "Erik Meijer, TU Delft · FP101x",
+    "concepts": [
+      "Programming in Haskell Chapter 6 - Types and Classes Part 1",
+      "food pyramid",
+      "related values",
+      "set of values",
+      "type error",
+      "type inference",
+      "static typing",
+      "dynamic typing",
+      "structural typing",
+      "optional typing",
+      "type soundness",
+      "GHCi",
+      ":type",
+      "::",
+      "type annotation",
+      "bottom",
+      "⊥",
+      "Bool",
+      "Char",
+      "String",
+      "[Char]",
+      "Int",
+      "Integer",
+      "Float",
+      "basic types",
+      "list types",
+      "tuple types",
+      "nested lists",
+      "nested tuples",
+      "pair of lists",
+      "list of pairs",
+      "zip",
+      "unzip",
+      "cardinality",
+      "inhabitants",
+      "unit",
+      "arity",
+      "polymorphic types",
+      "type class",
+      "interface",
+      "type constructor",
+      "higher-kinded types",
+      "HKT",
+      ":kind",
+      "Maybe",
+      "Monad",
+      "typeof",
+      "YouTube Ask"
+    ],
+    "sections": [
+      {
+        "startSeconds": 6,
+        "title": "Types and classes"
+      },
+      {
+        "startSeconds": 31,
+        "title": "Food groups"
+      },
+      {
+        "startSeconds": 87,
+        "title": "A type names related values"
+      },
+      {
+        "startSeconds": 110,
+        "title": "The two Boolean answers"
+      },
+      {
+        "startSeconds": 124,
+        "title": "What bottom means"
+      },
+      {
+        "startSeconds": 160,
+        "title": "A type error"
+      },
+      {
+        "startSeconds": 213,
+        "title": "When errors are caught"
+      },
+      {
+        "startSeconds": 248,
+        "title": "Type notation"
+      },
+      {
+        "startSeconds": 291,
+        "title": "Type inference"
+      },
+      {
+        "startSeconds": 333,
+        "title": "Why check early?"
+      },
+      {
+        "startSeconds": 355,
+        "title": "Inspect an expression in GHCi"
+      },
+      {
+        "startSeconds": 391,
+        "title": "Compare the result with its type"
+      },
+      {
+        "startSeconds": 423,
+        "title": "Basic types"
+      },
+      {
+        "startSeconds": 452,
+        "title": "Strings and characters"
+      },
+      {
+        "startSeconds": 483,
+        "title": "Int and Integer"
+      },
+      {
+        "startSeconds": 509,
+        "title": "Float"
+      },
+      {
+        "startSeconds": 516,
+        "title": "List types"
+      },
+      {
+        "startSeconds": 541,
+        "title": "A list of flags"
+      },
+      {
+        "startSeconds": 587,
+        "title": "The general form"
+      },
+      {
+        "startSeconds": 607,
+        "title": "Length is independent of type"
+      },
+      {
+        "startSeconds": 631,
+        "title": "Nested lists"
+      },
+      {
+        "startSeconds": 654,
+        "title": "Tuple types"
+      },
+      {
+        "startSeconds": 689,
+        "title": "Mixed positions"
+      },
+      {
+        "startSeconds": 720,
+        "title": "Tuple size"
+      },
+      {
+        "startSeconds": 745,
+        "title": "Nested tuples"
+      },
+      {
+        "startSeconds": 759,
+        "title": "A tuple containing a list"
+      },
+      {
+        "startSeconds": 775,
+        "title": "Next topic"
+      }
+    ],
+    "notes": "lessons/005/README.md",
+    "transcript": "lessons/005/transcript.md",
+    "questions": "lessons/005/questions.md",
+    "followUps": "lessons/005/questions.md#youtube-ask-follow-ups",
+    "exercise": "lessons/005/exercises.md",
+    "exerciseCode": "lessons/005/Types.hs",
+    "checksCode": "lessons/005/Types.hs",
+    "independentExperiment": "lessons/005/experiment.md",
+    "transcriptKind": "timestamped paraphrase of TU Delft subtitles with slide notation",
+    "questionsKind": "Twelve questions on the lecture and eighteen checked follow-ups adapted from the learner’s YouTube Ask discussion",
+    "sources": {
+      "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%202%20-%20Types%20and%20Classes%20Part%201.srt",
+      "earlierSubtitles": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/YouTube-Auto-Transcript/FP101x%20-%20Programming%20in%20Haskell%20Chapter%206%20-%20Types%20and%20Classes%20Part%201.srt",
+      "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter2.pdf",
+      "slidePages": [
+        1,
+        10
+      ],
+      "exerciseSlides": [
+        25,
+        26
+      ],
+      "book": "inventory/book.json",
+      "bookLesson": "005",
+      "ask": "YouTube Ask (Gemini) follow-ups supplied by the learner",
+      "languageReport": "https://www.haskell.org/onlinereport/haskell2010/haskellch4.html"
+    },
+    "practice": {
+      "verifiedWith": "GHCi 9.6.6",
+      "typeDemo": true,
+      "setup": [
+        "let flags = [False,True,False]",
+        "let rows = [(\"Ada\",True),(\"Bo\",False)]",
+        "let choices = [False,True]"
+      ],
+      "checks": [
+        {
+          "expression": ":type not False",
+          "answer": "not False :: Bool",
+          "reason": "GHCi identifies the result type without evaluating the expression."
+        },
+        {
+          "expression": "not False",
+          "answer": "True",
+          "reason": "Now we ask for the value."
+        },
+        {
+          "expression": ":type flags",
+          "answer": "flags :: [Bool]",
+          "reason": "The list contains flags. Its type leaves the length open."
+        },
+        {
+          "expression": ":type (False,True,False)",
+          "answer": "(False,True,False) :: (Bool, Bool, Bool)",
+          "reason": "The triple records three Boolean positions."
+        },
+        {
+          "expression": "\"FP\" == ['F','P']",
+          "answer": "True",
+          "reason": "A string is a list of characters."
+        },
+        {
+          "expression": "map length [\"F\",\"\",\"FP\"]",
+          "answer": "[1,0,2]",
+          "reason": "Inner strings can have different lengths."
+        },
+        {
+          "expression": "(length [], length [[]])",
+          "answer": "(0,1)",
+          "reason": "An empty list and a list containing an empty list differ by one outer element."
+        },
+        {
+          "expression": ":type rows",
+          "answer": "rows :: [(String, Bool)]",
+          "reason": "Each list element is a pair of a name and a flag."
+        },
+        {
+          "expression": ":type unzip rows",
+          "answer": "unzip rows :: ([String], [Bool])",
+          "reason": "The outer shape changes to a pair of lists."
+        },
+        {
+          "expression": "unzip rows",
+          "answer": "([\"Ada\",\"Bo\"],[True,False])",
+          "reason": "Compare the value with the previous answer."
+        },
+        {
+          "expression": "zip [\"Ada\",\"Bo\"] [True]",
+          "answer": "[(\"Ada\",True)]",
+          "reason": "There is no second flag. The type accepts the input and zip stops at the shorter list."
+        },
+        {
+          "expression": "[name | (name, True) <- rows]",
+          "answer": "[\"Ada\"]",
+          "reason": "The pattern keeps the names marked present."
+        },
+        {
+          "expression": "[(a,b) | a <- choices, b <- choices]",
+          "answer": "[(False,False),(False,True),(True,False),(True,True)]",
+          "reason": "Two independent choices at each of two positions yield four pairs."
+        },
+        {
+          "expression": "length (show (product [1..500] :: Integer))",
+          "answer": "1135",
+          "reason": "Arbitrary precision lets us count all the digits of 500 factorial."
+        },
+        {
+          "expression": ":type (div 1 0 :: Int)",
+          "answer": "(div 1 0 :: Int) :: Int",
+          "reason": "Type inference succeeds. Asking for the value would trigger division by zero."
+        },
+        {
+          "expression": ":type []",
+          "answer": "[] :: [a]",
+          "reason": "The element type can be fixed by a later use. Compare this with :kind []."
+        }
+      ]
+    }
+  },
+  {
     "lesson": "008",
     "chapter": 3,
     "part": 1,

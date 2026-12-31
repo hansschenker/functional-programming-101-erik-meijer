@@ -405,8 +405,17 @@
         "3.3",
         "3.4"
       ],
-      "related": [],
-      "note": "Why can a tuple pair a character with a Boolean while a list needs a common element type?"
+      "related": [
+        "3.11"
+      ],
+      "detail": {
+        "3.1": "Type inference, type errors and :type, pp. 42–43",
+        "3.2": "Basic types and numeric precision, pp. 44–45",
+        "3.3": "Length, the empty list and nested lists, p. 46",
+        "3.4": "Tuple positions, pairs of lists and lists of pairs, pp. 46–47",
+        "3.11": "Exercise 1, the list examples in exercise 2 and the GHCi check in exercise 4, pp. 58–59"
+      },
+      "note": "Can a name lose its flag? Compare a list of pairs with a pair of lists. Which shape enforces one flag per name?"
     },
     "006": {
       "sections": [

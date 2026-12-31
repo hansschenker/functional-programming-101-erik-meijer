@@ -6,7 +6,7 @@
     "exerciseGuide": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/README.md",
     "legacyInstaller": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/hugs98-mac.dmg"
   },
-  "journalLesson": "016",
+  "journalLesson": "005",
   "layers": [
     {
       "id": "L1",
@@ -204,7 +204,7 @@
       "chapter": 2,
       "part": 1,
       "title": "2. Types and Classes Part 1",
-      "focus": "Distinguish expression types, lists and tuples.",
+      "focus": "Infer a type before evaluating a Haskell expression. Compare lists, tuples and the relationship between names and flags.",
       "sourceLine": 20,
       "video": {
         "360p": "http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week1/FP101x-chapter2-part1-video.360.mp4",
@@ -218,8 +218,17 @@
         "pdf": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter2.pdf",
         "pptx": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter2.pptx"
       },
-      "progress": {"L1": "linked", "L2": "todo", "L3": "todo", "L4": "todo", "L5": "todo", "L6": "todo", "L7": "todo", "L8": "todo"},
-      "evidence": {}
+      "progress": {"L1": "linked", "L2": "done", "L3": "done", "L4": "done", "L5": "done", "L6": "done", "L7": "done", "L8": "done"},
+      "evidence": {
+        "L2": "lessons/005/README.md",
+        "L3": "lessons/005/questions.md",
+        "L4": "lessons/005/README.md#counting-inhabitants",
+        "L5": "lessons/005/shapes.mts",
+        "L6": "lessons/005/experiment.md#values-over-time",
+        "L7": "lessons/005/exercises.md#repeat-the-checks",
+        "L8": "lessons/005/README.md#essential-statements"
+      },
+      "note": "The earlier Chapter 6 recording matches all 204 subtitle timings in Chapter 2. GHCi 9.6.6 checked 12 type predictions and 16 expressions. Tested all 225 pairs of Boolean lists up to length three. No HW02 folder in the archive. The optional experiment checked 1,093 attendance lists and 13 timed readers."
     },
     {
       "id": "006",
