@@ -347,7 +347,7 @@
       "chapter": 4,
       "part": 1,
       "title": "4. List Comprehensions Part 1",
-      "focus": "Combine generators and guards to find factors and primes.",
+      "focus": "Trace generator order, dependent choices, concat and guards through the examples of factors and primes.",
       "sourceLine": 26,
       "video": {
         "360p": "http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week2/FP101x-chapter4-part1-video.360.mp4",
@@ -361,8 +361,17 @@
         "pdf": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter4.pdf",
         "pptx": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter4.pptx"
       },
-      "progress": {"L1": "linked", "L2": "todo", "L3": "todo", "L4": "todo", "L5": "todo", "L6": "todo", "L7": "todo", "L8": "todo"},
-      "evidence": {}
+      "progress": {"L1": "linked", "L2": "done", "L3": "done", "L4": "done", "L5": "done", "L6": "done", "L7": "done", "L8": "done"},
+      "evidence": {
+        "L2": "lessons/010/README.md",
+        "L3": "lessons/010/questions.md",
+        "L4": "lessons/010/README.md#dependent-range-or-guard",
+        "L5": "lessons/010/generators.mts",
+        "L6": "lessons/010/experiment.md#values-over-time",
+        "L7": "lessons/010/exercises.md#repeat-the-checks",
+        "L8": "lessons/010/README.md#essential-statement"
+      },
+      "note": "GHC 9.6.6 checked 101 bounds, 14,641 list pairs, 318 copy cases and 500 divisor inputs. Reviewed all 16 options in HW4_Ex0, Ex1, Ex4 and Ex13. The optional companion checks four timed runs and 14 subscriptions."
     },
     {
       "id": "011",
@@ -1029,14 +1038,16 @@
       "group": "HW04",
       "topic": "Sum the squares from 1 to 100",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex0.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/010/exercises.md#sum-of-squares"
     },
     {
       "file": "exercises/HW04/HW4_Ex1.hs",
       "group": "HW04",
       "topic": "Define replicate with a list comprehension",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex1.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/010/exercises.md#copies"
     },
     {
       "file": "exercises/HW04/HW4_Ex2.hs",
@@ -1059,7 +1070,8 @@
       "group": "HW04",
       "topic": "Compare nested comprehensions for ordered pairs",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex4.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/010/exercises.md#nested-pairs"
     },
     {
       "file": "exercises/HW04/HW4_Ex5.hs",
@@ -1096,7 +1108,8 @@
       "group": "HW04",
       "topic": "Define divides and enumerate divisors",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW04/HW4_Ex13.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/010/exercises.md#divisors"
     },
     {
       "file": "exercises/HW05/HW5_Ex0.hs",

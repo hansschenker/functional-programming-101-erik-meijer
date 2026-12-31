@@ -457,8 +457,15 @@
         "5.1",
         "5.2"
       ],
-      "related": [],
-      "note": "Look at the factors of a number. Which candidates does the generator supply, and which ones does the guard keep?"
+      "related": [
+        "5.7"
+      ],
+      "detail": {
+        "5.1": "Generator order, dependent ranges and concat, pp. 70–71",
+        "5.2": "Even values, factors and primes, pp. 71–72. See find on p. 73 before Part 2.",
+        "5.7": "Exercises 1 and 4 · Squares and copies, p. 81. Exercise 7 · Nested generators, p. 82."
+      },
+      "note": "How can a dependent generator and a guard produce the same six pairs while visiting different numbers of candidates?"
     },
     "011": {
       "sections": [

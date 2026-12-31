@@ -66,7 +66,7 @@ Pages count from the cover of the 361-page PDF in `book/programming-in-haskell-2
 
 | Lesson | Main sections | Related reading | Study question |
 | --- | --- | --- | --- |
-| [010](https://netxpert.ch/functional-programming-101-erik-meijer/#book/010) · Part 1 | **§5.1** Basic concepts · p. 70<br>**§5.2** Guards · p. 71 | — | Look at the factors of a number. Which candidates does the generator supply, and which ones does the guard keep? |
+| [010](https://netxpert.ch/functional-programming-101-erik-meijer/#book/010) · Part 1 | **§5.1** Basic concepts · p. 70 · Generator order, dependent ranges and concat, pp. 70–71<br>**§5.2** Guards · p. 71 · Even values, factors and primes, pp. 71–72. See find on p. 73 before Part 2. | **§5.7** Exercises · p. 80 · Exercises 1 and 4 · Squares and copies, p. 81. Exercise 7 · Nested generators, p. 82. | How can a dependent generator and a guard produce the same six pairs while visiting different numbers of candidates? |
 | [011](https://netxpert.ch/functional-programming-101-erik-meijer/#book/011) · Part 2 | **§5.3** The zip function · p. 73 · Neighbors, order and positions, pp. 73–74<br>**§5.4** String comprehensions · p. 74 · Strings and lowercase letters, pp. 74–75 | **§5.7** Exercises · p. 80 · Exercises 8–9 · Positions and scalar product, p. 82. Review 5–6 · Triples and perfect numbers, p. 81. | Why do we number the characters in "banana" before selecting the occurrences of the letter a? |
 
 ## Chapter 5

@@ -709,6 +709,248 @@
     "companionCode": "lessons/008/patterns.mts"
   },
   {
+    "lesson": "010",
+    "chapter": 4,
+    "part": 1,
+    "title": "FP101x - Programming in Haskell Chapter 4 - List Comprehensions Part 1",
+    "instructor": "Erik Meijer",
+    "url": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week2/FP101x-chapter4-part1-video.720.mp4",
+    "credit": "Erik Meijer, TU Delft · FP101x",
+    "concepts": [
+      "Haskell Chapter 4 - List Comprehensions Part 1",
+      "set comprehension",
+      "list comprehensions",
+      "set comprehensions",
+      "SQL comprehensions",
+      "LINQ comprehensions",
+      "LINQ to Objects",
+      "Python",
+      "query syntax",
+      "projection",
+      "where",
+      "select",
+      "order by",
+      "distinct",
+      "nested generators",
+      "dependent generators",
+      "dependant generators",
+      "multiple generators",
+      "qualifiers",
+      "generator order",
+      "nested loops",
+      "Cartesian product",
+      "concat",
+      "flatten",
+      "concatMap",
+      "guards",
+      "even numbers",
+      "duplicates",
+      "sum of squares",
+      "replicate",
+      "factors",
+      "divisors",
+      "divides",
+      "primes",
+      "prime numbers",
+      "HW4_Ex0",
+      "HW4_Ex1",
+      "HW4_Ex4",
+      "HW4_Ex13",
+      "HW04"
+    ],
+    "sections": [
+      {
+        "startSeconds": 1,
+        "title": "Comprehensions and collections"
+      },
+      {
+        "startSeconds": 56,
+        "title": "Sets"
+      },
+      {
+        "startSeconds": 71,
+        "title": "Equality and duplicate removal"
+      },
+      {
+        "startSeconds": 107,
+        "title": "Lists and traversal"
+      },
+      {
+        "startSeconds": 179,
+        "title": "Set comprehension"
+      },
+      {
+        "startSeconds": 235,
+        "title": "List comprehension"
+      },
+      {
+        "startSeconds": 267,
+        "title": "Generators"
+      },
+      {
+        "startSeconds": 299,
+        "title": "Multiple generators"
+      },
+      {
+        "startSeconds": 331,
+        "title": "Nested loops"
+      },
+      {
+        "startSeconds": 341,
+        "title": "Changing generator order"
+      },
+      {
+        "startSeconds": 382,
+        "title": "Across languages"
+      },
+      {
+        "startSeconds": 402,
+        "title": "LINQ and SQL"
+      },
+      {
+        "startSeconds": 449,
+        "title": "Dependent generators"
+      },
+      {
+        "startSeconds": 464,
+        "title": "A changing lower bound"
+      },
+      {
+        "startSeconds": 542,
+        "title": "Flattening with concat"
+      },
+      {
+        "startSeconds": 604,
+        "title": "Guards"
+      },
+      {
+        "startSeconds": 622,
+        "title": "Even numbers"
+      },
+      {
+        "startSeconds": 663,
+        "title": "Factors"
+      },
+      {
+        "startSeconds": 702,
+        "title": "Testing for a prime"
+      },
+      {
+        "startSeconds": 748,
+        "title": "Listing primes"
+      },
+      {
+        "startSeconds": 771,
+        "title": "Primes through 40"
+      }
+    ],
+    "notes": "lessons/010/README.md",
+    "transcript": "lessons/010/transcript.md",
+    "questions": "lessons/010/questions.md",
+    "exercise": "lessons/010/exercises.md",
+    "exerciseCode": "lessons/010/Comprehensions.hs",
+    "checksCode": "lessons/010/Comprehensions.hs",
+    "independentExperiment": "lessons/010/experiment.md",
+    "transcriptKind": "timestamped paraphrase of TU Delft subtitles with slide notation",
+    "questionsKind": "Original questions on the lecture, slides, HW04 and Hutton, including the learner’s comparison of set, list, LINQ and SQL notation",
+    "sources": {
+      "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%204%20-%20List%20Comprehensions%20Part%201.srt",
+      "earlierSubtitles": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/YouTube-Auto-Transcript/FP101x%20-%20Programming%20in%20Haskell%20Chapter%204%20-%20List%20Comprehensions%20Part%201.srt",
+      "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter4.pdf",
+      "slidePages": [
+        1,
+        12
+      ],
+      "book": "inventory/book.json",
+      "bookLesson": "010",
+      "languageReport": "https://www.haskell.org/onlinereport/haskell2010/haskellch3.html"
+    },
+    "practice": {
+      "verifiedWith": "GHCi 9.6.6",
+      "generatorDemo": true,
+      "setup": [
+        "let dependent n = [(x,y) | x <- [1..n], y <- [x..n]]",
+        "let guarded n = [(x,y) | x <- [1..n], y <- [1..n], y >= x]",
+        "let flatten xss = [x | xs <- xss, x <- xs]",
+        "let factors n = [d | d <- [1..n], n `mod` d == 0]",
+        "let prime n = factors n == [1,n]",
+        "let primes n = [x | x <- [2..n], prime x]"
+      ],
+      "checks": [
+        {
+          "expression": "[x^2 | x <- [1..5]]",
+          "answer": "[1,4,9,16,25]",
+          "reason": "Each choice contributes one square."
+        },
+        {
+          "expression": "[x*x | x <- [4,2,3,2], even x]",
+          "answer": "[16,4,4]",
+          "reason": "Both occurrences of 2 pass. Each contributes a 4."
+        },
+        {
+          "expression": "[f 3 | f <- [(+1),(*2)]]",
+          "answer": "[4,6]",
+          "reason": "Traversing functions requires no equality test."
+        },
+        {
+          "expression": "take 2 [(x,y) | x <- [1..3], y <- [4,5]]",
+          "answer": "[(1,4),(1,5)]",
+          "reason": "The inner generator advances y first."
+        },
+        {
+          "expression": "take 2 [(x,y) | y <- [4,5], x <- [1..3]]",
+          "answer": "[(1,4),(2,4)]",
+          "reason": "The tuple still has x first. Now x changes faster."
+        },
+        {
+          "expression": "dependent 3",
+          "answer": "[(1,1),(1,2),(1,3),(2,2),(2,3),(3,3)]",
+          "reason": "Successive rows contribute three, two and one pair."
+        },
+        {
+          "expression": "dependent 3 == guarded 3",
+          "answer": "True",
+          "reason": "Starting y at x gives the same ordered pairs as rejecting y below x."
+        },
+        {
+          "expression": "take 4 [(x,y) | x <- [1,2], y <- [1..]]",
+          "answer": "[(1,1),(1,2),(1,3),(1,4)]",
+          "reason": "No finite prefix exhausts the first inner list."
+        },
+        {
+          "expression": "flatten [[1,2],[],[3,4]]",
+          "answer": "[1,2,3,4]",
+          "reason": "The empty row contributes no values."
+        },
+        {
+          "expression": "[1 | _ <- \"abc\"]",
+          "answer": "[1,1,1]",
+          "reason": "The wildcard ignores the character but preserves its contribution."
+        },
+        {
+          "expression": "[x | x <- [1..10], even x]",
+          "answer": "[2,4,6,8,10]",
+          "reason": "The guard retains the even choices."
+        },
+        {
+          "expression": "factors 15",
+          "answer": "[1,3,5,15]",
+          "reason": "Exactly four positive candidates leave no remainder."
+        },
+        {
+          "expression": "map prime [1,7,15]",
+          "answer": "[False,True,False]",
+          "reason": "Only 7 has exactly the required list of factors."
+        },
+        {
+          "expression": "primes 40",
+          "answer": "[2,3,5,7,11,13,17,19,23,29,31,37]",
+          "reason": "The guard keeps twelve values in the inclusive range."
+        }
+      ]
+    }
+  },
+  {
     "lesson": "011",
     "chapter": 4,
     "part": 2,
