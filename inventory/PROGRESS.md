@@ -2,9 +2,9 @@
 
 [Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
 
-**Lesson progress** · 8 complete · 1 in progress · 20 awaiting study notes
+**Lesson progress** · 9 complete · 1 in progress · 19 awaiting study notes
 
-**Current lesson** · [Chapter 4 · List Comprehensions, Part 2](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/011) · **Next** · [Chapter 5 · Recursive Functions, Part 1](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/012)
+**Current lesson** · [Chapter 5 · Recursive Functions, Part 1](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/012) · **Next** · [Chapter 5 · Recursive Functions, Part 2](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/013)
 
 ## Layer totals
 
@@ -13,13 +13,13 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 | Layer | Work to record | Done or linked | Partial or gap | To do | N/A |
 | --- | --- | --- | --- | --- | --- |
 | **L1 · Original materials** | Link the source video, subtitles and any chapter deck. Record gaps in the archive. | 29 | 0 | 0 | 0 |
-| **L2 · Summary and key concepts** | Explain the main idea and identify the key concepts in our notes. | 9 | 0 | 20 | 0 |
-| **L3 · Questions and answers** | Provide review questions with answers and identify their origin. | 9 | 0 | 20 | 0 |
-| **L4 · Computer science principles** | Explain the reasoning behind an example, its assumptions or its limits. | 9 | 0 | 20 | 0 |
-| **L5 · Functional TypeScript** | Implement the central computation in TypeScript using pure functions independent of RxJS. | 8 | 1 | 20 | 0 |
-| **L6 · RxJS translation** | Show the corresponding reactive behavior and explain timing, cancellation and sharing. | 9 | 0 | 20 | 0 |
-| **L7 · Experiments and verification** | Run an experiment and record the expected and observed behavior or executable checks. | 9 | 0 | 20 | 0 |
-| **L8 · Essential Statements** | Condense the lesson into at least one clearly identified takeaway. | 9 | 0 | 20 | 0 |
+| **L2 · Summary and key concepts** | Explain the main idea and identify the key concepts in our notes. | 10 | 0 | 19 | 0 |
+| **L3 · Questions and answers** | Provide review questions with answers and identify their origin. | 10 | 0 | 19 | 0 |
+| **L4 · Computer science principles** | Explain the reasoning behind an example, its assumptions or its limits. | 10 | 0 | 19 | 0 |
+| **L5 · Functional TypeScript** | Implement the central computation in TypeScript using pure functions independent of RxJS. | 9 | 1 | 19 | 0 |
+| **L6 · RxJS translation** | Show the corresponding reactive behavior and explain timing, cancellation and sharing. | 10 | 0 | 19 | 0 |
+| **L7 · Experiments and verification** | Run an experiment and record the expected and observed behavior or executable checks. | 10 | 0 | 19 | 0 |
+| **L8 · Essential Statements** | Condense the lesson into at least one clearly identified takeaway. | 10 | 0 | 19 | 0 |
 
 ## Evidence by recording
 
@@ -38,7 +38,7 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 | 009 | [3. Defining Functions Part 2](README.md#chapter-3) | [Linked](README.md#chapter-3) | · | · | · | · | · | · | · |
 | 010 | [4. List Comprehensions Part 1](README.md#chapter-4) | [Linked](README.md#chapter-4) | [✓](../lessons/010/README.md) | [✓](../lessons/010/questions.md) | [✓](../lessons/010/README.md#dependent-range-or-guard) | [✓](../lessons/010/generators.mts) | [✓](../lessons/010/experiment.md#values-over-time) | [✓](../lessons/010/exercises.md#repeat-the-checks) | [✓](../lessons/010/README.md#essential-statement) |
 | 011 | [4. List Comprehensions Part 2](README.md#chapter-4) | [Linked](README.md#chapter-4) | [✓](../lessons/011/README.md) | [✓](../lessons/011/questions.md) | [✓](../lessons/011/README.md#from-neighbors-to-a-decision) | [✓](../lessons/011/zip.mts) | [✓](../lessons/011/experiment.md#values-over-time) | [✓](../lessons/011/exercises.md#repeat-the-checks) | [✓](../lessons/011/README.md#essential-statement) |
-| 012 | [5. Recursive Functions Part 1](README.md#chapter-5) | [Linked](README.md#chapter-5) | · | · | · | · | · | · | · |
+| 012 | [5. Recursive Functions Part 1](README.md#chapter-5) | [Linked](README.md#chapter-5) | [✓](../lessons/012/README.md) | [✓](../lessons/012/questions.md) | [✓](../lessons/012/README.md#fold-is-abstracted-recursion) | [✓](../lessons/012/recursion.mts) | [✓](../lessons/012/experiment.md#values-over-time) | [✓](../lessons/012/exercises.md#repeat-the-checks) | [✓](../lessons/012/README.md#essential-statements) |
 | 013 | [5. Recursive Functions Part 2](README.md#chapter-5) | [Linked](README.md#chapter-5) | · | · | · | · | · | · | · |
 | 014 | [6. Higher Order Functions Part 1](README.md#chapter-6) | [Linked](README.md#chapter-6) | [✓](../lessons/014/README.md) | [✓](../lessons/014/questions.md) | [✓](../lessons/014/questions.md#reasoning-about-lists) | [✓](../lessons/014/pipeline.mts) | [✓](../lessons/014/experiment.md#values-over-time) | [✓](../lessons/014/exercises.md#repeat-the-checks) | [✓](../lessons/014/README.md#essential-statement) |
 | 015 | [6. Higher Order Functions Part 2](README.md#chapter-6) | [Linked](README.md#chapter-6) | [✓](../lessons/015/README.md) | [✓](../lessons/015/questions.md) | [✓](../lessons/015/exercises.md#fusion-and-banana-split) | [✓](../lessons/015/fold.mts) | [✓](../lessons/015/experiment.md#values-over-time) | [✓](../lessons/015/exercises.md#repeat-the-checks) | [✓](../lessons/015/README.md#essential-statement) |
@@ -72,6 +72,8 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 **010** · GHC 9.6.6 checked 101 bounds, 14,641 list pairs, 318 copy cases and 500 divisor inputs. Reviewed all 16 options in HW4_Ex0, Ex1, Ex4 and Ex13. The optional companion checks four timed runs and 14 subscriptions.
 
 **011** · GHC 9.6.6 checked 3,280 lists and 14,641 vector pairs. Reviewed all 16 choices in HW4_Ex2, Ex3, Ex5 and Ex6. The independent companion checks pairing, order and subscription lifetimes in eleven virtual-time runs.
+
+**012** · GHC 9.6.6 checked 3,280 lists, 14,641 list pairs, 143 powers, 2,047 Boolean lists and 5,461 nested lists. Reviewed HW5_Ex0, Ex4 and Ex5. Ten optional timed tests compare scan and reduce.
 
 **014** · Matched the 2014 Chapter 2 recording to Chapter 6 in the 2015 course. GHC 9.6.6 verified list definitions and laws on 3,280 lists. Only choice c in HW6_Ex0 matched all 65,600 cases. The optional RxJS experiment checked 1,365 lists and five virtual time scenarios.
 

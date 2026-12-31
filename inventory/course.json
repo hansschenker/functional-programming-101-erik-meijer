@@ -6,7 +6,7 @@
     "exerciseGuide": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/README.md",
     "legacyInstaller": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/hugs98-mac.dmg"
   },
-  "journalLesson": "011",
+  "journalLesson": "012",
   "layers": [
     {
       "id": "L1",
@@ -412,7 +412,7 @@
       "chapter": 5,
       "part": 1,
       "title": "5. Recursive Functions Part 1",
-      "focus": "Find the base case and recursive step for numbers and lists.",
+      "focus": "Trace factorial and recursion on lists. Compare the next choice, the answer for the tail and the running state.",
       "sourceLine": 28,
       "video": {
         "360p": "http://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week2/FP101x-chapter5-part1-video.360.mp4",
@@ -426,8 +426,17 @@
         "pdf": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter5.pdf",
         "pptx": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter5.pptx"
       },
-      "progress": {"L1": "linked", "L2": "todo", "L3": "todo", "L4": "todo", "L5": "todo", "L6": "todo", "L7": "todo", "L8": "todo"},
-      "evidence": {}
+      "progress": {"L1": "linked", "L2": "done", "L3": "done", "L4": "done", "L5": "done", "L6": "done", "L7": "done", "L8": "done"},
+      "evidence": {
+        "L2": "lessons/012/README.md",
+        "L3": "lessons/012/questions.md",
+        "L4": "lessons/012/README.md#fold-is-abstracted-recursion",
+        "L5": "lessons/012/recursion.mts",
+        "L6": "lessons/012/experiment.md#values-over-time",
+        "L7": "lessons/012/exercises.md#repeat-the-checks",
+        "L8": "lessons/012/README.md#essential-statements"
+      },
+      "note": "GHC 9.6.6 checked 3,280 lists, 14,641 list pairs, 143 powers, 2,047 Boolean lists and 5,461 nested lists. Reviewed HW5_Ex0, Ex4 and Ex5. Ten optional timed tests compare scan and reduce."
     },
     {
       "id": "013",
@@ -1117,21 +1126,24 @@
       "group": "HW05",
       "topic": "Recursive definitions of exponentiation",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex0.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/012/exercises.md#exponentiation"
     },
     {
       "file": "exercises/HW05/HW5_Ex4.hs",
       "group": "HW05",
       "topic": "Recursive conjunction of a Boolean list",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex4.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/012/exercises.md#conjunction"
     },
     {
       "file": "exercises/HW05/HW5_Ex5.hs",
       "group": "HW05",
       "topic": "Recursive alternatives for concatenating lists",
       "url": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex5.hs",
-      "status": "todo"
+      "status": "done",
+      "evidence": "lessons/012/exercises.md#concatenation"
     },
     {
       "file": "exercises/HW05/HW5_Ex6.hs",

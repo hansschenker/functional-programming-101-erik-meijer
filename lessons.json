@@ -1167,6 +1167,262 @@
     }
   },
   {
+    "lesson": "012",
+    "chapter": 5,
+    "part": 1,
+    "title": "FP101x - Programming in Haskell Chapter 5 - Recursive Functions Part 1",
+    "instructor": "Erik Meijer",
+    "url": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week2/FP101x-chapter5-part1-video.720.mp4",
+    "credit": "Erik Meijer, TU Delft · FP101x",
+    "concepts": [
+      "Haskell Chapter 5 - Recursive Functions Part 1",
+      "recursive functions",
+      "tail call elimination",
+      "tail recursion",
+      "bananas and trays",
+      "factorial",
+      "base case",
+      "recursive step",
+      "countdown",
+      "termination",
+      "induction",
+      "structural recursion",
+      "product",
+      "length",
+      "reverse",
+      "zip",
+      "drop",
+      "append",
+      "list comprehensions",
+      "generators",
+      "guards",
+      "functional iteration",
+      "state",
+      "fold is abstracted recursion",
+      "foldr",
+      "foldl",
+      "strict accumulator",
+      "seq",
+      "short-circuit evaluation",
+      "power",
+      "exponentiation",
+      "and",
+      "concat",
+      "HW5_Ex0",
+      "HW5_Ex4",
+      "HW5_Ex5",
+      "HW05"
+    ],
+    "sections": [
+      {
+        "startSeconds": 10,
+        "title": "Bananas and trays"
+      },
+      {
+        "startSeconds": 77,
+        "title": "One tray"
+      },
+      {
+        "startSeconds": 98,
+        "title": "Tail call elimination"
+      },
+      {
+        "startSeconds": 146,
+        "title": "Factorial via product"
+      },
+      {
+        "startSeconds": 179,
+        "title": "Factorial of four"
+      },
+      {
+        "startSeconds": 206,
+        "title": "Recursion on a number"
+      },
+      {
+        "startSeconds": 247,
+        "title": "Historical patterns"
+      },
+      {
+        "startSeconds": 287,
+        "title": "Factorial of three"
+      },
+      {
+        "startSeconds": 318,
+        "title": "Negative inputs"
+      },
+      {
+        "startSeconds": 365,
+        "title": "Readability"
+      },
+      {
+        "startSeconds": 385,
+        "title": "Abstracting recursion"
+      },
+      {
+        "startSeconds": 411,
+        "title": "Induction"
+      },
+      {
+        "startSeconds": 423,
+        "title": "Recursion on lists"
+      },
+      {
+        "startSeconds": 466,
+        "title": "Product"
+      },
+      {
+        "startSeconds": 500,
+        "title": "Multiplication and the empty result"
+      },
+      {
+        "startSeconds": 511,
+        "title": "Product of 2, 3 and 4"
+      },
+      {
+        "startSeconds": 557,
+        "title": "Combining a range with product"
+      },
+      {
+        "startSeconds": 570,
+        "title": "Length"
+      },
+      {
+        "startSeconds": 627,
+        "title": "Reverse"
+      },
+      {
+        "startSeconds": 669,
+        "title": "Zip"
+      },
+      {
+        "startSeconds": 724,
+        "title": "Drop"
+      },
+      {
+        "startSeconds": 780,
+        "title": "Append"
+      }
+    ],
+    "notes": "lessons/012/README.md",
+    "transcript": "lessons/012/transcript.md",
+    "questions": "lessons/012/questions.md",
+    "exercise": "lessons/012/exercises.md",
+    "exerciseCode": "lessons/012/RecursiveFunctions.hs",
+    "checksCode": "lessons/012/RecursiveFunctions.hs",
+    "independentExperiment": "lessons/012/experiment.md",
+    "transcriptKind": "timestamped paraphrase of TU Delft subtitles with slide notation",
+    "questionsKind": "Original questions on recursion in the lecture, HW05 and Hutton, including the learner’s links between generators, iteration and folds",
+    "sources": {
+      "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%205%20-%20Recursive%20Functions%20Part%201.srt",
+      "earlierSubtitles": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/YouTube-Auto-Transcript/FP101x%20-%20Programming%20in%20Haskell%20Chapter%205%20-%20Recursive%20Functions%20Part%201.srt",
+      "slides": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter5.pdf",
+      "slidePages": [
+        1,
+        15
+      ],
+      "exerciseSlides": [
+        19
+      ],
+      "book": "inventory/book.json",
+      "bookLesson": "012",
+      "languageReport": "https://www.haskell.org/onlinereport/haskell2010/haskellch9.html"
+    },
+    "practice": {
+      "verifiedWith": "GHCi 9.6.6",
+      "recursionDemo": true,
+      "setup": [
+        "import Data.List (foldl')",
+        "let fac 0 = 1; fac n = n * fac (n-1)  -- use n >= 0",
+        "let p [] = 1; p (x:xs) = x * p xs",
+        "let keep = foldr (\\x r -> if even x then x:r else r) [] :: [Integer] -> [Integer]",
+        "let combine a b = 10*a+b",
+        "let skip 0 xs = xs; skip _ [] = []; skip n (_:xs) = skip (n-1) xs"
+      ],
+      "checks": [
+        {
+          "expression": "[x | x <- [2,3,4], even x]",
+          "answer": "[2,4]",
+          "reason": "Rejecting 3 leaves the generator free to choose 4."
+        },
+        {
+          "expression": "keep [2,3,4]",
+          "answer": "[2,4]",
+          "reason": "An odd head contributes nothing. The step returns the tail’s answer."
+        },
+        {
+          "expression": "take 3 (keep [1..])",
+          "answer": "[2,4,6]",
+          "reason": "The caller needs only three matches from the endless source."
+        },
+        {
+          "expression": "take 4 (iterate (*2) 1)",
+          "answer": "[1,2,4,8]",
+          "reason": "The seed is the first value. Each next value is obtained from the preceding one."
+        },
+        {
+          "expression": "map fac [0,3,4]",
+          "answer": "[1,6,24]",
+          "reason": "Each countdown ends at zero, which contributes the multiplicative identity."
+        },
+        {
+          "expression": "(p [], p [2,3,4])",
+          "answer": "(1,24)",
+          "reason": "An empty product contributes one."
+        },
+        {
+          "expression": "foldr (*) 1 [2,3,4]",
+          "answer": "24",
+          "reason": "Multiplication combines each head with the result for its tail."
+        },
+        {
+          "expression": "scanl (*) 1 [2,3,4]",
+          "answer": "[1,2,6,24]",
+          "reason": "The seed and every accumulator value are visible."
+        },
+        {
+          "expression": "(foldr combine 0 [2,3,4], foldl' combine 0 [2,3,4])",
+          "answer": "(90,234)",
+          "reason": "The operation exposes the difference in grouping."
+        },
+        {
+          "expression": "foldr (\\_ n -> 1+n) 0 [undefined,undefined]",
+          "answer": "2",
+          "reason": "Length needs two list cells, without demanding their contents."
+        },
+        {
+          "expression": "foldr (\\x r -> r ++ [x]) [] [1,2,3]",
+          "answer": "[3,2,1]",
+          "reason": "Each head goes after the reversed tail."
+        },
+        {
+          "expression": "foldr (&&) True (False : undefined)",
+          "answer": "False",
+          "reason": "The first False decides the result."
+        },
+        {
+          "expression": "zip \"ab\" [1..]",
+          "answer": "[('a',1),('b',2)]",
+          "reason": "The first list limits the number of pairs."
+        },
+        {
+          "expression": "skip 3 [1..5]",
+          "answer": "[4,5]",
+          "reason": "The count reaches zero after three tails."
+        },
+        {
+          "expression": "(skip (-1) \"abc\", drop (-1) \"abc\")",
+          "answer": "(\"\",\"abc\")",
+          "reason": "The slide tests for zero. The Prelude keeps the input for every nonpositive count."
+        },
+        {
+          "expression": "take 3 ([1..] ++ undefined)",
+          "answer": "[1,2,3]",
+          "reason": "The left list supplies the entire requested prefix."
+        }
+      ]
+    }
+  },
+  {
     "lesson": "014",
     "chapter": 6,
     "part": 1,

@@ -75,7 +75,7 @@ Pages count from the cover of the 361-page PDF in `book/programming-in-haskell-2
 
 | Lesson | Main sections | Related reading | Study question |
 | --- | --- | --- | --- |
-| [012](https://netxpert.ch/functional-programming-101-erik-meijer/#book/012) · Part 1 | **§6.1** Basic concepts · p. 83<br>**§6.2** Recursion on lists · p. 85<br>**§6.3** Multiple arguments · p. 88 | **§6.8** Exercises · p. 97 · Exercise 1 | Compare factorial with recursion on lists. What gets smaller at each call, and when does the recursion stop? |
+| [012](https://netxpert.ch/functional-programming-101-erik-meijer/#book/012) · Part 1 | **§6.1** Basic concepts · p. 83 · Factorial and induction, pp. 83–84<br>**§6.2** Recursion on lists · p. 85 · Product, length, reverse and append, pp. 85–87<br>**§6.3** Multiple arguments · p. 88 · Zip and drop, pp. 88–89 | **§6.8** Exercises · p. 97 · Exercises 1–3, 5 (length and drop), 6a–b, pp. 97–98<br>**§7.3** The foldr function · p. 104 · Abstract the recursion over the tail, pp. 104–106<br>**§7.4** The foldl function · p. 107 · Iteration with an accumulator, p. 107 | When a guard skips a value, what advances? Compare a recursive call on the tail with a call that carries an updated product. |
 | [013](https://netxpert.ch/functional-programming-101-erik-meijer/#book/013) · Part 2 | **§6.4** Multiple recursion · p. 89<br>**§6.8** Exercises · p. 97 · Exercise 6c–e on p. 98 | **§1.5** A taste of Haskell · p. 28 | Locate both recursive calls in quicksort. Then write the base case for replicate, indexing (!!) and elem. |
 
 ## Chapter 6

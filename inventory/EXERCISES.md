@@ -2,7 +2,7 @@
 
 [Study journal](../README.md) · [Recordings](README.md) · [Book map](BOOK.md) · [Eight layers](PROGRESS.md) · [Exercises](EXERCISES.md) · [Browser inventory](https://netxpert.ch/functional-programming-101-erik-meijer/) · [Source archive](course.json)
 
-**84 Haskell files in 11 homework sets.** 17 checked · 0 in progress · 67 open.
+**84 Haskell files in 11 homework sets.** 20 checked · 0 in progress · 64 open.
 
 Each filename opens the original code. The topics and chapter links are our reading guide. Some files contain possible answers or partial definitions. [TU Delft’s guidance](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/README.md) warns of typos and recommends checking the MOOC question.
 
@@ -11,7 +11,7 @@ Each filename opens the original code. The topics and chapter links are our read
 | [HW01](#hw01) | 4 | [1 · First Steps](README.md#chapter-1) | 3 |
 | [HW03](#hw03) | 6 | [3 · Defining Functions](README.md#chapter-3) | 3 |
 | [HW04](#hw04) | 10 | [4 · List Comprehensions](README.md#chapter-4) | 8 |
-| [HW05](#hw05) | 8 | [5 · Recursive Functions](README.md#chapter-5) | 0 |
+| [HW05](#hw05) | 8 | [5 · Recursive Functions](README.md#chapter-5) | 3 |
 | [HW06](#hw06) | 13 | [6 · Higher Order Functions](README.md#chapter-6) | 3 |
 | [HW07](#hw07) | 4 | [7 · Functional Parsers and Monads](README.md#chapter-7) | 0 |
 | [HW08](#hw08) | 11 | [8 · Interactive Programs](README.md#chapter-8) | 0 |
@@ -61,9 +61,9 @@ There is no HW00 or HW02 directory in this snapshot. HW01 also revisits [quickso
 
 | Source file | Topic | Progress |
 | --- | --- | --- |
-| [HW5_Ex0.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex0.hs) | Recursive definitions of exponentiation | To do |
-| [HW5_Ex4.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex4.hs) | Recursive conjunction of a Boolean list | To do |
-| [HW5_Ex5.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex5.hs) | Recursive alternatives for concatenating lists | To do |
+| [HW5_Ex0.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex0.hs) | Recursive definitions of exponentiation | [✓](../lessons/012/exercises.md#exponentiation) |
+| [HW5_Ex4.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex4.hs) | Recursive conjunction of a Boolean list | [✓](../lessons/012/exercises.md#conjunction) |
+| [HW5_Ex5.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex5.hs) | Recursive alternatives for concatenating lists | [✓](../lessons/012/exercises.md#concatenation) |
 | [HW5_Ex6.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex6.hs) | Recursive definitions of replicate | To do |
 | [HW5_Ex7.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex7.hs) | Index a list using recursion | To do |
 | [HW5_Ex8.hs](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/exercises/HW05/HW5_Ex8.hs) | Test list membership recursively with elem | To do |
