@@ -67,7 +67,7 @@ These counts cover the 29 Haskell lectures. L1 measures catalog coverage. L2–L
 
 **004** · Verified the edit and reload sequence, inferred types and layout with GHCi 9.6.6. Checked 19 alternatives in HW01 exercises 1–3 and five definitions of last and init on 3,279 nonempty lists. The optional average experiment passed 3,280 list checks and five timing scenarios.
 
-**008** · GHC 9.6.6 verified 2,001 integers, 3,280 lists and 72 Boolean cases. Compared all 23 alternatives in HW3_Ex1–3, including evaluation with undefined. The independent companion checked 3,280 lists and twelve virtual-time subscriptions.
+**008** · GHC 9.6.6 verified 2,001 integers, 3,280 lists and 72 Boolean cases. Compared all 23 alternatives in HW3_Ex1–3, including evaluation with undefined. The YouTube Ask follow-ups add type signatures, totality and a first-reading example. Independent checks cover 24 TypeScript classifications, 3,280 lists and twelve virtual-time subscriptions.
 
 **014** · Matched the 2014 Chapter 2 recording to Chapter 6 in the 2015 course. GHC 9.6.6 verified list definitions and laws on 3,280 lists. Only choice c in HW6_Ex0 matched all 65,600 cases. The optional RxJS experiment checked 1,365 lists and five virtual time scenarios.
 

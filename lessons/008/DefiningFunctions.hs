@@ -71,6 +71,14 @@ safeHead :: [a] -> Maybe a
 safeHead []    = Nothing
 safeHead (x:_) = Just x
 
+-- Ask follow-up. Match the list shape, then test the value that was bound.
+classifyFirst :: [Integer] -> String
+classifyFirst [] = "empty"
+classifyFirst (n:_)
+  | n < 0     = "negative"
+  | n == 0    = "zero"
+  | otherwise = "positive"
+
 andNested, andIf :: Binary
 andNested a b = if a then (if b then True else False) else False
 andIf a b = if a then b else False
@@ -91,7 +99,13 @@ checkList :: [Int] -> Bool
 checkList xs =
   all (\f -> f xs == drop 1 xs) [safeIf, safeGuard, safeTail] &&
   maybe [] (:[]) (safeHead xs) == take 1 xs &&
+  classifyFirst (map toInteger xs) == maybe "empty" describe (safeHead xs) &&
   sameFirstTwo xs == (length xs >= 2 && xs !! 0 == xs !! 1)
+  where
+    describe n = case compare n 0 of
+      LT -> "negative"
+      EQ -> "zero"
+      GT -> "positive"
 
 -- Force just a Bool. Catching the exception lets the other cases run.
 observe :: Bool -> IO (Either String Bool)
@@ -119,6 +133,8 @@ main = do
   check "list cases" (length lists == 3280 && all checkList lists)
   check "ignored head" (safeTail (undefined : [1,2 :: Int]) == [1,2])
   check "ignored tail" (safeHead ((1 :: Int) : undefined) == Just 1)
+  check "classify only the first value" (classifyFirst (3 : undefined) == "positive")
+  check "an empty list differs from zero" (classifyFirst [] /= classifyFirst [0])
   check "infinite list" (take 3 (safeTail [1..]) == [2,3,4 :: Int])
   let ands = [andTable, andCompact, andLeft, andRight]
       ors  = [orTable, orCompact, orLeft, orRight]

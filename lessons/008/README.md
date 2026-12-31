@@ -1,6 +1,6 @@
 # 008 · Defining Functions, Part 1
 
-[Course index](../../README.md) · [Recording](https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week1/FP101x-chapter3-part1-video.720.mp4) · [Transcript guide](transcript.md) · [20 questions](questions.md) · [Interactive lesson](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/008) · [Haskell worksheet](DefiningFunctions.hs)
+[Course index](../../README.md) · [Recording](https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week1/FP101x-chapter3-part1-video.720.mp4) · [Transcript guide](transcript.md) · [28 questions](questions.md) · [Ask follow-ups](questions.md#youtube-ask-follow-ups) · [Interactive lesson](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/008) · [Haskell worksheet](DefiningFunctions.hs)
 
 **Can two definitions agree on every row of a truth table and still behave differently?**
 
@@ -52,6 +52,30 @@ signGuard n
 Try changing `n < 0` to `n <= 0`. At zero, both of the first two tests now succeed. The first wins, so zero gets the wrong sign. `otherwise` is the Prelude name for `True`. Its position makes it the fallback.
 
 The slides use `Int`. Our [worksheet](DefiningFunctions.hs) uses `Integer` for the sign and absolute-value examples so that negating the smallest bounded integer cannot overflow.
+
+## Read a definition from the type down
+
+The questions from YouTube Ask bring the three techniques together. Suppose a sensor sends a list of integers. **How do we distinguish no reading from a first reading of zero?**
+
+```haskell
+classifyFirst :: [Integer] -> String
+classifyFirst [] = "empty"
+classifyFirst (n:_)
+  | n < 0     = "negative"
+  | n == 0    = "zero"
+  | otherwise = "positive"
+```
+
+| Input | Matching pattern | Guard that decides | Result |
+| --- | --- | --- | --- |
+| `[]` | `[]` | No guard needed | `"empty"` |
+| `[-3,2]` | `(n:_)` binds `n = -3` | `n < 0` | `"negative"` |
+| `[0,1]` | `(n:_)` binds `n = 0` | `n == 0` | `"zero"` |
+| `3 : undefined` | `(n:_)` binds `n = 3` | `otherwise` | `"positive"` |
+
+The **signature** names the input and result types. The **pattern** establishes whether a first reading exists and gives it a name. The **guard** tests that reading. The wildcard lets the tail remain unevaluated.
+
+Try the [prediction cards](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/008) or run `map classifyFirst [[],[-3,2],[0,1],[2,-3]]` in GHCi after loading [DefiningFunctions.hs](DefiningFunctions.hs). The [Ask follow-ups](questions.md#youtube-ask-follow-ups) explain the arrows, totality and order of evaluation. The [optional TypeScript comparison](experiment.md#patterns-and-type-guards) solves the same problem three ways.
 
 ## What the truth table misses
 

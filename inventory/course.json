@@ -296,7 +296,7 @@
         "L7": "lessons/008/exercises.md#repeat-the-checks",
         "L8": "lessons/008/README.md#essential-statement"
       },
-      "note": "GHC 9.6.6 verified 2,001 integers, 3,280 lists and 72 Boolean cases. Compared all 23 alternatives in HW3_Ex1–3, including evaluation with undefined. The independent companion checked 3,280 lists and twelve virtual-time subscriptions."
+      "note": "GHC 9.6.6 verified 2,001 integers, 3,280 lists and 72 Boolean cases. Compared all 23 alternatives in HW3_Ex1–3, including evaluation with undefined. The YouTube Ask follow-ups add type signatures, totality and a first-reading example. Independent checks cover 24 TypeScript classifications, 3,280 lists and twelve virtual-time subscriptions."
     },
     {
       "id": "009",

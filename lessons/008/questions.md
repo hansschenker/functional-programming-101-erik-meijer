@@ -1,8 +1,8 @@
-# 008 · Twenty questions about defining functions
+# 008 · 28 questions about defining functions
 
 [Lesson](README.md) · [Transcript guide](transcript.md) · [Browser experiment](https://netxpert.ch/functional-programming-101-erik-meijer/#lesson/008) · [Worksheet](DefiningFunctions.hs)
 
-These are original review questions based on Meijer’s lecture, the TU Delft exercises and [Hutton §§4.2–4.4](https://netxpert.ch/functional-programming-101-erik-meijer/#book/008). Open an answer after making a prediction. The examples involving `undefined` test exactly which parts of the input Haskell needs.
+Questions 1–20 cover Meijer’s lecture, the TU Delft exercises and [Hutton §§4.2–4.4](https://netxpert.ch/functional-programming-101-erik-meijer/#book/008). [Questions 21–28](#youtube-ask-follow-ups) extend the learner’s YouTube Ask discussion. Open an answer after making a prediction. The examples involving `undefined` test exactly which parts of the input Haskell needs.
 
 ## Conditions and guards
 
@@ -147,5 +147,103 @@ At [12:24](https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week1
 <summary>20. How do I know that I have tested enough cases?</summary>
 
 Begin with one example per constructor. Add boundary examples wherever a guard changes truth value. For `safeTail`, try `[]`, `[7]` and `[7,8,9]`. To check what the function demands, try `safeTail (undefined : [8,9])`. Then give a short argument covering every input shape. The [verification section](exercises.md#repeat-the-checks) shows how tests and this case analysis complement each other.
+
+</details>
+
+## YouTube Ask follow-ups
+
+These answers consolidate the supplied Gemini discussion and check the examples against the [slides](https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/slides/Chapter3.pdf), [transcript](transcript.md) and [Haskell worksheet](DefiningFunctions.hs). Questions 27–28 extend the lecture with a separate TypeScript comparison.
+
+<details>
+<summary>21. What does a Haskell function definition look like?</summary>
+
+At [06:48](https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week1/FP101x-chapter3-part1-video.720.mp4#t=408), try writing negation. The first line is a **type signature**. Each following equation pairs an argument pattern with a result.
+
+```haskell
+negateBool :: Bool -> Bool
+negateBool False = True
+negateBool True  = False
+```
+
+Read `::` as “has type” and `->` as “takes an input and returns a result”. The signature is usually optional because Haskell infers types. Compare the lecture’s examples below. The types are simplified to focus on the inputs and outputs.
+
+| Example | Type | Read it aloud |
+| --- | --- | --- |
+| Absolute value on the slide | `Int -> Int` | One bounded integer in, one out |
+| Negation | `Bool -> Bool` | One Boolean in, one out |
+| Conjunction | `Bool -> Bool -> Bool` | Given one Boolean, return a function that takes another Boolean |
+| First element | `[a] -> a` | A list in, one element of the same type out |
+| Remaining elements | `[a] -> [a]` | A list in, a list with the same element type out |
+
+In `[a] -> a`, the same type variable connects the element type to the result. For `head "abc"` that type is `Char`. The type alone does not guarantee the list is nonempty. GHCi may also display a diagnostic constraint such as `HasCallStack` for `head` and `tail`.
+
+</details>
+
+<details>
+<summary>22. Why does a two-argument function have two arrows?</summary>
+
+At [07:10](https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week1/FP101x-chapter3-part1-video.720.mp4#t=430), `Bool -> Bool -> Bool` groups as `Bool -> (Bool -> Bool)`. Supplying just the first argument produces a reusable function. Type these lines in GHCi.
+
+```haskell
+:type (&&)
+:type (&&) True
+map ((&&) True) [False,True]
+```
+
+The types are `Bool -> Bool -> Bool` and `Bool -> Bool`. The last line gives `[False,True]`. This is currying. It is also the link to [Higher-Order Functions](../014/README.md#from-quadruple-to-twice).
+
+</details>
+
+<details>
+<summary>23. Is “Haskell has no statements” the reason every if has an else?</summary>
+
+At [02:38](https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week1/FP101x-chapter3-part1-video.720.mp4#t=158), the useful point is that an ordinary Haskell conditional is an expression. Its grammar requires both branches, and both must have a common type. Only the chosen branch is evaluated when a result is demanded. The language report itself uses the word “statement” inside [do expressions](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html#x8-470003.14). The lecture’s shorthand describes this style of defining pure functions.
+
+Providing two branches does not guarantee a successful answer. `if True then 7 else undefined` returns `7`, but switching the test to `False` exposes the error.
+
+</details>
+
+<details>
+<summary>24. Can a single definition use both patterns and guards?</summary>
+
+Yes. In [classifyFirst](README.md#read-a-definition-from-the-type-down), `[]` has an answer before any guard needs to run. The nonempty pattern `(n:_)` binds the first number. Only now can guards test whether `n` is negative or zero. The first successful guard supplies the result. A later guard that would raise an error is harmless if it is never reached.
+
+Try `classifyFirst (3 : undefined)`. It returns `"positive"`. Change the input to `[undefined]` and the first numeric comparison now needs a value it cannot obtain.
+
+</details>
+
+<details>
+<summary>25. Must the compiler perform every pattern test in written order?</summary>
+
+The observable result must respect the order of the equations. This includes whether a result can be produced at all. A compiler can share tests or optimize a decision without changing that behavior. The [language rules](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html#x8-600003.17.2) explain the distinction between a successful match, a failed match and a match that cannot deliver an answer.
+
+One correction to the Ask notes at [08:24](https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/Week1/FP101x-chapter3-part1-video.720.mp4#t=504) is especially useful. Writing patterns in both argument positions does not guarantee that both inputs are inspected. A left-hand `False` immediately rules out the row `andCompact True True = True`. The wildcard fallback can answer without touching the second input. [Compare the full truth table](README.md#what-the-truth-table-misses).
+
+</details>
+
+<details>
+<summary>26. Is a function total once all its patterns are covered?</summary>
+
+Exhaustive patterns close one source of failure. Totality also requires a defined result for every input in the stated domain. For example, `bad _ = error "no result"` covers every input shape yet never gives a result.
+
+For finite lists with defined elements, `head` is partial because it fails on `[]`. Our `safeHead :: [a] -> Maybe a` gives `Nothing` for `[]` and `Just x` for `(x:_)`. The extra constructor records the absence of a value. A list introduced by `[]` and a list starting with zero are now easy to distinguish.
+
+</details>
+
+<details>
+<summary>27. Does TypeScript have guarded equations or type guards?</summary>
+
+In the TypeScript version we tested, an ordered sequence of `if` branches can express the same choices as the guards on `classifyFirst`. A **type guard** answers a different question. It gives the compiler information about which type a value has in a branch. For instance, `item.kind === 'value'` lets TypeScript narrow a tagged union before you read `item.value`. Only then do the numeric comparisons classify the value.
+
+[Compare a type predicate, a switch and ts-pattern](experiment.md#patterns-and-type-guards).
+
+</details>
+
+<details>
+<summary>28. When is a switch sufficient, and what does ts-pattern add?</summary>
+
+A `switch` on a single tag is often enough. An explicit `never` check catches a forgotten variant. The `ts-pattern` library lets you combine object patterns and predicates in an expression that returns a result. Its `.exhaustive()` method asks the type checker to account for all remaining variants.
+
+Both check coverage of a modeled input type. Neither proves that each branch returns the intended answer. The [companion](patterns.mts) checks for missing cases at compile time and wrong answers at runtime. It also shows why a JavaScript `number` needs a decision about `NaN` that an `Integer` in Haskell never requires.
 
 </details>

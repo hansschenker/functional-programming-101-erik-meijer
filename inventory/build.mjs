@@ -40,6 +40,8 @@ const published = { source, layers, exercises, book, items: items.map(x=>({
   practice: practiceFor(journal.get(x.id)),
   worksheet: journal.get(x.id)?.practice ? journal.get(x.id).exerciseCode : undefined,
   companion: journal.get(x.id)?.companionCode,
+  followUps: journal.get(x.id)?.followUps,
+  comparison: journal.get(x.id)?.comparison,
   workedExercises: journal.get(x.id)?.checksCode ? journal.get(x.id).exercise : undefined,
   guide: journal.get(x.id)?.transcript
 })) };
@@ -84,7 +86,7 @@ unique(notes.map(x => x.lesson));
 for (const note of notes) {
   const item = items.find(x=>x.id === note.lesson);
   assert(item && item.chapter === note.chapter && item.part === note.part, note.lesson);
-  for (const field of ['notes','transcript','questions','exercise','exerciseCode','companionCode','checksCode','independentExperiment']) {
+  for (const field of ['notes','transcript','questions','exercise','exerciseCode','companionCode','checksCode','independentExperiment','followUps','comparison']) {
     if (note[field]) local(note[field]);
   }
   if (!note.practice) continue;

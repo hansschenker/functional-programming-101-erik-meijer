@@ -456,7 +456,18 @@
       "HW3_Ex1",
       "HW3_Ex2",
       "HW3_Ex3",
-      "HW03"
+      "HW03",
+      "classifyFirst",
+      "type signatures",
+      "type variables",
+      "currying",
+      "YouTube Ask",
+      "totality",
+      "exhaustiveness",
+      "guard order",
+      "TypeScript type guards",
+      "ts-pattern",
+      "discriminated unions"
     ],
     "sections": [
       {
@@ -552,7 +563,7 @@
     "checksCode": "lessons/008/DefiningFunctions.hs",
     "independentExperiment": "lessons/008/experiment.md",
     "transcriptKind": "timestamped paraphrase of TU Delft subtitles with slide notation",
-    "questionsKind": "original review questions based on the lecture, slides, homework and Hutton, checked with GHCi",
+    "questionsKind": "20 original review questions and 8 verified follow-ups based on the supplied YouTube Ask discussion",
     "sources": {
       "subtitles": "https://github.com/fptudelft/FP101x-Content-2015/blob/2636517d418abe57cf13a7cdcadcf698d2d27a7c/transcripts/FP101x%20-%20Programming%20in%20Haskell%20Chapter%203%20-%20Defining%20Functions%20Part%201.srt",
       "earlierSubtitles": "https://delftxdownloads.tudelft.nl/FP101x-FunctionalProgramming/YouTube-Auto-Transcript/FP101x%20-%20Programming%20in%20Haskell%20Chapter%203%20-%20Defining%20Functions%20Part%201.srt",
@@ -567,14 +578,16 @@
       ],
       "book": "inventory/book.json",
       "bookLesson": "008",
-      "languageReport": "https://www.haskell.org/onlinereport/haskell2010/haskellch3.html#x8-600003.17.2"
+      "languageReport": "https://www.haskell.org/onlinereport/haskell2010/haskellch3.html#x8-600003.17.2",
+      "ask": "YouTube Ask (Gemini) follow-ups supplied by the learner for Defining Functions, Part 1"
     },
     "practice": {
       "verifiedWith": "GHCi 9.6.6",
       "setup": [
         "let signG n | n < 0 = -1 | n == 0 = 0 | otherwise = 1",
         "let safeTail [] = []; safeTail (_:xs) = xs",
-        "let same (x:y:_) | x == y = True; same _ = False"
+        "let same (x:y:_) | x == y = True; same _ = False",
+        "let classifyFirst [] = \"empty\"; classifyFirst (n:_) | n < 0 = \"negative\" | n == 0 = \"zero\" | otherwise = \"positive\""
       ],
       "booleanExamples": [
         {
@@ -658,9 +671,42 @@
           "expression": "map same [[],[1],[1,2],[2,2,3]]",
           "answer": "[False,False,False,True]",
           "reason": "The pattern needs at least two elements. The guard then checks equality."
+        },
+        {
+          "expression": ":type (&&)",
+          "answer": "(&&) :: Bool -> Bool -> Bool",
+          "reason": "The arrows group to the right. The first input leaves a function waiting for a Boolean."
+        },
+        {
+          "expression": ":type (&&) True",
+          "answer": "(&&) True :: Bool -> Bool",
+          "reason": "After one argument there is one input left."
+        },
+        {
+          "expression": ":type safeTail",
+          "answer": "safeTail :: [a] -> [a]",
+          "reason": "The same type variable on each side preserves the element type."
+        },
+        {
+          "expression": "map classifyFirst [[],[0]]",
+          "answer": "[\"empty\",\"zero\"]",
+          "reason": "An empty list has no reading. Zero is a reading."
+        },
+        {
+          "expression": "map classifyFirst [[-3,2],[2,-3]]",
+          "answer": "[\"negative\",\"positive\"]",
+          "reason": "The pattern binds the head. The guards inspect its sign."
+        },
+        {
+          "expression": "classifyFirst (3 : undefined)",
+          "answer": "\"positive\"",
+          "reason": "The wildcard matches the tail without evaluating it."
         }
       ]
-    }
+    },
+    "followUps": "lessons/008/questions.md#youtube-ask-follow-ups",
+    "comparison": "lessons/008/experiment.md#patterns-and-type-guards",
+    "companionCode": "lessons/008/patterns.mts"
   },
   {
     "lesson": "014",
